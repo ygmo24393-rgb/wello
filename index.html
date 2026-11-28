@@ -97,27 +97,6 @@
 .rtoast.on>*{opacity:1;transform:none}
 .rtoast.on b{transition-delay:.15s}.rtoast.on span{transition-delay:.25s}.rtoast.on em{transition-delay:.35s}
 
-@property --ca{syntax:'<angle>';inherits:true;initial-value:0deg}
-#sclk{--ca:0deg;--r:41cqw;animation:ckA 9s cubic-bezier(.45,0,.25,1) infinite alternate;background:#CFE6FB}
-@keyframes ckA{0%,6%{--ca:0deg}94%,100%{--ca:360deg}}
-#sclk .ck-bg{position:absolute;inset:-12%;background:linear-gradient(150deg,#BFE3FF 0%,#5DB6FF 34%,#1F8BF5 60%,#6EC0FF 84%,#D6EDFF 100%)}
-#sclk .ck-bg i{position:absolute;border-radius:50%;filter:blur(7cqw);opacity:.9}
-#sclk .ck-bg i:nth-child(1){width:60%;height:60%;left:-6%;top:-4%;background:#E8F5FF;animation:ckB1 14s ease-in-out infinite alternate}
-#sclk .ck-bg i:nth-child(2){width:62%;height:62%;right:-8%;bottom:-6%;background:#2B9CFF;opacity:.75;animation:ckB2 17s ease-in-out infinite alternate}
-#sclk .ck-bg i:nth-child(3){width:46%;height:46%;left:30%;top:40%;background:#BFE6FF;animation:ckB3 12s ease-in-out infinite alternate}
-@keyframes ckB1{to{transform:translate(22%,18%) scale(1.1)}}
-@keyframes ckB2{to{transform:translate(-26%,-14%) scale(.9)}}
-@keyframes ckB3{to{transform:translate(-30%,-24%) scale(1.2)}}
-#sclk .ck-dim{position:absolute;inset:0;background:rgba(240,246,252,.62);
- -webkit-mask:conic-gradient(from 0deg at 50% 50%,transparent 0deg var(--ca),#000 var(--ca)),radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + .5px));
- mask:conic-gradient(from 0deg at 50% 50%,transparent 0deg var(--ca),#000 var(--ca)),radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + .5px));
- -webkit-mask-composite:source-over;mask-composite:add}
-#sclk .ck-ring{position:absolute;left:50%;top:50%;width:calc(var(--r)*2 + 3.2cqw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
- background:conic-gradient(from 210deg,#FFFFFF,#CBE7FF 25%,#FFFFFF 45%,#8CCBFF 70%,#FFFFFF);
- -webkit-mask:radial-gradient(circle,transparent calc(var(--r) - .2px),#000 var(--r),#000 calc(var(--r) + 1.6cqw),transparent calc(var(--r) + 1.6cqw + .5px));
- mask:radial-gradient(circle,transparent calc(var(--r) - .2px),#000 var(--r),#000 calc(var(--r) + 1.6cqw),transparent calc(var(--r) + 1.6cqw + .5px));
- filter:drop-shadow(0 .4cqw 1.4cqw rgba(20,80,160,.18))}
-@media (prefers-reduced-motion:reduce){#sclk,#sclk .ck-bg i{animation:none}#sclk{--ca:45deg}}
 </style>
 </head><body>
 <div class="wrap">
@@ -2542,11 +2521,6 @@
 <div id="twov" style="position:absolute;left:1.875%;width:95.6771%;top:29.7229%;aspect-ratio:1837/1110;border-radius:1.742%/2.883%;overflow:hidden;container-type:inline-size;background:linear-gradient(120deg,#EEF6FB,#7CC4FF 35%,#4DB3FF 55%,#BFE2FF 80%,#DDEEFC)"><canvas id="twcv" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div id="twtx" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-family:'Creato Display','Asta Sans',sans-serif;font-style:normal;font-weight:400;font-size:4.246cqw;line-height:1.13;letter-spacing:-.031em;text-shadow:0 2px 28px rgba(0,90,200,.22);transition:opacity .6s ease,filter .6s ease"></div></div>
 <div id="schsc" class="schsc" style="position:absolute;left:38.6458%;top:72.8102%;width:55.0000%;aspect-ratio:1280/720;border-radius:1.875%/3.333%;overflow:hidden;background:#F6F6F7"><iframe src="schedule/?v=14" title="일정 화면" loading="lazy" style="display:block;width:100%;height:100%;border:0"></iframe></div>
 <div id="schbk" style="container-type:inline-size;position:absolute;left:2.1354%;top:77.6950%;width:47.4479%;aspect-ratio:911/1000;border-radius:2.634%/2.4%;overflow:hidden"><iframe src="schedule/?v=14#new-booking" title="예약 화면" loading="lazy" style="position:absolute;left:-54.8847%;top:14%;width:140.5049%;height:72%;border:0;border-radius:2.173cqw;box-shadow:0 0 0 1.427cqw #222324,-.6cqw 2.4cqw 4cqw .4cqw rgba(20,24,32,.32)"></iframe></div>
-<div id="sclk" style="position:absolute;left:2.1875%;top:71.8288%;width:31.3542%;aspect-ratio:602/592;border-radius:3.987%/4.054%;overflow:hidden;container-type:inline-size;pointer-events:none">
- <div class="ck-bg"><i></i><i></i><i></i></div>
- <div class="ck-dim"></div>
- <div class="ck-ring"></div>
-</div>
 <div id="resq" class="rsx" style="left:50.4688%;top:77.6950%;width:47.3958%;aspect-ratio:910/1000"><div class="rin">
  <div class="rqt" id="rqt"></div>
  <div class="rp" data-s="0"><div class="rpk" id="rpk0">건조기 <small>자동 시작</small><svg viewBox="0 0 24 24"><path d="M9 5.6l6.4 6.4L9 18.4" transform="rotate(90 12 12)"/></svg></div><div class="rops"><div class="ro">식기세척기 <small>주방</small></div><div class="ro">세탁기 <small>세탁실</small></div><div class="ro">건조기 <small>세탁실</small></div><div class="ro">스타일러 <small>드레스룸</small></div><div class="ro">로봇청소기 <small>거실</small></div></div></div>
