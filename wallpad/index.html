@@ -733,7 +733,7 @@
   const NAVONLY = /navonly/.test(location.search);
   if (NAVONLY){                                    // 케이스 페이지용: 내비게이션 바만 보여주고 선택만 순환
     document.documentElement.classList.add('navonly');
-    const bs = [...document.querySelectorAll('#nav button')].filter(b => +b.dataset.i !== 3);
+    const bs = [...document.querySelectorAll('#nav button')];
     let k = 0;
     setInterval(() => { k = (k + 1) % bs.length; bs.forEach(x => x.classList.toggle('active', x === bs[k])); moveInd(bs[k]); }, 1600);
   }
