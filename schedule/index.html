@@ -167,8 +167,22 @@
   .go:hover{background:#1F8BEF}
   .go:disabled{opacity:.4;cursor:default}
 
-  .toast{position:absolute;left:50%;top:24px;transform:translate(-50%,-80px);background:#FFFFFF;border:1px solid rgba(0,0,0,.07);padding:11px 18px;border-radius:12px;font-size:13px;z-index:50;transition:transform .5s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.1);white-space:nowrap}
-  .toast.show{transform:translate(-50%,0)}
+  .toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-96px) scale(.96);opacity:0;display:flex;align-items:center;height:56px;padding:0 8px 0 18px;background:#FFFFFF;border:1px solid rgba(20,24,32,.07);border-radius:28px;z-index:50;transition:transform .6s var(--ease),opacity .4s var(--ease);box-shadow:0 14px 40px rgba(20,24,32,.12),0 2px 6px rgba(20,24,32,.05);white-space:nowrap;pointer-events:none}
+  .toast.show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+  .toast .tg{position:relative;width:20px;height:20px;border-radius:50%;background:rgba(43,156,255,.16);flex:none;margin-right:12px}
+  .toast .tg::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--blue)}
+  .toast.show .tg::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(43,156,255,.22);animation:tgp 1.6s var(--ease) .3s infinite}
+  @keyframes tgp{from{transform:scale(1);opacity:1}to{transform:scale(1.9);opacity:0}}
+  .toast.off .tg{background:#ECEDEF}.toast.off .tg::after{background:#A3A8B0}.toast.off .tg::before{display:none}
+  .toast .tt{font-size:16px;font-weight:500;letter-spacing:-.3px;color:#1E1F22}
+  .toast .ts{font-size:15px;letter-spacing:-.3px;color:#8A8F98;margin-left:18px;margin-right:22px}
+  .toast .ta{height:40px;padding:0 14px 0 16px;border-radius:20px;background:#EEF6FF;color:var(--blue);font-size:14px;font-weight:500;letter-spacing:-.3px;display:flex;align-items:center;gap:4px}
+  .toast .ta svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;fill:none}
+  .toast .ta[hidden]{display:none}
+  .toast.noact{padding-right:22px}.toast.noact .ts{margin-right:0}
+  .toast>*{opacity:0;transform:translateY(4px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  .toast.show>*{opacity:1;transform:none}
+  .toast.show .tt{transition-delay:.12s}.toast.show .ts{transition-delay:.2s}.toast.show .ta{transition-delay:.28s}
 
   .sumf{position:absolute;inset:0;width:1280px;height:720px;border:0;z-index:70;opacity:0;pointer-events:none;transition:opacity .45s}
   .sumf.on{opacity:1;pointer-events:auto}
@@ -252,7 +266,7 @@
     <button class="go" id="go">예약하기</button>
   </aside>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast"><i class="tg"></i><b class="tt" id="tT"></b><span class="ts" id="tS"></span><button class="ta" id="tA"><span id="tAl">일정 보기</span><svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></div>
   <div class="finger" id="finger" aria-hidden="true"></div>
 </div>
 
@@ -387,7 +401,7 @@
       const up = () => {
         el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
         el.classList.remove('moving');
-        if (moved){ if (b.start + D(b) > b.end) b.end = Math.ceil((b.start + D(b)) / 60) * 60; render(); toast(`${APPS[b.app].name} 시작 시간을 ${ampm(b.start)} ${h12(b.start)}로 옮겼어요`); }
+        if (moved){ if (b.start + D(b) > b.end) b.end = Math.ceil((b.start + D(b)) / 60) * 60; render(); toast('시작 시간 이동', `${APPS[b.app].name} · ${ampm(b.start)} ${h12(b.start)} 시작`, b.id); }
         else select(b.id);
       };
       el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
@@ -561,27 +575,34 @@
       const next = books.filter(x => x.start + D(x) > NOW).sort((p, q) => p.start - q.start)[0] || books[0];
       selId = next ? next.id : null; render();
     }, 350);
-    toast(`${APPS[b.app].name} 예약을 취소했어요`);
+    toast(`${APPS[b.app].name} 예약 취소`, `${ampm(b.start)} ${h12(b.start)} 일정이 빠졌어요`, null, true);
   };
   $('#go').onclick = () => {
     if (form.s == null) return;
     const d = APPS[form.app].courses[form.c][1];
     if (form.edit){
       const b = books.find(x => x.id === form.edit); Object.assign(b, { app:form.app, c:form.c, end:form.end, start:form.s });
-      closeSheet(); select(b.id); toast(`${APPS[b.app].name} 일정을 ${ampm(b.start)} ${h12(b.start)} 시작으로 바꿨어요`);
+      closeSheet(); select(b.id); toast('일정 변경 완료', `${APPS[b.app].name} · ${ampm(b.start)} ${h12(b.start)} 시작`, b.id);
     } else {
       const used = l => books.some(b => b.lane === l && b.start < form.s + d && form.s < b.start + D(b));
       const lane = [0,1,2,3].find(l => !used(l)) ?? 1;
       const b = { id:'n' + (uid++), app:form.app, c:form.c, start:form.s, end:form.end, lane };
       books.push(b); closeSheet(); setDay(0);
       setTimeout(() => select(b.id), 250);
-      toast(`${APPS[b.app].name}를 ${ampm(b.start)} ${h12(b.start)}에 시작하도록 예약했어요`);
+      toast(`${APPS[b.app].name} 예약 완료`, `${ampm(b.start)} ${h12(b.start)} 시작 · ${endTxt(b.end)} 완료`, b.id);
     }
   };
 
   /* ---------- 토스트 ---------- */
   let tt;
-  function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); }
+  let tId = null;
+  function toast(ti, sub = '', id = null, off = false){
+    const t = $('#toast'); t.classList.remove('show'); void t.offsetWidth;
+    $('#tT').textContent = ti; $('#tS').textContent = sub; tId = id;
+    $('#tA').hidden = !id; t.classList.toggle('noact', !id); t.classList.toggle('off', off);
+    t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3400);
+  }
+  $('#tA').onclick = () => { if (tId){ setDay(0); select(tId); } clearTimeout(tt); $('#toast').classList.remove('show'); };
 
   /* ---------- 초기 상태 ---------- */
   const SHEET_MODE = location.hash === '#new-booking';
