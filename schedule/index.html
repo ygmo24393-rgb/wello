@@ -446,7 +446,7 @@
     const bar = btrack.querySelector(`.bar[data-h="${h}"]`);
     tip.textContent = `${G[h].toFixed(1)} kw`;
     tip.style.left = bar.style.left;
-    tip.style.top = (122 - 26 - bh(h) - 34) + 'px';
+    tip.style.top = (122 - 26 - bh(h) - 40) + 'px';
   }
   function pickHour(h){
     btrack.querySelectorAll('.bar').forEach(b => b.classList.toggle('on', +b.dataset.h === h));
