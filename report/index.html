@@ -385,7 +385,7 @@
 
   /* ---------- 자동 시연 ---------- */
   const finger = $('#finger');
-  let gen = 0, visible = true, idleT;
+  let gen = 0, visible = !('IntersectionObserver' in window), idleT;
   const ABORT = {}, sleep = ms => new Promise(r => setTimeout(r, ms));
   async function wait(ms, g){ await sleep(ms); while (!visible || document.hidden) await sleep(250); if (g !== gen) throw ABORT; }
   function place(el){
@@ -400,12 +400,12 @@
   }
   const seg = m => segBtns.find(b => b.dataset.m === m);
   async function demo(g){
-    await wait(1800, g);
+    await wait(2600, g);                          // Day부터 보여주기
     while (true){
-      await tap(seg('day'), g, 2600);
+      await tap(seg('week'), g, 2600);
       await tap(seg('month'), g, 2600);
       await tap($('#prev'), g, 2400);
-      await tap(seg('week'), g, 2000);
+      await tap(seg('day'), g, 2000);
       finger.classList.remove('show'); await wait(3000, g);
     }
   }
@@ -415,6 +415,7 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.3 }).observe(stage);
   window.__set = (m, o) => { mode = m; off = o || 0; segBtns.forEach(b => b.classList.toggle('on', b.dataset.m === m)); $('#segI').style.transform = `translateX(${['day','week','month'].indexOf(m)*87}px)`; $('#pl').textContent = periodLabel(); cur.clear(); render(false); };
   const qm = location.search.match(/m=(\w+)(?:&o=(-?\d+))?/); if (qm) window.__set(qm[1], +(qm[2]||0));
+  if (!qm) window.__set('day');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('static')) startDemo();
 }
 </script>
