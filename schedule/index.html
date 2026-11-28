@@ -526,8 +526,7 @@
     let items = [];
     if (which === 'App') items = Object.entries(APPS).map(([k, a]) => [k, `${a.name} <small>${a.room}</small>`, k === form.app]);
     if (which === 'Course') items = APPS[form.app].courses.map(([n, d], i) => [i, `${n} <small>${dur(d)}</small>`, i === form.c]);
-    if (which === 'End'){ let i = ENDS.indexOf(form.end); if (i < 0) i = ENDS.findIndex(t => t >= form.end); i = Math.max(0, Math.min(ENDS.length - 5, i - 2));
-      items = ENDS.slice(i, i + 5).map(t => [t, `${ampm(t)} ${h12(t)} <small>까지</small>`, t === form.end]); }
+    if (which === 'End') items = [840, 900, 960, 1020, 1080].map(t => [t, `${ampm(t)} ${h12(t)} <small>까지</small>`, t === form.end]);   // 1시간 단위
     o.innerHTML = items.map(([v, h, cur]) => `<button data-v="${v}" class="${cur ? 'cur' : ''}">${h}</button>`).join('');
     o.style.top = (parseInt(btn.style.top) + 62) + 'px';
     o.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -673,7 +672,7 @@
       await wait(5000, g); openSum();
     }
     while (SHEET_MODE){                                    // 새 예약 화면: 완료 시간을 바꾸며 예상 시작 변화 보여주기
-      for (const t of [1000, 980, 1000, 1020]){ await tap($('#sEnd'), g, 800); await tap(optV(t), g, 2000); }
+      for (const t of [960, 1080, 1020]){ await tap($('#sEnd'), g, 800); await tap(optV(t), g, 2000); }
       await tap($('#sCourse'), g, 900); await tap(opt(2), g, 2400);
       finger.classList.remove('show'); await wait(2000, g);
       resetAll(); await wait(1200, g);
