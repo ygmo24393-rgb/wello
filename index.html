@@ -47,7 +47,7 @@
 .rsx{position:absolute;container-type:inline-size;pointer-events:none}
 #resq .rin{--u:calc(100cqw/910);position:absolute;inset:0;font-family:"Creato Display","Asta Sans",system-ui,sans-serif;color:#1E1F22}
 #resd .rin{--u:calc(100cqw/1837);position:absolute;inset:0;font-family:"Creato Display","Asta Sans",system-ui,sans-serif;color:#1E1F22}
-.rqt{position:absolute;left:calc(var(--u)*194);top:calc(var(--u)*195);font-size:calc(var(--u)*33);line-height:1.09;letter-spacing:-.025em;font-style:italic;white-space:nowrap}
+.rqt{position:absolute;left:calc(var(--u)*194);top:calc(var(--u)*183);font-size:calc(var(--u)*33);line-height:1.09;letter-spacing:-.025em;font-style:italic;white-space:nowrap}
 .rqt .l{display:block}
 .rqt .w{display:inline-block;background:linear-gradient(100deg,#0472F0,#2BA5FF 25%,#8FD2FF 45%,#2BA5FF 62%,#0582FE 80%,#0472F0);background-size:400% 100%;animation:rqsh 5s ease-in-out infinite alternate;animation-delay:var(--d,0s);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .12em;margin:-.08em .13em -.08em -.12em;opacity:0;filter:blur(8px);transform:translateY(.35em);transition:opacity .7s cubic-bezier(.22,.8,.2,1),filter .7s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1)}
 .rqt .w.on{opacity:1;filter:blur(0);transform:none}
@@ -2525,7 +2525,7 @@
  <div class="rp" data-s="0"><div class="rpk" id="rpk0">건조기 <small>자동 시작</small><svg viewBox="0 0 24 24"><path d="M9 5.6l6.4 6.4L9 18.4" transform="rotate(90 12 12)"/></svg></div><div class="rops"><div class="ro">식기세척기 <small>주방</small></div><div class="ro">세탁기 <small>세탁실</small></div><div class="ro">건조기 <small>세탁실</small></div><div class="ro">스타일러 <small>드레스룸</small></div><div class="ro">로봇청소기 <small>거실</small></div></div></div>
  <div class="rp" data-s="1"><div class="rpk" id="rpk1">표준 · 1시간 30분<svg viewBox="0 0 24 24"><path d="M9 5.6l6.4 6.4L9 18.4" transform="rotate(90 12 12)"/></svg></div><div class="rops"><div class="ro">표준 <small>1시간 30분</small></div><div class="ro">저온 <small>2시간</small></div><div class="ro">쾌속 <small>50분</small></div></div></div>
  <div class="rp" data-s="2"><div class="rpk" id="rpk2"><small>오늘 오후</small><span class="big">5:00</span><small>까지</small><svg viewBox="0 0 24 24"><path d="M9 5.6l6.4 6.4L9 18.4" transform="rotate(90 12 12)"/></svg></div><div class="rops"><div class="ro" data-t="990">오후 4:30 <small>까지</small></div><div class="ro" data-t="1000">오후 4:40 <small>까지</small></div><div class="ro" data-t="1010">오후 4:50 <small>까지</small></div><div class="ro" data-t="1020">오후 5:00 <small>까지</small></div><div class="ro" data-t="1030">오후 5:10 <small>까지</small></div></div></div>
- <div class="rdots"><i></i><i></i><i></i></div>
+ 
 </div></div>
 <div id="resd" class="rsx" style="left:2.1875%;top:82.5407%;width:95.6771%;aspect-ratio:1837/427"><div class="rin">
  <div class="rtoast" id="rtoast"><i class="tg"></i><b><span class="rtn" id="rtn">건조기</span> 예약 완료</b></div>
@@ -2757,14 +2757,14 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){run=true;o.disc
 
 <script>
 (()=>{const Q=[['Which appliance','would you like to use?'],['Which cycle','would you like to run?'],['What time','should it finish by?']];
-const $=id=>document.getElementById(id),qt=$('rqt'),P=[...document.querySelectorAll('#resq .rp')],D=[...document.querySelectorAll('#resq .rdots i')],O1=[...P[0].querySelectorAll('.ro')],O2=[...P[1].querySelectorAll('.ro')],O3=[...P[2].querySelectorAll('.ro')],toast=$('rtoast');
+const $=id=>document.getElementById(id),qt=$('rqt'),P=[...document.querySelectorAll('#resq .rp')],O1=[...P[0].querySelectorAll('.ro')],O2=[...P[1].querySelectorAll('.ro')],O3=[...P[2].querySelectorAll('.ro')],toast=$('rtoast');
 const AP=[['식기세척기','자동 시작'],['세탁기','자동 시작'],['건조기','자동 시작'],['스타일러','자동 시작'],['로봇청소기','자동 시작']],CR=['표준 · 1시간 30분','저온 · 2시간','쾌속 · 50분'];
 const CH=$('rpk0').querySelector('svg').outerHTML;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));let vis=false;const until=async()=>{while(!vis)await wait(300)};
 function setQ(i){const old=[...qt.querySelectorAll('.w')];old.forEach(w=>w.classList.add('out'));
  setTimeout(()=>{let n=0;qt.innerHTML=Q[i].map(l=>'<span class="l">'+l.split(' ').map(w=>'<span class="w" style="--d:'+(-(n++)*.35)+'s">'+w+'</span>').join('')+'</span>').join('');
  [...qt.querySelectorAll('.w')].forEach((w,k)=>setTimeout(()=>w.classList.add('on'),40+k*70));},old.length?380:0);
- P.forEach((p,k)=>p.classList.toggle('on',k===i));D.forEach((d,k)=>d.classList.toggle('on',k===i));}
+ P.forEach((p,k)=>p.classList.toggle('on',k===i));}
 const fmt=t=>`${Math.floor(t/60)%12||12}:${String(t%60).padStart(2,'0')}`;
 const bump=e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
 function pick0(k){O1.forEach((o,j)=>o.classList.toggle('cur',j===k));$('rpk0').innerHTML=AP[k][0]+' <small>'+AP[k][1]+'</small>'+CH;}
