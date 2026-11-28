@@ -2528,7 +2528,7 @@
  
 </div></div>
 <div id="resd" class="rsx" style="left:2.1875%;top:82.5407%;width:95.6771%;aspect-ratio:1837/427"><div class="rin">
- <div class="rtoast" id="rtoast"><i class="tg"></i><b><span class="rtn" id="rtn">건조기</span> 예약 완료</b></div>
+ <div class="rtoast" id="rtoast"><i class="tg"></i><b><span class="rtn" id="rtn">건조기 예약 완료</span></b></div>
 </div></div>
 
 <div class="devpin" id="devpin" style="top:32.4439%;height:calc(100% * 720/33621)"><div class="devstick" id="devstick"><div class="devbox" id="devbox"><div class="devst" id="devst"></div><div class="devsh" id="devsh"><div class="devsc" id="devsc"><iframe class="wp" src="wallpad/?v=4" title="월패드" loading="lazy" tabindex="-1"></iframe><iframe class="mb" src="adjust/?bare&amp;v=791201" title="모바일" loading="lazy" tabindex="-1"></iframe></div></div></div>
@@ -2771,7 +2771,7 @@ function pick0(k){O1.forEach((o,j)=>o.classList.toggle('cur',j===k));$('rpk0').i
 function pick1(k){O2.forEach((o,j)=>o.classList.toggle('cur',j===k));$('rpk1').innerHTML=CR[k]+CH;}
 function pick2(t){O3.forEach(o=>o.classList.toggle('cur',+o.dataset.t===t));$('rpk2').innerHTML='<small>오늘 오후</small><span class="big">'+fmt(t)+'</span><small>까지</small>'+CH;}
 toast.classList.add('on');
-{const N=['건조기','스타일러','식기세척기','세탁기','로봇청소기'],e=$('rtn');let i=0;setInterval(()=>{toast.classList.remove('on');setTimeout(()=>{i=(i+1)%N.length;e.textContent=N[i];toast.classList.add('on');},800);},3200);
+{const N=['건조기 예약 완료','세탁기 작동 시작','스타일러 예약 완료','식기세척기 작동 시작','로봇청소기 예약 완료','건조기 작동 시작'],e=$('rtn');let i=0;setInterval(()=>{toast.classList.remove('on');setTimeout(()=>{i=(i+1)%N.length;e.textContent=N[i];toast.classList.add('on');},800);},3200);
 new IntersectionObserver(es=>{if(es[0].isIntersecting)vis=true},{threshold:.15}).observe($('resd'));}
 async function loop(){for(;;){await until();
  pick0(2);pick1(0);pick2(1020);
