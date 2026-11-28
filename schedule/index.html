@@ -147,7 +147,7 @@
   .wheel{position:absolute;left:24px;width:348px;height:128px;border-radius:12px;background:#fff;border:1px solid #E4E6E9;z-index:5;overflow:hidden;
          opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease);box-shadow:0 14px 30px rgba(0,0,0,.08)}
   .wheel.show{opacity:1;transform:none;pointer-events:auto}
-  #sEnd.open{visibility:hidden}
+
   .wheel .wband{position:absolute;left:10px;right:10px;top:45px;height:38px;border-radius:10px;background:rgba(43,156,255,.08);box-shadow:inset 0 0 0 1px rgba(43,156,255,.25);pointer-events:none;z-index:1}
   .wheel .list{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:45px 0;cursor:grab;
          -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
@@ -179,7 +179,7 @@
   .toast .ta{height:40px;padding:0 14px 0 16px;border-radius:20px;background:#EEF6FF;color:var(--blue);font-size:14px;font-weight:500;letter-spacing:-.3px;display:flex;align-items:center;gap:4px}
   .toast .ta svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;fill:none}
   .toast .ta[hidden]{display:none}
-  .toast.noact{padding-right:22px}.toast.noact .ts{margin-right:0}
+  .toast.noact{padding-right:24px}.toast.noact .ts{display:none}
   .toast>*{opacity:0;transform:translateY(4px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
   .toast.show>*{opacity:1;transform:none}
   .toast.show .tt{transition-delay:.12s}.toast.show .ts{transition-delay:.2s}.toast.show .ta{transition-delay:.28s}
@@ -401,7 +401,7 @@
       const up = () => {
         el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
         el.classList.remove('moving');
-        if (moved){ if (b.start + D(b) > b.end) b.end = Math.ceil((b.start + D(b)) / 60) * 60; render(); toast('시작 시간 이동', `${APPS[b.app].name} · ${ampm(b.start)} ${h12(b.start)} 시작`, b.id); }
+        if (moved){ if (b.start + D(b) > b.end) b.end = Math.ceil((b.start + D(b)) / 60) * 60; render(); toast(`${APPS[b.app].name} 시작 시간 변경`); }
         else select(b.id);
       };
       el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
@@ -513,12 +513,12 @@
   function showOpts(which){
     if (openSel === which){ closeOpts(); return; }
     closeOpts(); openSel = which;
-    if (which === 'End'){ openWheel(); return; }
     const btn = $('#s' + which), o = $('#opts');
     let items = [];
     if (which === 'App') items = Object.entries(APPS).map(([k, a]) => [k, `${a.name} <small>${a.room}</small>`, k === form.app]);
     if (which === 'Course') items = APPS[form.app].courses.map(([n, d], i) => [i, `${n} <small>${dur(d)}</small>`, i === form.c]);
-    if (which === 'End') items = ENDS.map(t => [t, `${ampm(t)} ${h12(t)} <small>까지</small>`, t === form.end]);
+    if (which === 'End'){ let i = ENDS.indexOf(form.end); if (i < 0) i = ENDS.findIndex(t => t >= form.end); i = Math.max(0, Math.min(ENDS.length - 5, i - 2));
+      items = ENDS.slice(i, i + 5).map(t => [t, `${ampm(t)} ${h12(t)} <small>까지</small>`, t === form.end]); }
     o.innerHTML = items.map(([v, h, cur]) => `<button data-v="${v}" class="${cur ? 'cur' : ''}">${h}</button>`).join('');
     o.style.top = (parseInt(btn.style.top) + 62) + 'px';
     o.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -575,21 +575,21 @@
       const next = books.filter(x => x.start + D(x) > NOW).sort((p, q) => p.start - q.start)[0] || books[0];
       selId = next ? next.id : null; render();
     }, 350);
-    toast(`${APPS[b.app].name} 예약 취소`, `${ampm(b.start)} ${h12(b.start)} 일정이 빠졌어요`, null, true);
+    toast(`${APPS[b.app].name} 예약 취소`, '', null, true);
   };
   $('#go').onclick = () => {
     if (form.s == null) return;
     const d = APPS[form.app].courses[form.c][1];
     if (form.edit){
       const b = books.find(x => x.id === form.edit); Object.assign(b, { app:form.app, c:form.c, end:form.end, start:form.s });
-      closeSheet(); select(b.id); toast('일정 변경 완료', `${APPS[b.app].name} · ${ampm(b.start)} ${h12(b.start)} 시작`, b.id);
+      closeSheet(); select(b.id); toast(`${APPS[b.app].name} 일정 변경 완료`);
     } else {
       const used = l => books.some(b => b.lane === l && b.start < form.s + d && form.s < b.start + D(b));
       const lane = [0,1,2,3].find(l => !used(l)) ?? 1;
       const b = { id:'n' + (uid++), app:form.app, c:form.c, start:form.s, end:form.end, lane };
       books.push(b); closeSheet(); setDay(0);
       setTimeout(() => select(b.id), 250);
-      toast(`${APPS[b.app].name} 예약 완료`, `${ampm(b.start)} ${h12(b.start)} 시작 · ${endTxt(b.end)} 완료`, b.id);
+      toast(`${APPS[b.app].name} 예약 완료`);
     }
   };
 
@@ -651,6 +651,7 @@
   }
   const card = id => track.querySelector(`.bk[data-id="${id}"]`);
   const opt = i => $('#opts').querySelectorAll('button')[i];
+  const optV = v => $('#opts').querySelector(`button[data-v="${v}"]`);
   // 카드는 pointer 이벤트로 선택되므로 시연에서는 click을 선택으로 연결
   track.addEventListener('click', e => { const c = e.target.closest('.bk'); if (c && !e.isTrusted) select(c.dataset.id); });
   async function demo(g){
@@ -663,9 +664,7 @@
       await wait(5000, g); openSum();
     }
     while (SHEET_MODE){                                    // 새 예약 화면: 완료 시간을 바꾸며 예상 시작 변화 보여주기
-      await tap($('#sEnd'), g, 900);
-      for (const t of [900, 990, 840, 1020, 930]){ finger.classList.add('show'); place(wheel); wheelTo(t); await wait(2200, g); }
-      await tap($('#sEnd'), g, 900);
+      for (const t of [1000, 980, 1000, 1020]){ await tap($('#sEnd'), g, 800); await tap(optV(t), g, 2000); }
       await tap($('#sCourse'), g, 900); await tap(opt(2), g, 2400);
       finger.classList.remove('show'); await wait(2000, g);
       resetAll(); await wait(1200, g);
@@ -676,7 +675,7 @@
       await tap(card('b2'), g, 2400);                       // 세탁기 상세
       await tap($('#add'), g, 1400);                        // 새 예약
       await tap($('#sApp'), g, 900); await tap(opt(3), g, 1000);   // 스타일러
-      await tap($('#sEnd'), g, 900); place(wheel); wheelTo(900); await wait(1600, g); await tap($('#sEnd'), g, 700);   // 오후 3시까지
+      await tap($('#sEnd'), g, 900); await tap(optV(1000), g, 1200);   // 오후 4시 40분까지
       await tap($('#go'), g, 3200);                         // 예약하기
       finger.classList.remove('show');
       await wait(2500, g);
