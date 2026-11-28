@@ -102,6 +102,10 @@
 #erseg .sg i{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*4);width:calc(var(--u)*143);height:calc(var(--u)*62);border-radius:calc(var(--u)*31);background:#fff;box-shadow:0 calc(var(--u)*3) calc(var(--u)*12) rgba(20,30,50,.08),0 0 0 calc(var(--u)*1) rgba(20,30,50,.04);transition:transform .7s cubic-bezier(.65,0,.25,1)}
 #erseg .sg b{position:relative;flex:1;display:grid;place-items:center;font-weight:400;font-size:calc(var(--u)*25);letter-spacing:-.02em;color:#8A8F98;transition:color .5s}
 #erseg .sg b.on{color:#1E1F22}
+
+#ertx .et{--u:calc(100cqw/602);position:absolute;inset:0;font-family:"Creato Display","Asta Sans",system-ui,sans-serif;color:#1E1F22}
+#ertx .es{position:absolute;right:calc(var(--u)*52);top:calc(var(--u)*44);font-size:calc(var(--u)*44);letter-spacing:-.03em;font-weight:400}
+#ertx b{position:absolute;left:calc(var(--u)*52);bottom:calc(var(--u)*46);font-size:calc(var(--u)*58);line-height:1.06;letter-spacing:-.035em;font-weight:400}
 </style>
 </head><body>
 <div class="wrap">
@@ -2529,6 +2533,7 @@
 <div id="ersc" style="position:absolute;left:38.6458%;top:81.7022%;width:55.0000%;aspect-ratio:1280/720;border-radius:1.875%/3.333%;overflow:hidden;background:#F6F6F7"><iframe src="report/?v=4" title="에너지 리포트 화면" loading="lazy" style="display:block;width:100%;height:100%;border:0"></iframe></div>
 <div id="erseg" style="position:absolute;left:2.1875%;top:80.8276%;width:31.3542%;aspect-ratio:602/590;container-type:inline-size;pointer-events:none"><div class="sg"><i id="sgI"></i><b>Day</b><b>Week</b><b>Month</b></div></div>
 <div id="hmnav" style="position:absolute;left:2.1875%;top:62.3308%;width:31.3542%;aspect-ratio:602/761;overflow:hidden;container-type:inline-size;pointer-events:none"><iframe src="wallpad/?navonly&amp;v=2" title="내비게이션 바" loading="lazy" tabindex="-1" style="position:absolute;border:0;background:transparent;left:calc(100cqw*-1337.90/602);top:calc(100cqw*-129.80/602);width:calc(100cqw*1728/602);height:calc(100cqw*972/602)"></iframe></div>
+<div id="ertx" style="position:absolute;left:2.1875%;top:82.5881%;width:31.3542%;aspect-ratio:602/590;container-type:inline-size;pointer-events:none"><div class="et"><span class="es">Report</span><b>Your Energy,<br>At a Glance</b></div></div>
 <div id="resq" class="rsx" style="left:50.5208%;top:74.8997%;width:47.2917%;aspect-ratio:908/1000"><div class="rin">
  <div class="rqt" id="rqt"></div>
  <div class="rp" data-s="0"><div class="rpk" id="rpk0">건조기 <small>자동 시작</small><svg viewBox="0 0 24 24"><path d="M9 5.6l6.4 6.4L9 18.4" transform="rotate(90 12 12)"/></svg></div><div class="rops"><div class="ro">식기세척기 <small>주방</small></div><div class="ro">세탁기 <small>세탁실</small></div><div class="ro">건조기 <small>세탁실</small></div><div class="ro">스타일러 <small>드레스룸</small></div><div class="ro">로봇청소기 <small>거실</small></div></div></div>
