@@ -692,6 +692,9 @@
 }
 </script>
 <script>
+if(location.hash==='#new-booking'&&parent!==window){document.querySelector('.stage').style.borderRadius='0';}
+</script>
+<script>
 if(/inwp/.test(location.search)&&parent!==window){document.querySelectorAll('.nav span.n').forEach((s,i)=>{s.style.cursor='pointer';s.addEventListener('click',()=>parent.postMessage({wpnav:i},'*'));});}
 </script>
 </body>
