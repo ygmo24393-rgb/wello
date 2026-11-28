@@ -49,36 +49,35 @@
 #resd .rin{--u:calc(100cqw/1837);position:absolute;inset:0;font-family:"Creato Display","Asta Sans",system-ui,sans-serif;color:#1E1F22}
 .rqt{position:absolute;left:calc(var(--u)*156);top:calc(var(--u)*214);font-size:calc(var(--u)*33);line-height:1.09;letter-spacing:-.025em;font-style:italic;white-space:nowrap}
 .rqt .l{display:block}
-.rqt .w{display:inline-block;background:linear-gradient(90deg,#0582FE,#2BA5FF);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .12em;margin:-.08em .13em -.08em -.12em;opacity:0;filter:blur(8px);transform:translateY(.35em);transition:opacity .7s cubic-bezier(.22,.8,.2,1),filter .7s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1)}
+.rqt .w{display:inline-block;background:linear-gradient(100deg,#0472F0,#2BA5FF 25%,#8FD2FF 45%,#2BA5FF 62%,#0582FE 80%,#0472F0);background-size:400% 100%;animation:rqsh 5s ease-in-out infinite alternate;animation-delay:var(--d,0s);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .12em;margin:-.08em .13em -.08em -.12em;opacity:0;filter:blur(8px);transform:translateY(.35em);transition:opacity .7s cubic-bezier(.22,.8,.2,1),filter .7s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1)}
 .rqt .w.on{opacity:1;filter:blur(0);transform:none}
 .rqt .w.out{opacity:0;filter:blur(8px);transform:translateY(-.3em);transition-duration:.45s}
-.rp{position:absolute;left:calc(var(--u)*156);top:calc(var(--u)*380);width:calc(var(--u)*598);opacity:0;transform:translateY(calc(var(--u)*18));filter:blur(6px);transition:opacity .6s cubic-bezier(.22,.8,.2,1),transform .7s cubic-bezier(.22,.8,.2,1),filter .6s}
+.rp{position:absolute;left:calc(var(--u)*156);top:calc(var(--u)*350);width:calc(var(--u)*598);opacity:0;transform:translateY(calc(var(--u)*18));filter:blur(6px);transition:opacity .6s cubic-bezier(.22,.8,.2,1),transform .7s cubic-bezier(.22,.8,.2,1),filter .6s}
 .rp.on{opacity:1;transform:none;filter:blur(0);transition-delay:.25s}
-.rtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*12)}
-.rt{height:calc(var(--u)*150);border-radius:calc(var(--u)*20);background:#F6F6F7;border:calc(var(--u)*1.5) solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*14);font-size:calc(var(--u)*19);letter-spacing:-.02em;color:#4A5263;transition:background .4s,border-color .4s,color .4s,transform .4s cubic-bezier(.22,.8,.2,1)}
-.rt svg{width:calc(var(--u)*40);height:calc(var(--u)*40)}
-.rt.cur{background:#EEF6FF;border-color:#2B9CFF;color:#2B9CFF;transform:scale(1.03)}
-.rhd{display:flex;align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*20);color:#4A5263;margin-bottom:calc(var(--u)*20)}
-.rhd svg{width:calc(var(--u)*28);height:calc(var(--u)*28);color:#2B9CFF}
-.rrows{display:flex;flex-direction:column;gap:calc(var(--u)*12)}
-.rr{height:calc(var(--u)*84);border-radius:calc(var(--u)*20);background:#F6F6F7;border:calc(var(--u)*1.5) solid transparent;display:flex;align-items:center;padding:0 calc(var(--u)*30);font-size:calc(var(--u)*21);letter-spacing:-.02em;transition:background .4s,border-color .4s}
-.rr b{font-weight:500}.rr span{margin-left:auto;color:#8A8F98;font-size:calc(var(--u)*19)}
-.rr::after{content:"";width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;background:#2B9CFF;margin-left:calc(var(--u)*18);transform:scale(0);transition:transform .4s cubic-bezier(.22,.8,.2,1)}
-.rr.cur{background:#EEF6FF;border-color:#2B9CFF}.rr.cur::after{transform:scale(1)}
-.rwh{position:relative;height:calc(var(--u)*270);border-radius:calc(var(--u)*20);background:#F6F6F7;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
-.rwb{position:absolute;left:calc(var(--u)*16);right:calc(var(--u)*16);top:calc(var(--u)*102);height:calc(var(--u)*66);border-radius:calc(var(--u)*14);background:rgba(43,156,255,.1);border:calc(var(--u)*1.5) solid rgba(43,156,255,.35)}
-.rwl{position:absolute;left:0;right:0;top:0;transition:transform .9s cubic-bezier(.65,0,.25,1)}
-.rw{height:calc(var(--u)*90);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);font-size:calc(var(--u)*22);color:#A3A8B0;letter-spacing:-.02em;transition:color .5s}
-.rw b{font-weight:400;font-size:calc(var(--u)*32);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.rw small{font-size:calc(var(--u)*17)}
-.rw.cur{color:#1E1F22}
-.rest{margin-top:calc(var(--u)*14);height:calc(var(--u)*84);border-radius:calc(var(--u)*20);background:#F6F6F7;display:flex;align-items:center;padding:0 calc(var(--u)*30);gap:calc(var(--u)*12);font-size:calc(var(--u)*18);color:#8A8F98}
-.rest svg{width:calc(var(--u)*24);height:calc(var(--u)*24)}
-.rest b{margin-left:auto;font-weight:400;font-size:calc(var(--u)*34);letter-spacing:-.05em;color:#1E1F22;font-variant-numeric:tabular-nums}
-.rest b.bump{animation:rbump .5s cubic-bezier(.22,.8,.2,1)}
+.rp{--s:calc(var(--u)*598/348)}
+.rpk{height:calc(var(--s)*56);border-radius:calc(var(--s)*12);background:#fff;border:1px solid #CDD1D7;display:flex;align-items:center;padding:0 calc(var(--s)*20);gap:calc(var(--s)*10);font-size:calc(var(--s)*15);font-weight:500;letter-spacing:-.02em}
+.rpk small{font-size:calc(var(--s)*13);color:#8A8F98;font-weight:400}
+.rpk svg{margin-left:auto;width:calc(var(--s)*22);height:calc(var(--s)*22);stroke:#1E1F22;stroke-width:1.4;fill:none;transform:rotate(180deg)}
+.rops{margin-top:calc(var(--s)*6);border-radius:calc(var(--s)*12);background:#fff;border:1px solid #E4E6E9;padding:calc(var(--s)*6);box-shadow:0 calc(var(--s)*14) calc(var(--s)*30) rgba(0,0,0,.1)}
+.ro{display:flex;height:calc(var(--s)*42);align-items:center;gap:calc(var(--s)*6);padding:0 calc(var(--s)*14);border-radius:calc(var(--s)*8);font-size:calc(var(--s)*14);letter-spacing:-.02em;transition:background .3s}
+.ro small{color:#8A8F98;font-size:calc(var(--s)*13)}
+.ro::after{content:"";margin-left:auto;width:calc(var(--s)*6);height:calc(var(--s)*6);border-radius:50%;background:#2B9CFF;transform:scale(0);transition:transform .35s cubic-bezier(.22,.8,.2,1)}
+.ro.cur{background:#F4F8FD}.ro.cur::after{transform:scale(1)}
+.rwh{position:relative;height:calc(var(--s)*128);border-radius:calc(var(--s)*12);background:#fff;border:1px solid #E4E6E9;overflow:hidden;box-shadow:0 calc(var(--s)*14) calc(var(--s)*30) rgba(0,0,0,.08)}
+.rwb{position:absolute;left:calc(var(--s)*10);right:calc(var(--s)*10);top:calc(var(--s)*45);height:calc(var(--s)*38);border-radius:calc(var(--s)*10);background:rgba(43,156,255,.08);box-shadow:inset 0 0 0 1px rgba(43,156,255,.25)}
+.rwl{position:absolute;left:0;right:0;top:0;transition:transform .9s cubic-bezier(.65,0,.25,1);-webkit-mask-image:none}
+.rwh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#fff,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,#fff)}
+.rit{height:calc(var(--s)*38);display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*8);font-size:calc(var(--s)*17);color:#9AA0A8;font-variant-numeric:tabular-nums;transition:color .4s,transform .4s}
+.rit small{font-size:calc(var(--s)*13);color:#B4B8BF}
+.rit.cur{color:#1E1F22;transform:scale(1.06)}.rit.cur small{color:#8A8F98}
+.rest{margin-top:calc(var(--s)*18);height:calc(var(--s)*56);border-radius:calc(var(--s)*12);background:#F1F2F4;display:flex;align-items:center;padding:0 calc(var(--s)*20);gap:calc(var(--s)*10);font-size:calc(var(--s)*13);color:#8A8F98}
+.rest svg{width:calc(var(--s)*20);height:calc(var(--s)*20)}
+.rest b{margin-left:auto;font-weight:400;font-size:calc(var(--s)*22);letter-spacing:-.045em;color:#1E1F22;font-variant-numeric:tabular-nums}
+.rest b.bump,.rest em.bump{animation:rbump .5s cubic-bezier(.22,.8,.2,1)}
+@keyframes rqsh{from{background-position:0% 50%}to{background-position:100% 50%}}
 @keyframes rbump{from{transform:translateY(30%);opacity:0}}
-.rest em{font-style:normal;font-size:calc(var(--u)*17)}
-.rdots{position:absolute;left:calc(var(--u)*156);top:calc(var(--u)*884);display:flex;gap:calc(var(--u)*8)}
+.rest em{font-style:normal;font-size:calc(var(--s)*13);font-variant-numeric:tabular-nums}
+.rdots{position:absolute;left:calc(var(--u)*156);top:calc(var(--u)*928);display:flex;gap:calc(var(--u)*8)}
 .rdots i{width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:calc(var(--u)*4);background:#DFE1E5;transition:width .5s cubic-bezier(.22,.8,.2,1),background .5s}
 .rdots i.on{width:calc(var(--u)*28);background:#2B9CFF}
 .rtoast{position:absolute;left:50%;top:50%;height:calc(var(--u)*100);display:flex;align-items:center;padding:0 calc(var(--u)*14) 0 calc(var(--u)*32);background:#fff;border:calc(var(--u)*1.5) solid rgba(20,24,32,.07);border-radius:calc(var(--u)*50);box-shadow:0 calc(var(--u)*24) calc(var(--u)*60) rgba(20,24,32,.12),0 calc(var(--u)*3) calc(var(--u)*10) rgba(20,24,32,.05);white-space:nowrap;transform:translate(-50%,-50%) translateY(calc(var(--u)*-60)) scale(.96);opacity:0;transition:transform .8s cubic-bezier(.22,.8,.2,1),opacity .5s}
@@ -2520,9 +2519,9 @@
 <div id="schbk" style="container-type:inline-size;position:absolute;left:2.1354%;top:79.5188%;width:47.4479%;aspect-ratio:911/1000;border-radius:2.634%/2.4%;overflow:hidden"><iframe src="schedule/?v=4#new-booking" title="예약 화면" loading="lazy" style="position:absolute;left:-54.8847%;top:14%;width:140.5049%;height:72%;border:0;border-radius:2.173cqw;box-shadow:0 0 0 1.427cqw #222324,-.6cqw 2.4cqw 4cqw .4cqw rgba(20,24,32,.32)"></iframe></div>
 <div id="resq" class="rsx" style="left:50.4688%;top:79.5188%;width:47.3958%;aspect-ratio:910/1000"><div class="rin">
  <div class="rqt" id="rqt"></div>
- <div class="rp" data-s="0"><div class="rtiles"><div class="rt" data-k="dish"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.7 15.9V4.4q0-1.6 1.6-1.6h11.4q1.6 0 1.6 1.6v11.5"/><path d="M4.7 6.6h14.6"/><path d="M8 15.6v-3.5a2 2 0 0 1 4 0v3.5m3.3 0v-3.5c0-.98-.2-1.520-.6-2"/><path d="M4.7 16h14.6l1.35 4.1q.34 1.05-.8 1.05H4.15q-1.14 0-.8-1.050Z"/></g></svg><span>식기세척기</span></div><div class="rt" data-k="washer"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="2.5" width="16.4" height="19" rx="1.6"/><path d="M3.8 7.1h16.4M7.3 4.8h2.6"/><circle cx="12" cy="14.1" r="4.55"/><path d="M8.1 14.4c1.3-1.05 2.65-1 3.95 0s2.7 1.05 3.95 0"/></g></svg><span>세탁기</span></div><div class="rt" data-k="dryer"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="2.5" width="16.4" height="19" rx="1.6"/><path d="M3.8 7.1h16.4M7.3 4.8h2.6"/><rect x="7.2" y="10.1" width="9.6" height="8.4" rx="2.4"/><path d="M10.6 15.9c-1.1-1.45 1-1.95.1-3.3m3 3.3c-1.1-1.45 1-1.95.1-3.3"/></g></svg><span>건조기</span></div><div class="rt" data-k="styler"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.9" y="3.1" width="11.9" height="17.8" rx="1.15"/><path d="m15.65 3.2 3.45-1.1q.95-.3.95.7v18.4q0 1-.95.7l-3.45-1.1"/><path d="M8.55 8a1.3 1.3 0 0 1 2.6 0c0 1.1-1.3 1.15-1.3 2.25v.4l3.3 2.3v.8h-6.6v-.8l3.3-2.3"/></g></svg><span>스타일러</span></div><div class="rt" data-k="robot"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="11.1" rx="9.45" ry="5.95"/><path d="M2.55 11.1v2.7c0 3.3 4.23 5.950 9.45 5.95s9.45-2.65 9.45-5.95v-2.7"/><ellipse cx="11.9" cy="9.9" rx="2.45" ry="1.55"/></g></svg><span>로봇청소기</span></div></div></div>
- <div class="rp" data-s="1"><div class="rhd"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="2.5" width="16.4" height="19" rx="1.6"/><path d="M3.8 7.1h16.4M7.3 4.8h2.6"/><rect x="7.2" y="10.1" width="9.6" height="8.4" rx="2.4"/><path d="M10.6 15.9c-1.1-1.45 1-1.95.1-3.3m3 3.3c-1.1-1.45 1-1.95.1-3.3"/></g></svg><span>건조기</span></div><div class="rrows"><div class="rr"><b>표준</b><span>1시간 30분</span></div><div class="rr"><b>저온</b><span>2시간</span></div><div class="rr"><b>쾌속</b><span>50분</span></div></div></div>
- <div class="rp" data-s="2"><div class="rwh"><div class="rwl" id="rwl"><div class="rw" data-t="940">오후 <b>3:40</b><small>까지</small></div><div class="rw" data-t="950">오후 <b>3:50</b><small>까지</small></div><div class="rw" data-t="960">오후 <b>4:00</b><small>까지</small></div><div class="rw" data-t="970">오후 <b>4:10</b><small>까지</small></div><div class="rw" data-t="980">오후 <b>4:20</b><small>까지</small></div><div class="rw" data-t="990">오후 <b>4:30</b><small>까지</small></div><div class="rw" data-t="1000">오후 <b>4:40</b><small>까지</small></div><div class="rw" data-t="1010">오후 <b>4:50</b><small>까지</small></div><div class="rw" data-t="1020">오후 <b>5:00</b><small>까지</small></div><div class="rw" data-t="1030">오후 <b>5:10</b><small>까지</small></div><div class="rw" data-t="1040">오후 <b>5:20</b><small>까지</small></div><div class="rw" data-t="1050">오후 <b>5:30</b><small>까지</small></div><div class="rw" data-t="1060">오후 <b>5:40</b><small>까지</small></div><div class="rw" data-t="1070">오후 <b>5:50</b><small>까지</small></div></div><div class="rwb"></div></div><div class="rest"><svg viewBox="0 0 24 24"><path fill="#2B9CFF" d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5-.5-5.6-4.9-10-10.5-10.5C7.1 11.5 11.5 7.1 12 1.5Z"/></svg><span>예상 시작</span><b id="rest">3:30</b><em id="ree">오후 5:00 완료</em></div></div>
+ <div class="rp" data-s="0"><div class="rpk" id="rpk0">건조기 <small>자동 시작</small><svg viewBox="0 0 24 24"><path d="M9 5.6l6.4 6.4L9 18.4" transform="rotate(90 12 12)"/></svg></div><div class="rops"><div class="ro">식기세척기 <small>주방</small></div><div class="ro">세탁기 <small>세탁실</small></div><div class="ro">건조기 <small>세탁실</small></div><div class="ro">스타일러 <small>드레스룸</small></div><div class="ro">로봇청소기 <small>거실</small></div></div></div>
+ <div class="rp" data-s="1"><div class="rpk" id="rpk1">표준 · 1시간 30분<svg viewBox="0 0 24 24"><path d="M9 5.6l6.4 6.4L9 18.4" transform="rotate(90 12 12)"/></svg></div><div class="rops"><div class="ro">표준 <small>1시간 30분</small></div><div class="ro">저온 <small>2시간</small></div><div class="ro">쾌속 <small>50분</small></div></div></div>
+ <div class="rp" data-s="2"><div class="rwh"><div class="rwb"></div><div class="rwl" id="rwl"><div class="rit" data-t="940">오후 3:40 <small>까지</small></div><div class="rit" data-t="950">오후 3:50 <small>까지</small></div><div class="rit" data-t="960">오후 4:00 <small>까지</small></div><div class="rit" data-t="970">오후 4:10 <small>까지</small></div><div class="rit" data-t="980">오후 4:20 <small>까지</small></div><div class="rit" data-t="990">오후 4:30 <small>까지</small></div><div class="rit" data-t="1000">오후 4:40 <small>까지</small></div><div class="rit" data-t="1010">오후 4:50 <small>까지</small></div><div class="rit" data-t="1020">오후 5:00 <small>까지</small></div><div class="rit" data-t="1030">오후 5:10 <small>까지</small></div><div class="rit" data-t="1040">오후 5:20 <small>까지</small></div><div class="rit" data-t="1050">오후 5:30 <small>까지</small></div><div class="rit" data-t="1060">오후 5:40 <small>까지</small></div><div class="rit" data-t="1070">오후 5:50 <small>까지</small></div></div></div><div class="rest"><svg viewBox="0 0 24 24"><g transform="translate(2 2) scale(1.25)"><path d="M8.06823 0.00183425C8.09238 0.00308142 8.11621 0.00650903 8.14006 0.00908363C8.15316 0.0105106 8.16641 0.0108767 8.17956 0.0127083C8.18306 0.0131976 8.18684 0.0134003 8.19033 0.0139165C8.21817 0.0180303 8.24561 0.0237452 8.27293 0.0296235C8.29101 0.0334886 8.30904 0.0371176 8.3268 0.0417058C8.34579 0.0466497 8.36438 0.0528401 8.38306 0.058621C8.40563 0.0655515 8.42811 0.072289 8.4501 0.0803692C8.4708 0.0880287 8.49091 0.0970629 8.51115 0.105742C8.52949 0.113569 8.54834 0.12008 8.56621 0.128698C8.58377 0.137194 8.60055 0.147228 8.61769 0.156488C8.78941 0.24904 8.93674 0.377852 9.05103 0.532247C9.0605 0.545029 9.06833 0.558969 9.07736 0.572119C9.1657 0.700871 9.23241 0.844414 9.27129 0.998623C9.27458 1.01176 9.27676 1.02518 9.27966 1.0385C9.28651 1.06966 9.29302 1.1009 9.29762 1.13274C9.29813 1.13627 9.29953 1.14007 9.30002 1.14361C9.48778 2.51231 9.52415 3.77482 10.1667 4.842C10.6924 5.71484 11.7881 6.65314 14.688 6.65314C15.4127 6.65328 16 7.24707 16 7.97856C16 7.98583 15.9989 7.99307 15.9988 8.00031C15.9989 8.00795 16 8.0156 16 8.02327C16 8.75477 15.4127 9.34855 14.688 9.3487C11.788 9.3487 10.6924 10.287 10.1667 11.1598C9.52413 12.227 9.4878 13.4895 9.30002 14.8582C9.29494 14.8955 9.2866 14.9318 9.27847 14.9682C9.27623 14.9782 9.27494 14.9884 9.27248 14.9984C9.23381 15.1541 9.16638 15.2986 9.07736 15.4285C9.06834 15.4417 9.0605 15.4556 9.05103 15.4684C8.98371 15.5594 8.90493 15.6412 8.8164 15.7124C8.80615 15.7207 8.79576 15.7287 8.78528 15.7366C8.77216 15.7465 8.75808 15.755 8.74458 15.7644C8.68905 15.8032 8.63197 15.8397 8.571 15.8695C8.54723 15.8811 8.52258 15.8907 8.49798 15.9009C8.48243 15.9074 8.46711 15.9144 8.45129 15.9203C8.42896 15.9285 8.40601 15.935 8.38306 15.942C8.36436 15.9478 8.34581 15.954 8.3268 15.9589C8.30903 15.9635 8.29102 15.9671 8.27293 15.971C8.24558 15.9769 8.2182 15.9826 8.19033 15.9867C8.18685 15.9872 8.18305 15.9886 8.17956 15.9891C8.16602 15.991 8.15236 15.9913 8.13886 15.9928C8.11582 15.9952 8.09275 15.9976 8.06943 15.9988C8.04617 16.0001 8.02307 16 8 16C7.97693 16 7.95383 16.0001 7.93057 15.9988C7.90765 15.9976 7.88499 15.9952 7.86234 15.9928C7.84845 15.9913 7.83438 15.9911 7.82044 15.9891C7.81647 15.9886 7.81243 15.9873 7.80847 15.9867C7.77859 15.9823 7.74917 15.9763 7.71989 15.9698C7.70507 15.9665 7.6902 15.9639 7.67559 15.9601C7.65327 15.9544 7.63165 15.9465 7.60976 15.9396C7.58929 15.9332 7.56869 15.9276 7.54871 15.9203C7.53136 15.9138 7.51425 15.9069 7.49723 15.8997C7.47419 15.8901 7.4513 15.8804 7.429 15.8695C7.40584 15.8582 7.38318 15.8459 7.36077 15.8333C7.34873 15.8265 7.33664 15.8199 7.32485 15.8127C7.30511 15.8007 7.28647 15.7871 7.2674 15.7741C7.14417 15.6901 7.03568 15.5874 6.94778 15.4684C6.93832 15.4556 6.93045 15.4417 6.92144 15.4285C6.8326 15.2987 6.76491 15.1539 6.72632 14.9984C6.72387 14.9884 6.72257 14.9782 6.72034 14.9682C6.71293 14.9351 6.70605 14.9018 6.70118 14.8679C6.70073 14.8648 6.70041 14.8613 6.69999 14.8582C6.51221 13.4895 6.47586 12.227 5.83331 11.1598C5.30756 10.287 4.21183 9.3487 1.31199 9.3487C0.587401 9.3484 0 8.75468 0 8.02327V7.97856C0 7.2471 0.58733 6.65334 1.31199 6.65314C4.21165 6.65314 5.30752 5.71478 5.83331 4.842C6.47581 3.77488 6.51224 2.51222 6.69999 1.14361C6.70045 1.1402 6.70069 1.13614 6.70118 1.13274C6.70578 1.10093 6.7123 1.06963 6.71914 1.0385C6.72204 1.02519 6.72423 1.01175 6.72752 0.998623C6.76634 0.844559 6.83324 0.700785 6.92144 0.572119C6.93046 0.558972 6.93832 0.545027 6.94778 0.532247C7.03911 0.408736 7.15255 0.302385 7.28176 0.216899C7.29573 0.207652 7.30934 0.19782 7.32366 0.18911C7.33573 0.181775 7.34843 0.175525 7.36077 0.16857C7.38334 0.155815 7.40568 0.142525 7.429 0.131115C7.45129 0.120252 7.4742 0.110534 7.49723 0.100909C7.51472 0.0935595 7.53207 0.0857531 7.5499 0.0791609C7.56279 0.0744269 7.57631 0.0714201 7.58941 0.0670786C7.74029 0.016679 7.90185 -0.0070624 8.06823 0.00183425Z" fill="#0E7DFB"/></g></svg><span>예상 시작</span><b id="rest">3:30</b><em id="ree">오후 5:00 완료</em></div></div>
  <div class="rdots"><i></i><i></i><i></i></div>
 </div></div>
 <div id="resd" class="rsx" style="left:2.1875%;top:82.5407%;width:95.6771%;aspect-ratio:1837/427"><div class="rin">
@@ -2755,27 +2754,31 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){run=true;o.disc
 
 <script>
 (()=>{const Q=[['Which appliance','would you like to use?'],['Which cycle','would you like to run?'],['What time','should it finish by?']];
-const $=id=>document.getElementById(id),qt=$('rqt'),P=[...document.querySelectorAll('#resq .rp')],D=[...document.querySelectorAll('#resq .rdots i')],T=[...document.querySelectorAll('#resq .rt')],R=[...document.querySelectorAll('#resq .rr')],WL=$('rwl'),WR=[...WL.children],toast=$('rtoast');
-const wait=ms=>new Promise(r=>setTimeout(r,ms));let vis=false;
-const until=async()=>{while(!vis)await wait(300)};
+const $=id=>document.getElementById(id),qt=$('rqt'),P=[...document.querySelectorAll('#resq .rp')],D=[...document.querySelectorAll('#resq .rdots i')],O1=[...P[0].querySelectorAll('.ro')],O2=[...P[1].querySelectorAll('.ro')],WL=$('rwl'),WR=[...WL.children],toast=$('rtoast');
+const AP=[['식기세척기','자동 시작'],['세탁기','자동 시작'],['건조기','자동 시작'],['스타일러','자동 시작'],['로봇청소기','자동 시작']],CR=['표준 · 1시간 30분','저온 · 2시간','쾌속 · 50분'];
+const CH=$('rpk0').querySelector('svg').outerHTML;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let vis=false;const until=async()=>{while(!vis)await wait(300)};
 function setQ(i){const old=[...qt.querySelectorAll('.w')];old.forEach(w=>w.classList.add('out'));
- setTimeout(()=>{qt.innerHTML=Q[i].map(l=>'<span class="l">'+l.split(' ').map(w=>'<span class="w">'+w+'</span>').join('')+'</span>').join('');
+ setTimeout(()=>{let n=0;qt.innerHTML=Q[i].map(l=>'<span class="l">'+l.split(' ').map(w=>'<span class="w" style="--d:'+(-(n++)*.35)+'s">'+w+'</span>').join('')+'</span>').join('');
  [...qt.querySelectorAll('.w')].forEach((w,k)=>setTimeout(()=>w.classList.add('on'),40+k*70));},old.length?380:0);
  P.forEach((p,k)=>p.classList.toggle('on',k===i));D.forEach((d,k)=>d.classList.toggle('on',k===i));}
 const fmt=t=>`${Math.floor(t/60)%12||12}:${String(t%60).padStart(2,'0')}`;
-function wheel(t){const k=WR.findIndex(r=>+r.dataset.t===t);const u=WL.parentElement.getBoundingClientRect().height/270;
- WL.style.transform=`translateY(${(135-45-k*90)*u}px)`;WR.forEach((r,j)=>r.classList.toggle('cur',j===k));
- const st=t-90,b=$('rest');b.textContent=fmt(st);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
- $('ree').textContent=`오후 ${fmt(t)} 완료`;$('rts').textContent=`오후 ${fmt(st)} 시작 · 오후 ${fmt(t)} 완료`;}
+const bump=e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
+function pick0(k){O1.forEach((o,j)=>o.classList.toggle('cur',j===k));$('rpk0').innerHTML=AP[k][0]+' <small>'+AP[k][1]+'</small>'+CH;}
+function pick1(k){O2.forEach((o,j)=>o.classList.toggle('cur',j===k));$('rpk1').innerHTML=CR[k]+CH;}
+function wheel(t,b){const k=WR.findIndex(r=>+r.dataset.t===t);const u=WL.parentElement.getBoundingClientRect().height/128;
+ WL.style.transform=`translateY(${(45-k*38)*u}px)`;WR.forEach((r,j)=>r.classList.toggle('cur',j===k));
+ const st=t-90;$('rest').textContent=fmt(st);$('ree').textContent=`오후 ${fmt(t)} 완료`;if(b){bump($('rest'));bump($('ree'));}
+ $('rts').textContent=`오후 ${fmt(st)} 시작 · 오후 ${fmt(t)} 완료`;}
+toast.classList.add('on');
 async function loop(){for(;;){await until();
- T.forEach(t=>t.classList.remove('cur'));R.forEach(r=>r.classList.remove('cur'));toast.classList.remove('on');wheel(1000);
- setQ(0);await wait(1400);for(const k of [0,1,4,2]){T.forEach((t,j)=>t.classList.toggle('cur',j===k));await wait(k===2?1800:650);}
- setQ(1);await wait(1500);for(const k of [1,0]){R.forEach((r,j)=>r.classList.toggle('cur',j===k));await wait(k===0?1800:750);}
- setQ(2);await wait(1400);for(const t of [1040,990,1020]){wheel(t);await wait(t===1020?1600:1100);}
- toast.classList.add('on');await wait(4200);}}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){setQ(0);toast.classList.add('on');return;}
+ pick0(2);pick1(0);wheel(1020);
+ setQ(0);await wait(1400);for(const k of [0,1,4,2]){pick0(k);await wait(k===2?1800:700);}
+ setQ(1);await wait(1500);for(const k of [1,2,0]){pick1(k);await wait(k===0?1800:750);}
+ setQ(2);await wait(1400);for(const t of [1040,990,1020]){wheel(t,true);await wait(t===1020?2200:1100);}
+ }}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){setQ(0);pick0(2);pick1(0);wheel(1020);return;}
 new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting)},{threshold:.15}).observe($('resq'));
-new IntersectionObserver(es=>{if(es[0].isIntersecting)vis=true},{threshold:.15}).observe($('resd'));
 addEventListener('resize',()=>{const c=WR.find(r=>r.classList.contains('cur'));c&&wheel(+c.dataset.t)});
 loop();})();
 </script>
