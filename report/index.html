@@ -403,12 +403,11 @@
   }
   const seg = m => segBtns.find(b => b.dataset.m === m);
   async function demo(g){
-    await wait(3000, g);                          // Week · 전주 먼저 보여주기
+    await wait(2600, g);                          // Day → Week → Month 순서로 반복
     while (true){
-      await tap(seg('day'), g, 2400);
-      await tap(seg('month'), g, 2400);
-      await tap(seg('week'), g, 2600);             // 다시 Week (10월 5일 ~ 11일)
-      finger.classList.remove('show'); await wait(2400, g);
+      await tap(seg('week'), g, 2600);
+      await tap(seg('month'), g, 2600);
+      await tap(seg('day'), g, 2600);
     }
   }
   function startDemo(){ const g = ++gen; demo(g).catch(e => { if (e !== ABORT) console.error(e); }); }
@@ -417,7 +416,7 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:.3 }).observe(stage);
   window.__set = (m, o) => { mode = m; off = o || 0; segBtns.forEach(b => b.classList.toggle('on', b.dataset.m === m)); $('#segI').style.transform = `translateX(${['day','week','month'].indexOf(m)*87}px)`; $('#pl').textContent = periodLabel(); cur.clear(); render(false); };
   const qm = location.search.match(/m=(\w+)(?:&o=(-?\d+))?/); if (qm) window.__set(qm[1], +(qm[2]||0));
-  if (!qm) window.__set('week', -1);              // 기본: Week · 전주
+  if (!qm) window.__set('day');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('static')) startDemo();
 }
 </script>
