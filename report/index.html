@@ -236,7 +236,8 @@
   };
   { const r = rnd(7); for (let i = 0; i < 31; i++){ BASE.month.gen.push(Math.round((17 + 5*Math.sin(i*.45) + 4*r()) * 10)/10); BASE.month.use.push(Math.round((14 + 3*Math.cos(i*.3) + 3*r()) * 10)/10); } }
 
-  let mode = 'week', off = 0;
+  let mode = 'week', off = -1;
+  const HOME = m => m === 'week' ? -1 : 0;        // Week 기본: 2026년 10월 5일 ~ 11일
 
   function periodLabel(){
     if (mode === 'day'){ const d = new Date(TODAY); d.setDate(d.getDate() + off); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${DOW[d.getDay()]})`; }
@@ -351,7 +352,7 @@
     count($('#vSave'), s.save, 0); count($('#vDiff'), s.diff, 0);
     $('#chipT').textContent = off === 0 ? D.cmp : D.cmp.replace('어제', '전날').replace('지난주', '전주').replace('지난달', '전달');
     apps.forEach((b, i) => count(b, s.apps[i], 1));
-    $('#next').disabled = off >= 0;
+    $('#next').disabled = off >= HOME(mode);
     if (anim){
       const sr = $('#series'); sr.classList.add('hide'); $('#xlab').style.opacity = 0;
       setTimeout(() => { drawChart(true); scrollToNow(true); sr.classList.remove("hide"); $("#xlab").style.opacity = 1; }, 180);
@@ -369,16 +370,16 @@
   }
   const segBtns = [...document.querySelectorAll('.seg button')];
   function setMode(m){
-    if (m === mode && off === 0) return;
+    if (m === mode && off === HOME(m)) return;
     const dir = ['day','week','month'].indexOf(m) > ['day','week','month'].indexOf(mode) ? 1 : -1;
-    mode = m; off = 0;
+    mode = m; off = HOME(m);
     segBtns.forEach(b => b.classList.toggle('on', b.dataset.m === m));
     $('#segI').style.transform = `translateX(${['day','week','month'].indexOf(m) * 87}px)`;
     swapLabel(dir); render(true);
   }
   segBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
   $('#prev').onclick = () => { off--; swapLabel(-1); render(true); };
-  $('#next').onclick = () => { if (off >= 0) return; off++; swapLabel(1); render(true); };
+  $('#next').onclick = () => { if (off >= HOME(mode)) return; off++; swapLabel(1); render(true); };
   document.querySelectorAll('.card .rf').forEach(r => r.parentElement.addEventListener('click', () => {
     const c = r.parentElement; c.classList.remove('spin'); void c.offsetWidth; c.classList.add('spin'); setTimeout(() => c.classList.remove('spin'), 650);
   }));
@@ -406,8 +407,7 @@
     while (true){
       await tap(seg('day'), g, 2400);
       await tap(seg('month'), g, 2400);
-      await tap(seg('week'), g, 1600);
-      await tap($('#prev'), g, 2600);              // 다시 Week · 전주
+      await tap(seg('week'), g, 2600);             // 다시 Week (10월 5일 ~ 11일)
       finger.classList.remove('show'); await wait(2400, g);
     }
   }
