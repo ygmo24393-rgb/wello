@@ -739,7 +739,7 @@
     let k = 0;
     setInterval(() => { k = (k + 1) % bs.length; bs.forEach(x => x.classList.toggle('active', x === bs[k])); moveInd(bs[k]); }, 1600);
   }
-  else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) startDemo();
+  else if (!/static/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) startDemo();
 
   updateTotals(); useBase = 2.7; apply();
 })();
