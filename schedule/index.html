@@ -683,8 +683,10 @@
       await tap(card('b3'), g, 2800);                       // 건조기 상세
       await tap(btrack.querySelector('.bar[data-h="14"]'), g, 2600); // 발전 예측 → 타임라인 하이라이트
       await tap(card('b2'), g, 2400);                       // 세탁기 상세
-      await tap($('#add'), g, 1800);                        // 새 예약 화면 잠깐 열고
-      await tap($('#shClose'), g, 1200);                    // 바로 닫기 (예약 과정은 아래 섹션에서)
+      if (!/nosheet/.test(location.search)){
+        await tap($('#add'), g, 1800);                      // 새 예약 화면 잠깐 열고
+        await tap($('#shClose'), g, 1200);                  // 바로 닫기 (예약 과정은 아래 섹션에서)
+      }
       finger.classList.remove('show');
       await wait(2500, g);
       resetAll();
