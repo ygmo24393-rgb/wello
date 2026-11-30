@@ -245,8 +245,17 @@
   .avatar{position:absolute;left:18px;width:32px;height:32px;border-radius:50%;background:#fff;color:#1E1F22;display:grid;place-items:center;font-size:13px;box-shadow:0 0 0 1px #E4E6E9}
   .avatar.more{color:#8A8F98;font-size:12px;box-shadow:0 0 0 2px #fff}
 
-  .toast{position:absolute;left:50%;top:24px;transform:translate(-50%,-80px);background:#FFFFFF;border:1px solid rgba(0,0,0,.07);padding:11px 18px;border-radius:12px;font-size:13px;z-index:50;transition:transform .5s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.1)}
-  .toast.show{transform:translate(-50%,0)}
+  .toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-96px) scale(.96);opacity:0;display:flex;align-items:center;height:56px;padding:0 8px 0 18px;background:#FFFFFF;border:1px solid rgba(20,24,32,.07);border-radius:28px;z-index:50;transition:transform .6s var(--ease),opacity .4s var(--ease);box-shadow:0 14px 40px rgba(20,24,32,.12),0 2px 6px rgba(20,24,32,.05);white-space:nowrap;pointer-events:none}
+  .toast.show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+  .toast .tg{position:relative;width:20px;height:20px;border-radius:50%;background:rgba(43,156,255,.16);flex:none;margin-right:12px}
+  .toast .tg::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--blue)}
+  .toast.show .tg::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(43,156,255,.22);animation:tgp 1.6s var(--ease) .3s infinite}
+  @keyframes tgp{from{transform:scale(1);opacity:1}to{transform:scale(1.9);opacity:0}}
+  .toast.off .tg{background:#ECEDEF}.toast.off .tg::after{background:#A3A8B0}.toast.off .tg::before{display:none}
+  .toast .tt{font-size:16px;font-weight:500;letter-spacing:-.3px;color:#1E1F22}
+  .toast>*{opacity:0;transform:translateY(4px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  .toast.show>*{opacity:1;transform:none}
+  .toast{padding-right:24px}
 
   /* 자동 시연 커서 */
   .finger{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;z-index:60;pointer-events:none;
@@ -350,7 +359,7 @@
   </nav>
   <div class="set fade-ui"><svg viewBox="0 0 24 24"><g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.1 7.4h2.5m5.4 0h9.9M3.1 16.6H13m5.4 0h2.5"/><circle cx="8.3" cy="7.4" r="2.7"/><circle cx="15.7" cy="16.6" r="2.7"/></g></svg></div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast"><i class="tg"></i><b class="tt" id="tT"></b></div>
   <div class="finger" id="finger" aria-hidden="true"></div>
 </div>
 
@@ -430,7 +439,7 @@
     el.querySelector('.act-sched').addEventListener('click', e => {
       e.stopPropagation(); setPower(d, false);
       el.querySelector('.mode').textContent = '내일 오전 10:00 예약됨';
-      toast(`${d.name}을(를) 내일 오전 10시로 예약했어요`);
+      toast(`${d.name} 예약 완료`);
     });
     el.querySelector('.act-close').addEventListener('click', e => {
       e.stopPropagation(); d.open=false; el.classList.remove('open'); d.paint();
@@ -660,7 +669,7 @@
 
   /* ---------- 토스트 ---------- */
   let tt;
-  function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2200); }
+  function toast(msg){ const t = $('#toast'); t.classList.remove('show'); void t.offsetWidth; $('#tT').textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 3400); }
 
 
   /* ---------- 자동 시연 (처음 보는 사람용) ---------- */
