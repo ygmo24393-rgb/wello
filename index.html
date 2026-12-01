@@ -2818,10 +2818,43 @@ await T(2400);out=true;w.forEach((e,i)=>go(i,0,650));await T(800);}})();})();
 #lgmark{transition:opacity .6s ease,filter .6s ease}
 #seclogo.m0 #lgmark{opacity:0;filter:blur(6px)}
 #lgmark path{transition:fill .6s ease}#seclogo.m1 #lgmark path{fill:#C6C7CC}
+#lgmark path:not(.lgsy){transition:fill .6s ease,opacity .8s cubic-bezier(.25,1,.5,1),filter .8s cubic-bezier(.25,1,.5,1)}#seclogo.sb #lgmark path:not(.lgsy){opacity:0;filter:blur(8px);transition:none}
 </style>
 <script>
+/* 로고 카드: 심볼 구성 인터랙션 (패널 격자 → 십자 격자 → 확대 → 가이드 원 → 심볼 채움 → 워드마크·가이드) */
 (()=>{const S=document.getElementById('seclogo');if(!S)return;const T=ms=>new Promise(r=>setTimeout(r,ms));const set=c=>S.setAttribute('class','pgb '+c);let run=false;
-const loop=async()=>{for(;;){set('');await T(1600);set('m0');await T(500);set('m0 g1');await T(1000);set('m0 g1 g2');await T(700);set('m1 g1 g2');await T(1900);set('g1 g2 gx');await T(900);}};
+const NS='http://www.w3.org/2000/svg',mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mark=document.getElementById('lgmark');const sym=[...mark.querySelectorAll('path')].filter(p=>/translate\(-17/.test(p.getAttribute('transform')||''));sym.forEach(p=>p.classList.add('lgsy'));
+let B=null;if(sym.length){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;sym.forEach(p=>{const b=p.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});B={cx:(x0+x1)/2,cy:(y0+y1)/2,c:Math.max(x1-x0,y1-y0)}}
+let O=null;
+if(B&&!reduce){const {cx,cy,c}=B;const ST='#C9CACF',VE={'vector-effect':'non-scaling-stroke'};
+ const outer=mk('g',{'clip-path':'url(#lgclip)',style:'pointer-events:none'},S);const m=mk('g',{transform:mark.getAttribute('transform')},outer);const t17=mk('g',{transform:'translate(-17 0)'},m);
+ const Z=mk('g',{},t17);
+ const fine=mk('g',{opacity:0},Z);for(let k=-8;k<=8;k++){const v=k*c/4;mk('line',{x1:cx-2*c,y1:cy+v,x2:cx+2*c,y2:cy+v,stroke:'#E3E4E7','stroke-width':.6,...VE},fine);mk('line',{x1:cx+v,y1:cy-2*c,x2:cx+v,y2:cy+2*c,stroke:'#E3E4E7','stroke-width':.6,...VE},fine)}
+ const sq=mk('g',{opacity:0},Z);const g=c*.035,rr=c*.2;const sqs=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=cx-2*c+i*c+g,y=cy-2*c+j*c+g;sqs.push(mk('rect',{x,y,width:c-2*g,height:c-2*g,rx:rr,fill:'none',stroke:ST,'stroke-width':1,...VE,style:'transform-box:fill-box;transform-origin:center'},sq))}
+ const defs=mk('defs',{},Z);const base=mk('g',{id:'lgsymsrc'},defs);sym.forEach(p=>{const q=p.cloneNode();q.removeAttribute('transform');q.removeAttribute('fill');base.appendChild(q)});
+ const lat=mk('g',{opacity:0},Z);const crosses=[];for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const u=mk('use',{href:'#lgsymsrc',x:i*c,y:j*c,fill:'none',stroke:ST,'stroke-width':1,...VE},lat);u.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','#lgsymsrc');crosses.push([u,Math.max(Math.abs(i),Math.abs(j))])}
+ const cir=mk('g',{opacity:0},Z);const circ=[mk('circle',{cx,cy,r:c*.56},cir)];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>circ.push(mk('circle',{cx:cx+a*c*.27,cy:cy+b*c*.27,r:c*.25},cir)));
+ circ.forEach(e=>{for(const k in VE)e.setAttribute(k,VE[k]);e.setAttribute('fill','none');e.setAttribute('stroke','#D2D3D7');e.setAttribute('stroke-width',1);e.setAttribute('pathLength',1);e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1});
+ const fill=mk('use',{href:'#lgsymsrc',fill:'#C6C7CC','fill-opacity':0},Z);fill.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','#lgsymsrc');
+ outer.style.opacity=0;O={outer,Z,fine,sq,sqs,lat,crosses,cir,circ,fill,cx,cy};}
+const E={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,o:t=>1-Math.pow(1-t,3),back:t=>{const k=1.4;return 1+(k+1)*Math.pow(t-1,3)+k*Math.pow(t-1,2)}};
+const tw=(ms,fn,ez=E.io)=>new Promise(r=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/ms);fn(ez(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+const L=(a,b,t)=>a+(b-a)*t;let zs=1,PX=0,PY=0;const zoom=(s,px=PX,py=PY)=>{zs=s;PX=px;PY=py;O.Z.setAttribute('transform',`translate(${px} ${py}) scale(${s}) translate(${-O.cx} ${-O.cy})`)};
+const build=async()=>{const o=O;o.outer.style.opacity=1;const KX=(960.5+144)/1.15+17,KY=(826.5+124.12)/1.15;zoom(.92,KX,KY);o.fine.setAttribute('opacity',0);o.sq.setAttribute('opacity',0);o.lat.setAttribute('opacity',0);o.cir.setAttribute('opacity',1);o.fill.setAttribute('fill-opacity',0);
+ o.circ.forEach(e=>e.style.strokeDashoffset=1);o.crosses.forEach(([u])=>u.setAttribute('opacity',1));o.sqs.forEach(r=>r.style.transform='scale(.92)');
+ await tw(700,t=>{o.fine.setAttribute('opacity',t*.9);o.sq.setAttribute('opacity',t);o.sqs.forEach(r=>r.style.transform=`scale(${L(.92,1,t)})`)},E.o);await T(350);
+ await tw(900,t=>{o.sq.setAttribute('opacity',1-t);o.sqs.forEach(r=>{r.style.transform=`scale(${L(1,.78,t)})`;r.setAttribute('rx',L(o.sqs[0].height.baseVal.value*.2,o.sqs[0].height.baseVal.value*.5,t))});o.lat.setAttribute('opacity',t)});await T(250);
+ await tw(1000,t=>{zoom(L(.92,2.1,t));o.fine.setAttribute('opacity',.9*(1-t));o.crosses.forEach(([u,d])=>{if(d===2)u.setAttribute('opacity',1-t)})});
+ await tw(900,t=>{zoom(L(2.1,3.1,t));o.crosses.forEach(([u,d])=>{if(d===1)u.setAttribute('opacity',1-t)})});
+ o.circ.forEach((e,i)=>tw(800,t=>e.style.strokeDashoffset=1-t,E.io));await T(950);
+ await tw(600,t=>o.fill.setAttribute('fill-opacity',t),E.o);await T(250);
+ await tw(1100,t=>{zoom(L(3.1,1,t),L(KX,o.cx,t),L(KY,o.cy,t));o.cir.setAttribute('opacity',1-Math.min(1,t*2.5))},E.back);
+ mark.style.transition='none';set('m1 sb');await T(40);o.outer.style.opacity=0;mark.style.transition='';await T(20);set('m1');};
+const loop=async()=>{for(;;){
+ if(O){set('m0');await T(500);await build();await T(1400);set('m1 g1');await T(1000);set('m1 g1 g2');await T(2200);set('g1 g2 gx');await T(1400);set('m0');await T(900);}
+ else{set('');await T(1600);set('m0');await T(500);set('m0 g1');await T(1000);set('m0 g1 g2');await T(700);set('m1 g1 g2');await T(1900);set('g1 g2 gx');await T(900);}}};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){run=true;o.disconnect();loop();}},{threshold:.3}).observe(S);})();
 </script>
 <script>
