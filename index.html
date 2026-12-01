@@ -2818,57 +2818,10 @@ await T(2400);out=true;w.forEach((e,i)=>go(i,0,650));await T(800);}})();})();
 #lgmark{transition:opacity .6s ease,filter .6s ease}
 #seclogo.m0 #lgmark{opacity:0;filter:blur(6px)}
 #lgmark path{transition:fill .6s ease}#seclogo.m1 #lgmark path{fill:#C6C7CC}
-#lgmark path:not(.lgsy){transition:fill .6s ease,opacity .8s cubic-bezier(.25,1,.5,1),filter .8s cubic-bezier(.25,1,.5,1)}#seclogo.sb #lgmark path:not(.lgsy){opacity:0;filter:blur(8px);transition:none}#seclogo.lgsw #lgmark .lgsy{opacity:0;transition:none}
 </style>
 <script>
-/* 로고 카드: 심볼 구성 인터랙션 v2 — 둥근 패널 격자의 '사이 공간'이 심볼이 되는 구성 (레퍼런스 영상 방식) */
 (()=>{const S=document.getElementById('seclogo');if(!S)return;const T=ms=>new Promise(r=>setTimeout(r,ms));const set=c=>S.setAttribute('class','pgb '+c);let run=false;
-const NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink',mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mark=document.getElementById('lgmark');const sym=[...mark.querySelectorAll('path')].filter(p=>/translate\(-17/.test(p.getAttribute('transform')||''));sym.forEach(p=>p.classList.add('lgsy'));
-let O=null;
-if(sym.length&&!reduce){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;sym.forEach(p=>{const b=p.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
- const cx=(x0+x1)/2,cy=(y0+y1)/2,c=Math.max(x1-x0,y1-y0),sd=c/2;  /* 패널 한 칸 = 심볼 팔 길이 */
- const VE={'vector-effect':'non-scaling-stroke'},ST='#C3C4C9';
- const outer=mk('g',{'clip-path':'url(#lgclip)',style:'pointer-events:none'},S);const m=mk('g',{transform:mark.getAttribute('transform')},outer);const t17=mk('g',{transform:'translate(-17 0)'},m);
- const G=mk('g',{},t17);
- const defs=mk('defs',{},G);const mid='lgsm'+Date.now();const mask=mk('mask',{id:mid,maskUnits:'userSpaceOnUse',x:-20*sd,y:-20*sd,width:40*sd,height:40*sd},defs);
- const rg=mk('radialGradient',{id:mid+'g'},defs);mk('stop',{offset:'.72','stop-color':'#fff'},rg);mk('stop',{offset:'1','stop-color':'#000'},rg);
- const mc=mk('circle',{cx:0,cy:0,r:20*sd,fill:`url(#${mid}g)`},mask);
- const net=mk('g',{mask:`url(#${mid})`},G);const fine=mk('g',{},net);const sqg=mk('g',{},net);
- const sqs=[],fl=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++){sqs.push([mk('rect',{fill:'none',stroke:ST,'stroke-width':1,...VE},sqg),i,j]);
-  for(let k=1;k<4;k++){fl.push([mk('line',{stroke:'#E4E5E8','stroke-width':.6,...VE},fine),i,j,k,0]);fl.push([mk('line',{stroke:'#E4E5E8','stroke-width':.6,...VE},fine),i,j,k,1])}}
- const cg=mk('g',{opacity:0},G);const cc=[0,1,2,3].map(()=>mk('circle',{fill:'none',stroke:'#D0D1D5','stroke-width':1,pathLength:1,...VE,style:'stroke-dasharray:1 1;stroke-dashoffset:1'},cg));
- const big=mk('circle',{cx:0,cy:0,r:sd*1.04,fill:'none',stroke:'#D0D1D5','stroke-width':1,pathLength:1,...VE,style:'stroke-dasharray:1 1;stroke-dashoffset:1'},cg);
- const fb=mk('filter',{id:mid+'b',x:'-40%',y:'-40%',width:'180%',height:'180%'},defs);const fbg=mk('feGaussianBlur',{stdDeviation:0},fb);
- const fillG=mk('g',{transform:`translate(${-cx} ${-cy})`,opacity:0,filter:`url(#${mid}b)`},G);sym.forEach(p=>{const q=p.cloneNode();q.removeAttribute('transform');q.removeAttribute('class');q.setAttribute('fill','#C6C7CC');fillG.appendChild(q)});
- outer.style.opacity=0;
- const KX=(960.5+144)/1.15+17,KY=(826.5+124.12)/1.15;
- O={outer,G,sqs,fl,cc,big,cg,mc,fillG,fbg,cx,cy,sd,KX,KY,fine,sqg};}
-/* 격자 형태: gap(칸 사이 간격), r(모서리 반경) */
-const shape=(gap,r)=>{const {sqs,fl,cc,sd}=O;const w=sd-gap;r=Math.min(r,w/2);
- for(const [e,i,j] of sqs){const x=(i-2)*sd+gap/2,y=(j-2)*sd+gap/2;e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',w);e.setAttribute('rx',r)}
- for(const [e,i,j,k,v] of fl){const x=(i-2)*sd+gap/2,y=(j-2)*sd+gap/2,o=w*k/4;if(v){e.setAttribute('x1',x+o);e.setAttribute('x2',x+o);e.setAttribute('y1',y);e.setAttribute('y2',y+w)}else{e.setAttribute('y1',y+o);e.setAttribute('y2',y+o);e.setAttribute('x1',x);e.setAttribute('x2',x+w)}}
- const d=gap/2+r;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b],n)=>{cc[n].setAttribute('cx',a*d);cc[n].setAttribute('cy',b*d);cc[n].setAttribute('r',r)});};
-const place=(s,px,py)=>O.G.setAttribute('transform',`translate(${px} ${py}) scale(${s})`);
-const E={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,io2:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,o:t=>1-Math.pow(1-t,3)};
-const tw=(ms,fn,ez=E.io)=>new Promise(r=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/ms);fn(ez(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
-const L=(a,b,t)=>a+(b-a)*t;
-const build=async()=>{const o=O,sd=o.sd,CH=721/1.15,Z0=CH*.6/(4*sd),Z1=CH*.72/(2*sd),g0=sd*.03,g1=sd*.075,r0=sd*.1,r1=sd*.24;
- o.outer.style.opacity=1;place(Z0,o.KX,o.KY);shape(g0,r0);o.mc.setAttribute('r',20*sd);o.cg.setAttribute('opacity',0);o.cg.style.display='none';o.fillG.setAttribute('opacity',0);
- o.cc.concat(o.big).forEach(e=>e.style.strokeDashoffset=1);o.fine.setAttribute('opacity',1);o.sqg.setAttribute('opacity',1);
- await tw(700,t=>{o.sqg.setAttribute('opacity',t);o.fine.setAttribute('opacity',t)},E.o);await T(300);
- await tw(1300,t=>shape(L(g0,g1,t),L(r0,r1,t)),E.io);
- await tw(1900,t=>{place(L(Z0,Z1,t),o.KX,o.KY);o.mc.setAttribute('r',L(20*sd,sd*1.5,E.o(t)));o.fine.setAttribute('opacity',1-Math.min(1,t*1.6))},E.io);
- o.cg.setAttribute('opacity',0);await T(150);
- await tw(1100,t=>{o.fillG.setAttribute('opacity',Math.min(1,t*1.5));o.fbg.setAttribute('stdDeviation',(sd*.18*(1-t)).toFixed(2));o.sqg.setAttribute('opacity',1-t);o.mc.setAttribute('r',L(sd*1.5,sd*.9,t))},E.o);
- o.fillG.removeAttribute('filter');await T(450);
- let sw=false;await tw(1300,t=>{place(L(Z1,1,t),L(o.KX,o.cx,t),L(o.KY,o.cy,t));if(!sw&&t>.6){sw=true;set('m1 lgsw')}},t=>t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2);
- o.fillG.setAttribute('filter',`url(#${O.G.querySelector('filter').id})`);
- mark.querySelectorAll('.lgsy').forEach(p=>p.style.transition='none');set('m1');await T(40);o.outer.style.opacity=0;mark.querySelectorAll('.lgsy').forEach(p=>p.style.transition='');};
-const loop=async()=>{for(;;){
- if(O){set('m0');await T(500);await build();await T(1400);set('m1 g1');await T(1000);set('m1 g1 g2');await T(2200);set('g1 g2 gx');await T(1400);set('m0');await T(900);}
- else{set('');await T(1600);set('m0');await T(500);set('m0 g1');await T(1000);set('m0 g1 g2');await T(700);set('m1 g1 g2');await T(1900);set('g1 g2 gx');await T(900);}}};
+const loop=async()=>{for(;;){set('');await T(1600);set('m0');await T(500);set('m0 g1');await T(1000);set('m0 g1 g2');await T(700);set('m1 g1 g2');await T(1900);set('g1 g2 gx');await T(900);}};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){run=true;o.disconnect();loop();}},{threshold:.3}).observe(S);})();
 </script>
 <script>
