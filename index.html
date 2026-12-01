@@ -3088,11 +3088,11 @@ const ss=(x,s,r)=>sym.setAttribute('transform',`translate(${x+scx} ${scy}) rotat
 const rays=[...Array(8)].map((_,i)=>{const a=i*Math.PI/4,long=i%2===0;return {a,L:long?250:150,w:long?2.4:1.6,d:long?0:70,el:mk('line',{'stroke-width':long?2.4:1.6,opacity:0},raysG)}});
 const rings=[0,1].map(()=>mk('circle',{r:0,opacity:0},ringsG));
 const E={o3:t=>1-Math.pow(1-t,3),o5:t=>1-Math.pow(1-t,5),io4:t=>t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2,i3:t=>t*t*t,
- back:t=>{const c=2.1;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},pop:t=>{const c=3;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
+ spin:t=>{const c=1.15;const u=1-Math.pow(1-t,4);return t<1?u+c*.06*Math.sin(Math.PI*Math.min(1,t*1.25))*Math.pow(t,6):1},back:t=>{const c=2.1;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},pop:t=>{const c=3;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
 const tw=(ms,fn,ez)=>new Promise(r=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/ms);fn(ez(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
 const T=ms=>new Promise(r=>setTimeout(r,ms));const L=(a,b,t)=>a+(b-a)*t;
 let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.35}).observe(S);
-const reset=()=>{sym.setAttribute('opacity',0);ss(DX,0,-180);dot.setAttribute('cx',CX);dot.setAttribute('cy',CY);dot.setAttribute('r',0);dot.setAttribute('opacity',1);
+const reset=()=>{sym.setAttribute('opacity',0);ss(DX,0,-180);dot.setAttribute('opacity',0);
  rays.forEach(r=>r.el.setAttribute('opacity',0));rings.forEach(c=>c.setAttribute('opacity',0));letters.forEach(l=>l.p.setAttribute('transform',`translate(0 ${WH})`))};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){sym.setAttribute('opacity',1);ss(0,1,0);return}
 const burst=x=>{rays.forEach(r=>{const dx=Math.cos(r.a),dy=Math.sin(r.a),r0=16;setTimeout(()=>tw(620,t=>{const head=E.o5(Math.min(1,t*1.6)),tail=E.i3(t);
@@ -3100,13 +3100,10 @@ const burst=x=>{rays.forEach(r=>{const dx=Math.cos(r.a),dy=Math.sin(r.a),r0=16;s
 const ring=(x,i)=>setTimeout(()=>tw(900,t=>{const c=rings[i];c.setAttribute('cx',x);c.setAttribute('cy',CY);c.setAttribute('r',L(26,150+i*40,t));c.setAttribute('stroke-width',L(2.2,.4,t));c.setAttribute('opacity',(.55*(1-t)).toFixed(3))},E.o3),i*140);
 reset();
 const loop=async()=>{for(;;){while(!vis)await T(250);reset();await T(200);
- /* 1) 점이 톡 */
- await tw(320,t=>dot.setAttribute('r',L(0,9,t)),E.pop);await T(120);
- /* 2) 빛줄기 폭발 + 심볼이 회전하며 열림 */
- burst(CX);tw(160,t=>dot.setAttribute('r',L(9,0,t)),E.o3);sym.setAttribute('opacity',1);
- await tw(680,t=>ss(DX,L(0,1.35,t),L(-180,0,t)),E.back);
- /* 3) 에너지 링 */
- ring(CX,0);ring(CX,1);await T(520);
+ /* 1) 심볼이 빠르게 회전하며 나타나 점점 느려지다 착 멈춤 (2바퀴 반, 끝에 살짝 넘침) */
+ sym.setAttribute('opacity',1);
+ await tw(1650,t=>{const r=E.spin(t);ss(DX,Math.min(1.35,L(.2,1.35,E.o3(Math.min(1,t*1.8)))),L(-900,0,r))},t=>t);
+ await T(260);
  /* 4) 좌측으로 스윕 + 워드마크 튀어오름 */
  const sw=tw(620,t=>ss(L(DX,0,t),L(1.35,1,t),0),E.io4);await T(300);
  letters.forEach((l,i)=>setTimeout(()=>tw(520,t=>l.p.setAttribute('transform',`translate(0 ${(WH*(1-t)).toFixed(2)})`),E.back),i*60));
