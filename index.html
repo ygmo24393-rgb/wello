@@ -2834,7 +2834,15 @@ for(const el of [...S.querySelectorAll(':scope > path, :scope > g[clip-path] > p
  el.classList.add('rise');
  const d=b.y>900?(b.x<900?.15:.45):b.y<400?(b.x<600?0:b.y<280?.12:.24):.4+(b.y>540?.14:0)+b.x/1920*.2;
  el.style.transitionDelay=d.toFixed(2)+'s';it.push([el,g]);}
-const go=()=>{for(let i=it.length-1;i>=0;i--){if(it[i][1].getBoundingClientRect().top<innerHeight*.88){it[i][0].classList.add('go');it.splice(i,1)}}};
+const card=it.filter(([el])=>{const b=el.getBBox();return b.y>900});card.forEach(c=>it.splice(it.indexOf(c),1));
+let cd=null;if(card.length===2){const [A,B]=card.map(c=>[c[0],c[1],c[0].getBBox()]).sort((a,b)=>a[2].x-b[2].x);
+ const dx=(A[2].x+A[2].width+26)-B[2].x;B[1].style.transform='translateX('+dx+'px)';A[0].style.transitionDelay='.05s';B[0].style.transitionDelay='.17s';
+ [A[1],B[1]].forEach(g=>{g.style.transformBox='fill-box';g.style.transformOrigin='0% 50%'});cd={A,B,dx};}
+const slide=()=>{const {A,B,dx}=cd;const t=d=>'translateX('+d+'px)';
+ B[1].animate([{transform:t(dx)+' scaleX(1)',easing:'cubic-bezier(.85,0,.15,1)'},{transform:t(dx*.06)+' scaleX(1.07) skewX(-7deg)',offset:.62,easing:'cubic-bezier(.3,0,.2,1)'},{transform:t(-16)+' scaleX(.985) skewX(2deg)',offset:.8,easing:'cubic-bezier(.4,0,.3,1)'},{transform:t(5)+' scaleX(1.005)',offset:.91},{transform:'none'}],{duration:1500,fill:'forwards'}).onfinish=()=>{B[1].style.transform='none'};
+ A[1].animate([{transform:'none'},{transform:t(-10)+' scaleX(1.02)',offset:.14,easing:'cubic-bezier(.2,.8,.2,1)'},{transform:t(3),offset:.55},{transform:'none'}],{duration:1100,delay:60,easing:'cubic-bezier(.3,0,.2,1)'});};
+const go=()=>{for(let i=it.length-1;i>=0;i--){if(it[i][1].getBoundingClientRect().top<innerHeight*.88){it[i][0].classList.add('go');it.splice(i,1)}}
+ if(cd&&!cd.done&&cd.A[1].getBoundingClientRect().top<innerHeight*.78){cd.done=true;cd.A[0].classList.add('go');cd.B[0].classList.add('go');setTimeout(slide,1150)}};
 let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(go)},{passive:true});addEventListener('resize',go);requestAnimationFrame(()=>requestAnimationFrame(go));})();
 </script>
 <script>
