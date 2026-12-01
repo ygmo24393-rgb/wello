@@ -2849,7 +2849,7 @@ addEventListener('scroll',go,{passive:true});requestAnimationFrame(()=>requestAn
 (()=>{const S=document.getElementById('secbg');if(!S||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const root=S.querySelector('g');const items=[];
 const kids=[];const fl=n=>{for(const el of n.children){if(el.classList&&el.classList.contains('shiftg'))fl(el);else kids.push(el)}};fl(root);for(const el of kids){const t=el.tagName.toLowerCase();if(t==='defs')continue;let b;try{b=el.getBBox()}catch(e){continue}
- if(b.width>=1700&&b.height>=1500)continue;if(t==='path'&&b.y>6500&&b.height>250)continue;/* 'on your terms' 문구는 모션 없이 고정 */let c='rv',d=Math.min(.3,b.x/1920*.3);
+ if(b.width>=1700&&b.height>=1500)continue;if(t==='path'&&b.y>6500&&b.height>250)continue;/* 'on your terms' 문구는 모션 없이 고정 */if(b.y>2380&&b.y<2600)continue;/* WHAT'S THE PROBLEM? 블록 고정 */let c='rv',d=Math.min(.3,b.x/1920*.3);
  if(b.height<4&&b.width>1500){continue}
  else if(b.height>90&&b.width>250&&t==='path'){c='rvb';d=.1+b.x/1920*.4}
  else if(t==='g'){c='rv';d=.1}
