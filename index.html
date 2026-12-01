@@ -3099,11 +3099,12 @@ const tw=(ms,fn,ez)=>new Promise(r=>{const t0=performance.now();const f=n=>{cons
 const T=ms=>new Promise(r=>setTimeout(r,ms));let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.1}).observe($('#secrdy'));
 const MID=(wcy-cy)/2;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){placeS(0,1,1);placeW(0,1);return}
-const reset=()=>{placeS(MID,.6,0);placeW(WH+8,1)};reset();
-(async()=>{for(;;){while(!vis)await T(250);reset();await T(600);
- await tw(1700,t=>placeS(MID,L(.6,1,Math.min(1,t*1.4)),Math.min(1,t*3),L(-450,0,t)),ex);await T(300);
- await tw(1100,t=>{placeS(L(MID,0,t),1,1);const m=Math.max(0,Math.min(1,(t-.25)/.75));placeW(L(WH+8,0,ex(m)),1)},eio);
- await T(2300);
- await tw(600,t=>{const o=1-t;placeS(0,L(1,.96,t),o);placeW(0,o)},t=>t*t);await T(450);}})();})();
+const reset=()=>{placeS(MID,.82,0,-240);placeW(WH*.9,0)};reset();
+const q5=t=>1-Math.pow(1-t,5),c3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,s3=t=>t*t*(3-2*t);
+(async()=>{for(;;){while(!vis)await T(250);reset();await T(500);
+ await tw(2100,t=>placeS(MID,L(.82,1,q5(t)),s3(Math.min(1,t*2.2)),L(-240,0,q5(t))),t=>t);await T(200);
+ await tw(1500,t=>{const a=c3(Math.min(1,t/0.85));placeS(L(MID,0,a),1,1);const m=s3(Math.max(0,Math.min(1,(t-.2)/.8)));placeW(L(WH*.9,0,q5(m)),m)},t=>t);
+ await T(2400);
+ await tw(900,t=>{const o=1-s3(t);placeS(0,L(1,.98,t),o);placeW(0,o)},t=>t);await T(600);}})();})();
 </script>
 </body></html>
