@@ -2996,42 +2996,45 @@ const sg=document.querySelector('#slSym>g');let rot=0;
 setInterval(()=>{cur=(cur+1)%n;draw(false);rot+=360;if(sg)sg.style.transform=`rotate(${rot}deg)`;},1100);})();
 </script>
 <script>
-/* READY ON TIME 섹션: 작은 타일 → 큰 타일 → 한 문장(단어씩) 하드컷 루프 */
+/* READY ON TIME 섹션 — 레퍼런스 방식: 세로 띠가 왼→오 순서로 바뀌는 슬라이스 컷 + 일정 속도로 흐르는 타일 + 한 글자씩 타이핑 */
 (()=>{const S=document.getElementById('secrdy');if(!S)return;const NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink';
-const A=S.querySelector('#rdyA'),B=S.querySelector('#rdyB'),C=S.querySelector('#rdyC');
-const use=(p,id,x,y)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#'+id);u.setAttributeNS(XL,'xlink:href','#'+id);u.setAttribute('x',x);u.setAttribute('y',y);p.appendChild(u);return u};
+const A=S.querySelector('#rdyA'),B=S.querySelector('#rdyB'),C=S.querySelector('#rdyC'),df=S.querySelector('defs'),host=A.parentNode;
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const use=(p,id,x,y)=>{const u=mk('use',{href:'#'+id,x,y},p);u.setAttributeNS(XL,'xlink:href','#'+id);return u};
 const PA=489,PB=834;for(let r=0;r<5;r++)for(let i=-1;i<6;i++)use(A,'rdyTA',-23+i*PA,109+r*211);
 [110,495,868].forEach(y=>{for(let i=-1;i<4;i++)use(B,'rdyTB',-253+i*PB,y)});
-/* 큰 문장: B 타일을 단어 단위로 쪼개 가운데에 크게 */
-const src=S.querySelector('#rdyTB'),K=2.25,cx=1837/2,cy=1110/2;const tp=document.createElementNS(NS,'path');tp.setAttribute('d',src.getAttribute('d'));C.style.display='';C.appendChild(tp);const sb=tp.getBBox();tp.remove();
-const words=[];{const subs=src.getAttribute('d').split(/(?=M)/).filter(s=>s.trim());const tmp=document.createElementNS(NS,'path');C.appendChild(tmp);
- const bx=subs.map(d=>{tmp.setAttribute('d',d);const b=tmp.getBBox();return {d,x:b.x,r:b.x+b.width,y:b.y+b.height/2}});tmp.remove();
- const mid=sb.y+sb.height/2,H=sb.height/2;[0,1].forEach(line=>{const ls=bx.filter(s=>(s.y>mid)===!!line).sort((a,b)=>a.x-b.x);let g=null;
-  for(const s of ls){if(g&&s.x<g.r+H*.2){g.d+=s.d;g.r=Math.max(g.r,s.r)}else{g={d:s.d,r:s.r};words.push(g)}}});}
-const wg=document.createElementNS(NS,'g');wg.setAttribute('transform',`translate(${cx} ${cy}) scale(${K}) translate(${-(sb.x+sb.width/2)} ${-(sb.y+sb.height/2)})`);C.appendChild(wg);
-const wp=words.map(w=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',w.d);p.setAttribute('fill','white');p.style.visibility='hidden';wg.appendChild(p);return p});
-const show=g=>{[A,B,C].forEach(x=>x.style.display=x===g?'':'none')};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(B);return}
-let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.15}).observe(S);
-const T=ms=>new Promise(r=>setTimeout(r,ms));const until=async()=>{while(!vis)await T(200)};
-/* 레퍼런스처럼: 일정한 속도로 흐르는 타일 + 크기가 한 단계씩 커지는 하드컷 + 단어 단위로 끊어 붙는 문장 */
-const CX=1837/2,CY=1110/2;let cur=null,per=1,sp=0,sc=1,x=0,last=0,zs=1,bx=0,by=0;
-/* 블러 필터: 타일 그룹용(가로 모션블러 + 컷 진입 블러), 단어별 */
-const df=S.querySelector('defs');const mkF=id=>{const f=document.createElementNS(NS,'filter');f.id=id;['x','y','width','height'].forEach((k,i)=>f.setAttribute(k,['-10%','-40%','120%','180%'][i]));const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);df.appendChild(f);return g};
-const gF=mkF('rdyF');[A,B].forEach(g=>g.setAttribute('filter','url(#rdyF)'));
-const wF=wp.map((p,i)=>{const g=mkF('rdyW'+i);p.setAttribute('filter',`url(#rdyW${i})`);return g});
-const draw=()=>{if(!cur)return;const s=sc*zs;cur.setAttribute('transform',`translate(${CX} ${CY}) scale(${s}) translate(${-CX+x} ${-CY})`);gF.setAttribute('stdDeviation',`${(bx+sp*.012).toFixed(2)} ${by.toFixed(2)}`)};
-const tick=now=>{const dt=last?Math.min(40,now-last):16;last=now;if(cur&&vis){x-=sp*dt/1000;if(x<-per)x+=per;draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-const eo=t=>1-Math.pow(1-t,3),tw=(ms,fn)=>new Promise(r=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/ms);fn(eo(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
-/* 컷 진입: 블러·살짝 큰 상태에서 선명하게 맺힘 */
-const stage=(g,p,speed,scale,x0)=>{show(g);cur=g;per=p;sp=speed;sc=scale;x=x0;zs=1.045;bx=16;by=7;draw();return tw(520,t=>{zs=1.045-.045*t;bx=16*(1-t);by=7*(1-t)})};
+/* B를 크게 쓰는 단계는 별도 그룹(B2)으로 복제 */
+const B2=B.cloneNode(true);B2.id='rdyB2';host.appendChild(B2);
+/* 큰 문장: B 타일을 글자 단위로 쪼갬 */
+const src=S.querySelector('#rdyTB'),K=2.25,W=1837,H=1110,CX=W/2,CY=H/2;C.style.display='';
+const tp=mk('path',{d:src.getAttribute('d')},C);const sb=tp.getBBox();
+const subs=src.getAttribute('d').split(/(?=M)/).filter(s=>s.trim());const bx=subs.map(d=>{tp.setAttribute('d',d);const b=tp.getBBox();return {d,x:b.x,r:b.x+b.width,y:b.y+b.height/2}});tp.remove();
+const mid=sb.y+sb.height/2,glyphs=[];[0,1].forEach(line=>{const ls=bx.filter(s=>(s.y>mid)===!!line).sort((a,b)=>a.x-b.x);let g=null;
+ for(const s of ls){if(g&&s.x<g.r-.5){g.d+=s.d;g.r=Math.max(g.r,s.r)}else{g={d:s.d,r:s.r};glyphs.push(g)}}});
+const wg=mk('g',{transform:`translate(${CX} ${CY}) scale(${K}) translate(${-(sb.x+sb.width/2)} ${-(sb.y+sb.height/2)})`},C);
+const gp=glyphs.map(g=>{const p=mk('path',{d:g.d,fill:'white'},wg);p.style.visibility='hidden';return p});
+/* 장면 그룹은 defs로 옮기고, 세로 띠(strip)마다 <use>로 보여줌 */
+[A,B,B2,C].forEach(g=>{g.style.display='';g.removeAttribute('filter');df.appendChild(g)});
+const N=7,strips=[];for(let i=0;i<N;i++){const cp=mk('clipPath',{id:'rdyS'+i},df);mk('rect',{x:W*i/N-.5,y:0,width:W/N+1,height:H},cp);
+ const g=mk('g',{'clip-path':`url(#rdyS${i})`},host);strips.push(use(g,'rdyA',0,0))}
+const setStrip=(u,id)=>{u.setAttribute('href','#'+id);u.setAttributeNS(XL,'xlink:href','#'+id)};
+const T=ms=>new Promise(r=>setTimeout(r,ms));
+/* 일정 속도 드리프트 */
+const st={rdyA:{x:0,sp:90,per:PA,sc:1},rdyB:{x:0,sp:115,per:PB,sc:1},rdyB2:{x:0,sp:150,per:PB,sc:1.65}},G={rdyA:A,rdyB:B,rdyB2:B2};
+const draw=id=>{const s=st[id];G[id].setAttribute('transform',`translate(${CX} ${CY}) scale(${s.sc}) translate(${-CX+s.x} ${-CY})`)};
+let vis=false,last=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.15}).observe(S);
+const tick=now=>{const dt=last?Math.min(40,now-last):16;last=now;if(vis)for(const id in st){const s=st[id];s.x-=s.sp*dt/1000;if(s.x<-s.per)s.x+=s.per;draw(id)}requestAnimationFrame(tick)};
+for(const id in st)draw(id);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){strips.forEach(u=>setStrip(u,'rdyB'));return}
+requestAnimationFrame(tick);
+const cut=async(id,gap=38)=>{for(const u of strips){setStrip(u,id);await T(gap)}};
+const until=async()=>{while(!vis)await T(200)};
 const loop=async()=>{for(;;){await until();
- stage(A,PA,95,1,0);await T(1500);
- stage(B,PB,120,1,-PB*.3);await T(1300);
- stage(B,PB,140,1.65,-PB*.55);await T(1100);
- cur=null;show(C);wp.forEach((p,i)=>{p.style.visibility='hidden';p.style.opacity=0;wF[i].setAttribute('stdDeviation','0 0')});await T(120);
- for(const [i,p] of wp.entries()){const b=p.getBBox(),oy=b.height*.35;p.style.visibility='visible';
-  tw(560,t=>{p.style.opacity=Math.min(1,t*1.6).toFixed(3);wF[i].setAttribute('stdDeviation',`${(9*(1-t)).toFixed(2)} ${(6*(1-t)).toFixed(2)}`);p.setAttribute('transform',`translate(0 ${(oy*(1-t)).toFixed(2)})`)});await T(170)}
- await T(2600);}};loop();})();
+ await cut('rdyA');await T(1500);
+ st.rdyB.x=-PB*.3;await cut('rdyB');await T(1250);
+ st.rdyB2.x=-PB*.55;await cut('rdyB2');await T(1050);
+ gp.forEach(p=>p.style.visibility='hidden');await cut('rdyC',30);await T(120);
+ for(const p of gp){p.style.visibility='visible';await T(42)}
+ await T(2400);}};loop();})();
 </script>
 </body></html>
