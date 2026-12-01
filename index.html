@@ -3015,16 +3015,23 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(B);return}
 let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.15}).observe(S);
 const T=ms=>new Promise(r=>setTimeout(r,ms));const until=async()=>{while(!vis)await T(200)};
 /* 레퍼런스처럼: 일정한 속도로 흐르는 타일 + 크기가 한 단계씩 커지는 하드컷 + 단어 단위로 끊어 붙는 문장 */
-const CX=1837/2,CY=1110/2;let cur=null,per=1,sp=0,sc=1,x=0,last=0;
-const draw=()=>{if(!cur)return;cur.setAttribute('transform',`translate(${CX} ${CY}) scale(${sc}) translate(${-CX+x} ${-CY})`)};
+const CX=1837/2,CY=1110/2;let cur=null,per=1,sp=0,sc=1,x=0,last=0,zs=1,bx=0,by=0;
+/* 블러 필터: 타일 그룹용(가로 모션블러 + 컷 진입 블러), 단어별 */
+const df=S.querySelector('defs');const mkF=id=>{const f=document.createElementNS(NS,'filter');f.id=id;['x','y','width','height'].forEach((k,i)=>f.setAttribute(k,['-10%','-40%','120%','180%'][i]));const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);df.appendChild(f);return g};
+const gF=mkF('rdyF');[A,B].forEach(g=>g.setAttribute('filter','url(#rdyF)'));
+const wF=wp.map((p,i)=>{const g=mkF('rdyW'+i);p.setAttribute('filter',`url(#rdyW${i})`);return g});
+const draw=()=>{if(!cur)return;const s=sc*zs;cur.setAttribute('transform',`translate(${CX} ${CY}) scale(${s}) translate(${-CX+x} ${-CY})`);gF.setAttribute('stdDeviation',`${(bx+sp*.012).toFixed(2)} ${by.toFixed(2)}`)};
 const tick=now=>{const dt=last?Math.min(40,now-last):16;last=now;if(cur&&vis){x-=sp*dt/1000;if(x<-per)x+=per;draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-const stage=(g,p,speed,scale,x0)=>{show(g);cur=g;per=p;sp=speed;sc=scale;x=x0;draw()};
+const eo=t=>1-Math.pow(1-t,3),tw=(ms,fn)=>new Promise(r=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/ms);fn(eo(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+/* 컷 진입: 블러·살짝 큰 상태에서 선명하게 맺힘 */
+const stage=(g,p,speed,scale,x0)=>{show(g);cur=g;per=p;sp=speed;sc=scale;x=x0;zs=1.045;bx=16;by=7;draw();return tw(520,t=>{zs=1.045-.045*t;bx=16*(1-t);by=7*(1-t)})};
 const loop=async()=>{for(;;){await until();
  stage(A,PA,95,1,0);await T(1500);
  stage(B,PB,120,1,-PB*.3);await T(1300);
  stage(B,PB,140,1.65,-PB*.55);await T(1100);
- cur=null;show(C);wp.forEach(p=>p.style.visibility='hidden');await T(160);
- for(const p of wp){p.style.visibility='visible';await T(170)}
+ cur=null;show(C);wp.forEach((p,i)=>{p.style.visibility='hidden';p.style.opacity=0;wF[i].setAttribute('stdDeviation','0 0')});await T(120);
+ for(const [i,p] of wp.entries()){const b=p.getBBox(),oy=b.height*.35;p.style.visibility='visible';
+  tw(560,t=>{p.style.opacity=Math.min(1,t*1.6).toFixed(3);wF[i].setAttribute('stdDeviation',`${(9*(1-t)).toFixed(2)} ${(6*(1-t)).toFixed(2)}`);p.setAttribute('transform',`translate(0 ${(oy*(1-t)).toFixed(2)})`)});await T(170)}
  await T(2600);}};loop();})();
 </script>
 </body></html>
