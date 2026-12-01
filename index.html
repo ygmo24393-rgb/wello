@@ -2988,10 +2988,10 @@ setInterval(()=>{cur=(cur+1)%n;draw(false);rot+=360;if(sg)sg.style.transform=`ro
 /* BRINGING 문구 제거 후 빈 공간 접기: #secds 위쪽 728단위를 잘라내고, 그 아래 오버레이들을 같은 만큼 위로 올림 */
 (()=>{const S=document.getElementById('secds');if(!S)return;const W=S.parentNode,D=728,V0='0 20305 1920 1575',V1='0 21033 1920 847';
 const ov=[...W.children].filter(e=>!/^(svg|script|style)$/i.test(e.tagName));
-const fix=()=>{ov.forEach(e=>e.style.translate='');S.setAttribute('viewBox',V0);
- const cut=S.getBoundingClientRect().top,k=W.getBoundingClientRect().width/1920,b=ov.map(e=>e.getBoundingClientRect().top);
+const h0=new Map(ov.map(e=>[e,e.style.height]));const fix=()=>{ov.forEach(e=>{e.style.translate='';e.style.height=h0.get(e)});S.setAttribute('viewBox',V0);
+ const cut=S.getBoundingClientRect().top,k=W.getBoundingClientRect().width/1920,b=ov.map(e=>e.getBoundingClientRect().top),bh=ov.map(e=>e.getBoundingClientRect().height);
  S.setAttribute('viewBox',V1);
- ov.forEach((e,i)=>{const a=e.getBoundingClientRect().top,dy=b[i]-(b[i]>cut+1?D*k:0)-a;if(Math.abs(dy)>.5)e.style.translate='0 '+dy.toFixed(2)+'px'});};
+ ov.forEach((e,i)=>{const r=e.getBoundingClientRect(),dy=b[i]-(b[i]>cut+1?D*k:0)-r.top;if(Math.abs(dy)>.5)e.style.translate='0 '+dy.toFixed(2)+'px';if(Math.abs(r.height-bh[i])>.5)e.style.height=bh[i].toFixed(2)+'px'});};
 fix();addEventListener('load',fix);let t=0;addEventListener('resize',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>requestAnimationFrame(fix))});})();
 </script>
 </body></html>
