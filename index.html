@@ -2827,7 +2827,7 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){run=true;o.disc
 <script>
 (()=>{const S=document.getElementById('secov');if(!S||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const NS='http://www.w3.org/2000/svg';const it=[];let n=0;
-for(const el of [...S.querySelectorAll(':scope > path, :scope > g[clip-path] > path')]){let b;try{b=el.getBBox()}catch(e){continue}if(!b.height)continue;
+for(const el of [...S.querySelectorAll(':scope > g[clip-path] > path')]){let b;try{b=el.getBBox()}catch(e){continue}if(!b.height)continue;
  const cp=document.createElementNS(NS,'clipPath');cp.id='ovrs'+(n++);const r=document.createElementNS(NS,'rect');
  r.setAttribute('x',b.x-20);r.setAttribute('y',b.y-12);r.setAttribute('width',b.width+40);r.setAttribute('height',b.height+24);cp.appendChild(r);
  const g=document.createElementNS(NS,'g');g.setAttribute('clip-path','url(#'+cp.id+')');el.parentNode.insertBefore(g,el);g.appendChild(cp);g.appendChild(el);
