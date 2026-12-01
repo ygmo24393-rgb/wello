@@ -3092,7 +3092,7 @@ const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 const sym=S.querySelector('#splSym'),dot=S.querySelector('#splDot'),raysG=S.querySelector('#splRays'),ringsG=S.querySelector('#splRings'),wcr=S.querySelector('#splWcr');
 const letters=[...S.querySelectorAll('#splWord path')].map(p=>({p,b:p.getBBox()})).sort((a,b)=>a.b.x-b.b.x);
 let wx0=1e9,wy0=1e9,wx1=-1e9,wy1=-1e9;letters.forEach(({b})=>{wx0=Math.min(wx0,b.x);wy0=Math.min(wy0,b.y);wx1=Math.max(wx1,b.x+b.width);wy1=Math.max(wy1,b.y+b.height)});
-wcr.setAttribute('x',wx0-6);wcr.setAttribute('y',wy0-14);wcr.setAttribute('width',wx1-wx0+12);wcr.setAttribute('height',wy1-wy0+16);const WH=wy1-wy0+18;
+wcr.setAttribute('x',wx0-8);wcr.setAttribute('y',wy0-24);wcr.setAttribute('width',wx1-wx0+28);wcr.setAttribute('height',wy1-wy0+40);const WH=wy1-wy0+18;
 const bk=S.querySelector('#splSymBk');bk.setAttribute('width',0);const sb=sym.getBBox(),scx=sb.x+sb.width/2,scy=sb.y+sb.height/2,CX=917.5,CY=scy,DX=CX-scx;
 bk.setAttribute('x',sb.x-sb.width*.25);bk.setAttribute('y',sb.y-sb.height*.25);bk.setAttribute('width',sb.width*1.5);bk.setAttribute('height',sb.height*1.5);
 const ss=(x,s,r)=>sym.setAttribute('transform',`translate(${x+scx} ${scy}) rotate(${r}) scale(${s}) translate(${-scx} ${-scy})`);
@@ -3115,9 +3115,9 @@ const NSs='http://www.w3.org/2000/svg',dfs=S.querySelector('defs');
 const sc=document.createElementNS(NSs,'clipPath');sc.id='splSc';const scc=document.createElementNS(NSs,'circle');sc.appendChild(scc);dfs.appendChild(sc);
 const sw=document.createElementNS(NSs,'g');sym.parentNode.insertBefore(sw,sym);sw.appendChild(sym);
 const ex=t=>t===1?1:1-Math.pow(2,-10*t),eio=t=>t===0?0:t===1?1:t<.5?Math.pow(2,20*t-10)/2:(2-Math.pow(2,-20*t+10))/2;
-const home=document.getElementById('splhome'),wg=S.querySelector('#splWord'),R=Math.hypot(sb.width,sb.height)*.75,wx=+wcr.getAttribute('x'),ww=+wcr.getAttribute('width');
+const wclip=S.querySelector('#splWord').parentNode;const home=document.getElementById('splhome'),wg=S.querySelector('#splWord'),R=Math.hypot(sb.width,sb.height)*.75,wx=+wcr.getAttribute('x'),ww=+wcr.getAttribute('width');
 const reset=()=>{sym.setAttribute('opacity',1);ss(DX,1,0);sw.setAttribute('clip-path','url(#splSc)');scc.setAttribute('cx',CX);scc.setAttribute('cy',scy);scc.setAttribute('r',0);
- wg.setAttribute('opacity',1);wcr.setAttribute('width',0);letters.forEach(l=>l.p.setAttribute('transform','translate(-10 0)'));rays.forEach(r=>r.el.setAttribute('opacity',0));rings.forEach(c=>c.setAttribute('opacity',0));dot.setAttribute('opacity',0)};
+ wg.setAttribute('opacity',1);wclip.setAttribute('clip-path','url(#splWc)');wcr.setAttribute('width',0);letters.forEach(l=>l.p.setAttribute('transform','translate(-10 0)'));rays.forEach(r=>r.el.setAttribute('opacity',0));rings.forEach(c=>c.setAttribute('opacity',0));dot.setAttribute('opacity',0)};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){ss(0,1,0);wcr.setAttribute('width',ww);letters.forEach(l=>l.p.removeAttribute('transform'));return}
 reset();
 const loop=async()=>{for(;;){while(!vis)await T(250);reset();await T(500);
@@ -3125,6 +3125,7 @@ const loop=async()=>{for(;;){while(!vis)await T(250);reset();await T(500);
  await tw(1100,t=>{scc.setAttribute('r',(R*t).toFixed(2));ss(DX,L(1.08,1,t),0)},ex);sw.removeAttribute('clip-path');await T(380);
  /* 2) 심볼이 좌측으로 이동하면서 워드마크가 한 번에 와이프로 드러남 */
  await tw(1150,t=>{const m=Math.max(0,Math.min(1,(t-.5)/.5));ss(L(DX,0,t),1,0);wcr.setAttribute('width',(ww*ex(m)).toFixed(2));letters.forEach(l=>l.p.setAttribute('transform',`translate(${(-10*(1-ex(m))).toFixed(2)} 0)`))},eio);
+ wcr.setAttribute('width',ww);wclip.removeAttribute('clip-path');letters.forEach(l=>l.p.removeAttribute('transform'));
  await T(2200);
  /* 3) 로고가 조용히 물러나고 홈 화면이 그 위로 올라옴 */
  tw(700,t=>{sym.setAttribute('opacity',(1-t).toFixed(3));wg.setAttribute('opacity',(1-t).toFixed(3))},t=>t*t);
