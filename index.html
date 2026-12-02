@@ -3130,8 +3130,11 @@ const tw=(ms,f)=>new Promise(r=>{const t0=performance.now();const st=n=>{const t
 const T=ms=>new Promise(r=>setTimeout(r,ms));let vis=false,started=false;
 const reset=()=>{sym.style.transform='rotate(-360deg) scale(.7)';sym.style.opacity=0;L.forEach(g=>g.style.transform='translateY(150px)')};reset();
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!started){started=true;run()}},{threshold:.45}).observe(S.querySelector('g[clip-path]'));
+const W=()=>[...S.querySelectorAll(':scope > g[clip-path] > path')].filter(p=>p.style.display!=='none');
+const sw=v=>W().forEach(p=>{p.style.opacity=v.toFixed(3)});
 async function run(){await T(2300);G.setAttribute('opacity',1);for(;;){while(!vis)await T(300);reset();G.setAttribute('opacity',1);
+ tw(600,t=>sw(1-t*t));
  await tw(1600,t=>{const e=q5(cl(t/.62));sym.style.transform=`rotate(${(-360*(1-e)).toFixed(2)}deg) scale(${(.7+.3*e).toFixed(4)})`;sym.style.opacity=cl(t*4).toFixed(3);
   L.forEach((g,i)=>{const u=q5(cl((t-.3-i*.06)/.5));g.style.transform=`translateY(${(150*(1-u)).toFixed(1)}px)`})});
- await T(3200);await tw(700,t=>G.setAttribute('opacity',(1-t).toFixed(3)));await T(900);}}})();</script>
+ await T(3200);await tw(700,t=>G.setAttribute('opacity',(1-t).toFixed(3)));await tw(700,t=>sw(1-Math.pow(1-t,3)));await T(2200);}}})();</script>
 </body></html>
