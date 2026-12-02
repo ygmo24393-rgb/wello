@@ -3037,8 +3037,8 @@ const tmp=document.createElementNS(NS,'path');src.parentNode.appendChild(tmp);
 const subs=src.getAttribute('d').split(/(?=M)/).filter(s=>s.trim()).map(d=>{tmp.setAttribute('d',d);const b=tmp.getBBox();return {d,y:b.y+b.height/2}});tmp.remove();
 const lines=[[],[],[]];subs.forEach(s=>lines[s.y<795?0:s.y<862?1:2].push(s.d));
 const cp=document.createElementNS(NS,'clipPath');cp.id='bnClip';const df=document.createElementNS(NS,'defs');df.appendChild(cp);src.parentNode.insertBefore(df,src);
-const L=lines.map((ds,i)=>{const g=document.createElementNS(NS,'g');g.setAttribute('clip-path',`url(#bnC${i})`);const p=document.createElementNS(NS,'path');p.setAttribute('d',ds.join(''));p.setAttribute('fill',src.getAttribute('fill'));g.appendChild(p);src.parentNode.insertBefore(g,src);
- const b=p.getBBox(),c=document.createElementNS(NS,'clipPath');c.id='bnC'+i;const r=document.createElementNS(NS,'rect');r.setAttribute('x',b.x-20);r.setAttribute('y',b.y-14);r.setAttribute('width',b.width+40);r.setAttribute('height',b.height+30);c.appendChild(r);df.appendChild(c);return {p,h:b.height+30}});
+const L=lines.map((ds,i)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',ds.join(''));p.setAttribute('fill',src.getAttribute('fill'));src.parentNode.insertBefore(p,src);
+ const f=document.createElementNS(NS,'filter');f.id='bnB'+i;[['x','-30%'],['y','-80%'],['width','160%'],['height','260%']].forEach(([k,v])=>f.setAttribute(k,v));const g=document.createElementNS(NS,'feGaussianBlur');f.appendChild(g);df.appendChild(f);p.setAttribute('filter',`url(#bnB${i})`);return {p,g,v:0,from:0,to:0,t0:0,d:1}});
 src.remove();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ── 타일 UI 애니메이션 ── */
@@ -3050,12 +3050,15 @@ if(reduce)return;
 const E=t=>1-Math.pow(1-t,4);
 const tw=(ms,fn,d=0)=>new Promise(r=>setTimeout(()=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/ms);fn(E(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)},d));
 const UI=[...S.querySelectorAll('.bnUI'),...document.querySelectorAll('.bnc')];const setT=(t,k)=>{const i=tiles.indexOf(t);[t,...UI.filter(u=>+u.dataset.t===i)].forEach(e=>{e.style.opacity=k.toFixed(3);e.style.translate=''})};
-const setL=(l,k)=>l.p.setAttribute('transform',`translate(0 ${(l.h*(1-k)).toFixed(2)})`);
+let bOut=false;const setL=(l,k)=>{l.p.style.opacity=k.toFixed(3);const bb=(1-k)*(bOut?5:8);l.g.setAttribute('stdDeviation',bb<.05?0:bb.toFixed(2));l.p.setAttribute('transform',bOut?'':`translate(0 ${((1-k)*16).toFixed(2)})`)};
+const goL=(l,to,d)=>{l.from=l.v;l.to=to;l.t0=performance.now();l.d=d};
+(function lp(n){L.forEach(l=>{const k=Math.min(1,(n-l.t0)/l.d);l.v=l.from+(l.to-l.from)*E(k);setL(l,l.v)});requestAnimationFrame(lp)})(performance.now());
+const cyc=async()=>{await Tm(420);for(;;){bOut=false;for(const l of L){goL(l,1,900);await Tm(150)}await Tm(2400);bOut=true;L.forEach(l=>goL(l,0,650));await Tm(1200)}};
 tiles.forEach(t=>setT(t,0));L.forEach(l=>setL(l,0));
 const order=[0,1,2,3,4,5,6].slice(0,tiles.length);
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
  tiles.forEach((t,i)=>tw(1100,k=>setT(t,k),i*90));
- L.forEach((l,i)=>tw(1000,k=>setL(l,k),420+i*130));},{threshold:.22}).observe(S);})();
+ cyc();},{threshold:.22}).observe(S);})();
 </script>
 <script>
 /* 벤토 하단 오른쪽: 하늘색 메시 그라데이션이 천천히 일렁임 */
