@@ -2882,19 +2882,27 @@ const C=mk('g',{id:'lgcon',transform:M.getAttribute('transform')});M.parentNode.
 /* 줌 래퍼: 로고(+외곽선)와 가이드선을 같이 확대·이동 */
 const outer=M.parentNode,clipW=mk('g',{'clip-path':'url(#lgclip)'}),zA=mk('g',{});outer.parentNode.insertBefore(clipW,outer);clipW.append(zA);zA.append(outer);
 const gI=document.getElementById('lggrid').querySelector(':scope > g'),zB=mk('g',{});gI.parentNode.insertBefore(zB,gI);zB.append(gI);
-const ob=outer.getBBox(),cx=958,cy=801,Z=1.9,half=1814/2/Z,x0=ob.x+half-40,x1=ob.x+ob.width-half+40;
+const ob=outer.getBBox(),cx=958,cy=801,Z=2.3,half=1814/2/Z;
 const cam=(z,px)=>{const t=`translate(${cx} ${cy}) scale(${z}) translate(${-px} ${-cy})`;zA.setAttribute('transform',t);zB.setAttribute('transform',t)};
-const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const tw=(ms,f)=>new Promise(r=>{const t0=performance.now();const s=n=>{const k=Math.min(1,(n-t0)/ms);f(k);k<1?requestAnimationFrame(s):r()};requestAnimationFrame(s)});
-M.style.transition='opacity .6s ease, filter .6s ease';C.style.transition='opacity .35s ease';
-const show=(m,c)=>{M.style.opacity=m;C.style.opacity=c};
-const loop=async()=>{cam(1,cx);for(;;){
- set('');show(1,0);M.style.filter='none';await T(1800);
- M.style.transition='none';C.style.transition='none';show(0,1);set('g1 g2');cam(Z,x0);await T(60);M.style.transition='opacity .6s ease, filter .6s ease';C.style.transition='opacity .35s ease';
- await tw(3000,k=>cam(Z,x0+(x1-x0)*ease(k)));
- show(0,0);set('g1 g2 gx');await T(450);
- cam(1,cx);M.style.transition='none';M.style.filter='blur(8px)';M.style.opacity=0;await T(40);M.style.transition='opacity .7s ease, filter .7s ease';
- M.style.filter='blur(0px)';M.style.opacity=1;set('');await T(700);}};
+const st=document.createElement('style');st.textContent='#seclogo.inst #lggrid *{transition:none!important}';document.head.append(st);
+const P=[...M.querySelectorAll('path')].map(p=>({p,x:p.getBBox().x+(/translate\(([-\d.]+)/.exec(p.getAttribute('transform')||'')||[0,0])[1]*1})).sort((a,b)=>b.x-a.x);
+P.forEach(o=>o.p.style.transition='opacity .32s ease, filter .32s ease');
+const letters=v=>P.forEach(o=>{o.p.style.opacity=v;o.p.style.filter=v?'none':'blur(6px)'});
+const L0=ob.x+half-30,R0=ob.x+ob.width-half+30;
+const loop=async()=>{for(;;){
+ /* 1) 완성 로고: 글자가 오른쪽부터 차례로 등장 */
+ set('');cam(1,cx);C.style.opacity=0;M.style.opacity=1;P.forEach(o=>{o.p.style.transition='none'});letters(0);await T(30);P.forEach(o=>o.p.style.transition='opacity .32s ease, filter .32s ease');
+ for(const o of P){o.p.style.opacity=1;o.p.style.filter='none';await T(45);}
+ await T(1500);
+ /* 2) 컷: 확대된 설계도 — 왼쪽(심볼·W) */
+ set('inst g1 g2');M.style.opacity=.42;C.style.opacity=1;
+ await tw(1100,k=>cam(Z,L0+60*k));
+ /* 3) 컷: 확대된 설계도 — 오른쪽(llo) */
+ await tw(1300,k=>cam(Z,R0-90+70*k));
+ /* 4) 짧게 사라지고 처음으로 */
+ C.style.transition='opacity .18s ease';C.style.opacity=0;M.style.transition='opacity .18s ease';M.style.opacity=0;set('inst');await T(220);
+ C.style.transition='none';M.style.transition='none';}};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){run=true;o.disconnect();loop();}},{threshold:.3}).observe(S);})();
 </script>
 
