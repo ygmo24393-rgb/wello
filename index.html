@@ -2872,7 +2872,23 @@ await T(2400);out=true;w.forEach((e,i)=>go(i,0,650));await T(800);}})();})();
 </style>
 <script>
 (()=>{const S=document.getElementById('seclogo');if(!S)return;const T=ms=>new Promise(r=>setTimeout(r,ms));const set=c=>S.setAttribute('class','pgb '+c);let run=false;
-const loop=async()=>{for(;;){set('');await T(1600);set('m0');await T(500);set('m0 g1');await T(1000);set('m0 g1 g2');await T(700);set('m1 g1 g2');await T(1900);set('g1 g2 gx');await T(900);}};
+const NS='http://www.w3.org/2000/svg',M=document.getElementById('lgmark'),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const bb=M.getBBox(),df=S.querySelector('defs')||S.insertBefore(mk('defs',{}),S.firstChild);
+const lgG=mk('linearGradient',{id:'lgWG',gradientUnits:'userSpaceOnUse',x1:bb.x-60,y1:0,x2:bb.x+bb.width+60,y2:0});const s1=mk('stop',{offset:0,'stop-color':'#fff'}),s2=mk('stop',{offset:0,'stop-color':'#000'});lgG.append(s1,s2);
+const mask=mk('mask',{id:'lgWM',maskUnits:'userSpaceOnUse',x:bb.x-200,y:bb.y-200,width:bb.width+400,height:bb.height+400});mask.append(mk('rect',{x:bb.x-200,y:bb.y-200,width:bb.width+400,height:bb.height+400,fill:'url(#lgWG)'}));df.append(lgG,mask);M.setAttribute('mask','url(#lgWM)');
+const C=mk('g',{id:'lgcon',transform:M.getAttribute('transform')});M.parentNode.insertBefore(C,M.nextSibling);const dots=[];
+[...M.querySelectorAll('path')].forEach(p=>{const tr=p.getAttribute('transform')||'';C.append(mk('path',{d:p.getAttribute('d'),transform:tr,fill:'none',stroke:'#A9AAB1','stroke-width':'1','vector-effect':'non-scaling-stroke'}));
+ const g=mk('g',{transform:tr}),sc=/scale\(([\d.]+)/.exec(tr),z=5.2/(sc?+sc[1]:1);let x=0,y=0;
+ (p.getAttribute('d').match(/[MLHVCZ][^MLHVCZ]*/gi)||[]).forEach(seg=>{const c=seg[0].toUpperCase(),n=(seg.slice(1).match(/-?[\d.]+(?:e-?\d+)?/g)||[]).map(Number);
+  if(c==='H')x=n[n.length-1];else if(c==='V')y=n[n.length-1];else if(c==='Z')return;else{x=n[n.length-2];y=n[n.length-1];}
+  const r=mk('rect',{x:x-z/2,y:y-z/2,width:z,height:z,fill:'#fff',stroke:'#9FA0A8','stroke-width':'1','vector-effect':'non-scaling-stroke'});r.dataset.x=x;g.append(r);dots.push(r)});C.append(g)});
+const bx=bb.x,bw=bb.width;dots.forEach(r=>{r.style.transition='opacity .35s ease';r.style.transitionDelay=((+r.dataset.x-bx)/bw*.9).toFixed(2)+'s';r.style.opacity=0});
+C.style.transition='opacity .7s ease';const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const wipe=(from,to,ms)=>new Promise(r=>{const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms),p=from+(to-from)*E(k);s1.setAttribute('offset',Math.max(0,p-.08));s2.setAttribute('offset',p);k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+M.style.transition='opacity .8s ease';
+const loop=async()=>{for(;;){M.style.opacity=1;s1.setAttribute('offset',0);s2.setAttribute('offset',0);C.style.opacity=1;set('');await T(500);set('g1');dots.forEach(r=>r.style.opacity=1);await T(900);set('g1 g2');await T(1500);
+ wipe(0,1.08,1300);await T(500);C.style.opacity=0;await T(900);set('g1 g2 gx');dots.forEach(r=>{r.style.transitionDelay='0s';r.style.opacity=0});await T(2400);
+ M.style.opacity=0;await T(900);dots.forEach(r=>r.style.transitionDelay=((+r.dataset.x-bx)/bw*.9).toFixed(2)+'s');}};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!run){run=true;o.disconnect();loop();}},{threshold:.3}).observe(S);})();
 </script>
 
