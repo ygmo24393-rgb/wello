@@ -3174,11 +3174,12 @@ async function run(){await T(2300);G.setAttribute('opacity',1);for(;;){while(!vi
 /* OUR SERVICE 버튼: 동그라미(화살표) → 알약 버튼으로 펼쳐짐 */
 (()=>{const R=document.getElementById('bnPR'),CR=document.getElementById('bnPCr'),Tx=document.getElementById('bnPT'),A=document.getElementById('bnPA');if(!R)return;
 const W=250,H=72,AX=217.6,set=k=>{const w=H+(W-H)*k,x=(W-w)/2;[R,CR].forEach(e=>{e.setAttribute('x',x.toFixed(2));e.setAttribute('width',w.toFixed(2))});
- A.setAttribute('transform',`translate(${((W/2-AX)*(1-k)).toFixed(2)} 0)`);const t=Math.max(0,(k-.35)/.65);Tx.style.opacity=t.toFixed(3);Tx.setAttribute('transform',`translate(${(-14*(1-t)).toFixed(2)} 0)`)};
+ A.setAttribute('transform',`translate(${((W/2-AX)*(1-k)).toFixed(2)} 0)`);const t=Math.min(1,Math.max(0,(k-.35)/.65));Tx.style.opacity=t.toFixed(3);Tx.setAttribute('transform',`translate(${(-14*(1-t)).toFixed(2)} 0)`)};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(1);return}
-set(0);const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,T=ms=>new Promise(r=>setTimeout(r,ms));
-const tw=(f,t,ms)=>new Promise(r=>{const t0=performance.now();const s=n=>{const k=Math.min(1,(n-t0)/ms);set(f+(t-f)*E(k));k<1?requestAnimationFrame(s):r()};requestAnimationFrame(s)});
-const run=async()=>{for(;;){await T(900);await tw(0,1,900);await T(2800);await tw(1,0,700);}};
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();run()}},{threshold:.3}).observe(R.ownerSVGElement);})();
+set(0);
+/* 쫀득한 스프링: 살짝 넘쳤다가 탄력 있게 자리잡음, 한 번만 재생 */
+const spring=()=>{let x=0,v=0;const K=170,D=15;let last=performance.now();const s=n=>{let dt=Math.min(.032,(n-last)/1000);last=n;
+ for(let i=0;i<4;i++){const h=dt/4,a=K*(1-x)-D*v;v+=a*h;x+=v*h}set(x);if(Math.abs(1-x)>.0005||Math.abs(v)>.002)requestAnimationFrame(s);else set(1)};requestAnimationFrame(s)};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(spring,600)}},{threshold:.35}).observe(R.ownerSVGElement);})();
 </script>
 </body></html>
