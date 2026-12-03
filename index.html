@@ -2710,6 +2710,14 @@
  <div class="rtoast" id="rtoast"><i class="tg"></i><b><span class="rtn" id="rtn">건조기 예약 완료</span></b></div>
 </div></div>
 
+<div id="insScr" style="position:absolute;left:26.25%;top:18.9504%;width:71.5625%;aspect-ratio:1374/588;pointer-events:none;overflow:hidden"><img src="assets/ins-screen.webp?v=1" alt="" style="position:absolute;left:0;top:0;width:1280px;height:720px;border-radius:30px;transform-origin:0 0;will-change:transform"><img src="assets/ins-finger.webp?v=1" alt="" style="position:absolute;left:29.7619%;top:52.0833%;width:8.9286%;height:27.7778%"></div>
+<script>(()=>{const box=document.getElementById('insScr'),im=box.firstElementChild,P=[[662,400],[1194,498],[1194,890],[664,982]];
+const hm=(s,d)=>{const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=s[i],[X,Y]=d[i];A.push([x,y,1,0,0,0,-X*x,-X*y]);b.push(X);A.push([0,0,0,x,y,1,-Y*x,-Y*y]);b.push(Y)}
+ for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];for(let r=0;r<8;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+ return b.map((v,i)=>v/A[i][i])};
+const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;const d=P.map(([x,y])=>[x/3360*w,y/1440*h]);const[a,b2,c,d2,e,f,g,hh]=hm([[0,0],[1280,0],[1280,720],[0,720]],d);
+ im.style.transform=`matrix3d(${a},${d2},0,${g},${b2},${e},0,${hh},0,0,1,0,${c},${f},0,1)`};
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(box);})();</script>
 <div class="devpin" id="devpin" style="top:32.2127%;height:calc(100% * 1620/33334.4538)"><div class="devstick" id="devstick"><div class="devbox" id="devbox"><div class="devst" id="devst"></div><div class="devsh" id="devsh"><div class="devsc" id="devsc"><iframe class="wp" src="wallpad/?v=6" title="월패드" loading="lazy" tabindex="-1"></iframe><iframe class="mb" src="adjust/?bare&amp;v=791204" title="모바일" loading="lazy" tabindex="-1"></iframe></div></div></div>
 <svg class="la" viewBox="0 380 1920 720" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#wprow"/></svg>
 <svg class="lb" viewBox="0 380 1920 720" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="phtx" style="font-family:'Asta Sans','Creato Display',sans-serif">
