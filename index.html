@@ -3171,15 +3171,37 @@ async function run(){await T(2300);G.setAttribute('opacity',1);for(;;){while(!vi
   L.forEach((g,i)=>{const u=q5(cl((t-.3-i*.06)/.5));g.style.transform=`translateY(${(150*(1-u)).toFixed(1)}px)`})});
  await T(3200);await tw(700,t=>G.setAttribute('opacity',(1-t).toFixed(3)));await tw(700,t=>sw(1-Math.pow(1-t,3)));await T(2200);}}})();</script>
 <script>
-/* OUR SERVICE 버튼: 동그라미(화살표) → 알약 버튼으로 펼쳐짐 */
+/* OUR SERVICE 버튼: 리퀴드 글래스 — 유리 원이 물방울처럼 늘어나며 펼쳐지고, 글자가 한 자씩 블러에서 떠오름 (한 번만) */
 (()=>{const R=document.getElementById('bnPR'),CR=document.getElementById('bnPCr'),Tx=document.getElementById('bnPT'),A=document.getElementById('bnPA');if(!R)return;
-const W=250,H=72,AX=217.6,set=k=>{const w=H+(W-H)*k,x=(W-w)/2;[R,CR].forEach(e=>{e.setAttribute('x',x.toFixed(2));e.setAttribute('width',w.toFixed(2))});
- A.setAttribute('transform',`translate(${((W/2-AX)*(1-k)).toFixed(2)} 0)`);const t=Math.min(1,Math.max(0,(k-.35)/.65));Tx.style.opacity=t.toFixed(3);Tx.setAttribute('transform',`translate(${(-14*(1-t)).toFixed(2)} 0)`)};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(1);return}
-set(0);
-/* 쫀득한 스프링: 살짝 넘쳤다가 탄력 있게 자리잡음, 한 번만 재생 */
-const spring=()=>{let x=0,v=0;const K=170,D=15;let last=performance.now();const s=n=>{let dt=Math.min(.032,(n-last)/1000);last=n;
- for(let i=0;i<4;i++){const h=dt/4,a=K*(1-x)-D*v;v+=a*h;x+=v*h}set(x);if(Math.abs(1-x)>.0005||Math.abs(v)>.002)requestAnimationFrame(s);else set(1)};requestAnimationFrame(s)};
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(spring,600)}},{threshold:.35}).observe(R.ownerSVGElement);})();
+const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const G=R.parentNode,svg=R.ownerSVGElement,img=svg.querySelector('.bnTop'),OX=793,OY=502,W=250,H=72,AX=217.6;
+/* 유리: 뒤 사진을 흐리게 복제해 버튼 모양으로 잘라냄 */
+const df=G.querySelector('defs');const gc=mk('clipPath',{id:'bnGC'}),gr=mk('rect',{});gc.append(gr);df.append(gc);
+const fb=mk('filter',{id:'bnGB',x:'-10%',y:'-10%',width:'120%',height:'120%'});fb.append(mk('feGaussianBlur',{stdDeviation:'16'}));df.append(fb);
+const gl=mk('g',{'clip-path':'url(#bnGC)'});const im=img.cloneNode();im.removeAttribute('class');im.removeAttribute('clip-path');im.setAttribute('filter','url(#bnGB)');gl.append(im);G.parentNode.insertBefore(gl,G);
+R.setAttribute('fill','#FFFFFF');R.setAttribute('fill-opacity','0.28');
+const hl=mk('rect',{fill:'none',stroke:'#fff','stroke-opacity':'.75','stroke-width':'1.2'});G.insertBefore(hl,R.nextSibling);
+const sh=mk('filter',{id:'bnPS',x:'-30%',y:'-60%',width:'160%',height:'220%'});sh.append(mk('feDropShadow',{dx:0,dy:6,stdDeviation:10,'flood-color':'#0B2540','flood-opacity':'.12'}));df.append(sh);R.setAttribute('filter','url(#bnPS)');
+/* 글자를 한 자씩 분리 */
+const subs=Tx.querySelector('path').getAttribute('d').split(/(?=M)/).filter(Boolean),fill=Tx.querySelector('path').getAttribute('fill');Tx.innerHTML='';
+const gl2=[];subs.forEach(d=>{const p=mk('path',{d});Tx.append(p);const b=p.getBBox();const last=gl2[gl2.length-1];
+ if(last&&b.x>=last.b.x-.5&&b.x+b.width<=last.b.x+last.b.width+.5){last.d+=d;p.remove()}else gl2.push({d,b,p});});
+gl2.forEach(g=>{g.p.setAttribute('d',g.d);g.p.setAttribute('fill',fill);g.p.style.opacity=0});
+Tx.style.opacity=1;
+let curH=H;
+const shape=k=>{const w=H+(W-H)*k,sq=Math.sin(Math.PI*Math.min(1,Math.max(0,k)))*.11,h=H*(1-sq),x=(W-w)/2,y=(H-h)/2;
+ [R,CR,hl].forEach(e=>{e.setAttribute('x',x.toFixed(2));e.setAttribute('y',y.toFixed(2));e.setAttribute('width',w.toFixed(2));e.setAttribute('height',h.toFixed(2));e.setAttribute('rx',(h/2).toFixed(2))});
+ hl.setAttribute('x',(x+.6).toFixed(2));hl.setAttribute('y',(y+.6).toFixed(2));hl.setAttribute('width',(w-1.2).toFixed(2));hl.setAttribute('height',(h-1.2).toFixed(2));
+ gr.setAttribute('x',(OX+x).toFixed(2));gr.setAttribute('y',(OY+y).toFixed(2));gr.setAttribute('width',w.toFixed(2));gr.setAttribute('height',h.toFixed(2));gr.setAttribute('rx',(h/2).toFixed(2));
+ A.setAttribute('transform',`translate(${((W/2-AX)*(1-k)).toFixed(2)} 0)`)};
+const glyph=(g,t)=>{const e=1-Math.pow(1-t,3);g.p.style.opacity=e.toFixed(3);g.p.style.filter=t<1?`blur(${(5*(1-e)).toFixed(2)}px)`:'none';g.p.setAttribute('transform',`translate(0 ${(9*(1-e)).toFixed(2)})`)};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){shape(1);gl2.forEach(g=>glyph(g,1));return}
+shape(0);
+const play=()=>{let x=0,v=0,last=performance.now(),t0=last,started=null;const K=120,D=12.5;
+ const s=n=>{const dt=Math.min(.032,(n-last)/1000);last=n;for(let i=0;i<4;i++){const h=dt/4;v+=(K*(1-x)-D*v)*h;x+=v*h}shape(x);
+  if(started===null&&x>.3)started=n;let done=Math.abs(1-x)<.0005&&Math.abs(v)<.002;
+  if(started!==null){let all=true;gl2.forEach((g,i)=>{const t=Math.min(1,Math.max(0,(n-started-i*40)/520));glyph(g,t);if(t<1)all=false});done=done&&all}
+  if(!done)requestAnimationFrame(s);else{shape(1);gl2.forEach(g=>glyph(g,1))}};requestAnimationFrame(s)};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(play,600)}},{threshold:.35}).observe(svg);})();
 </script>
 </body></html>
