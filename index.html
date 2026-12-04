@@ -3323,10 +3323,11 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cells.forEach(c=>c.st
 const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const box=sym.parentNode;
 S.querySelectorAll('.lgL,.lgD,.lgT,.lgW').forEach(e=>e.style.display='none');sym.style.display='none';
-const CX=960,BY=890,FS=190,COL='#1C1C1E',FF="'Creato Display','Asta Sans',sans-serif";
+const CX=960,BY=890,FS=190,COL='url(#bnGrad)',FF="'Creato Display','Asta Sans',sans-serif";
 const line=parts=>{const t=mk('text',{x:CX,y:BY,'text-anchor':'middle','font-size':FS,'font-family':FF,fill:COL});
  const sp=parts.map(p=>{const s=mk('tspan',{});s.textContent=p.t;if(p.c)s.setAttribute('fill',p.c);t.append(s);return s});box.append(t);return sp};
-const A=line([{t:'Well'},{t:' + ',c:'#2B9CFF'},{t:'Low'}]),B=line([{t:'Wello'}]);
+const gd=mk('linearGradient',{id:'bnGrad',x1:0,y1:0,x2:1,y2:0});[['0','#1A6FE8'],['.5','#2B9CFF'],['1','#9FD0FF']].forEach(([o,c])=>gd.append(mk('stop',{offset:o,'stop-color':c})));box.append(gd);
+const A=line([{t:'Well'},{t:' + '},{t:'Low'}]),B=line([{t:'Wello'}]);
 const T=ms=>new Promise(r=>setTimeout(r,ms));
 const EO=t=>1-Math.pow(1-t,3),EI=t=>t*t;
 const tw=(ms,f,e=EO)=>new Promise(r=>{const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);f(e(k));k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
