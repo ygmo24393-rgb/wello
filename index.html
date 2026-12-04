@@ -3268,34 +3268,54 @@ const play=()=>{let x=0,v=0,last=performance.now(),t0=last,started=null;const K=
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(play,600)}},{threshold:.35}).observe(svg);})();
 </script>
 <script>
-/* SYMBOL 격자: 셀 사이 빈 틈이 별 모양으로 드러나고, 가운데 틈으로 확대되며 Wello 심볼(그레이)로 */
+/* SYMBOL 격자: 셀 격자 → 가운데 틈 강조 → 돋보기로 확대 → 틈(별) → Wello 심볼(모양 그대로) */
 (()=>{const S=document.getElementById('seclogo');if(!S)return;const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const cells=[...S.querySelectorAll('rect[stroke="#6D6C6D"]')];if(cells.length!==16)return;
-const src=[...S.querySelectorAll('path')].filter(p=>/^M1379\.33|^M1429\.23/.test(p.getAttribute('d')));if(src.length<2)return;
-const GRAY='#B5B3B6',BG='#F6F6F7',CX=1425.5,CY=2353.5;
+const sd=['stroke0_lg2','stroke2_lg2'].map(id=>document.getElementById(id).getAttribute('d'));
+const GRAY='#B5B3B6',BG='#F6F6F7',TINT='#DCE9F8',LINE='#8E8D92',CX=1425.5,CY=2353.5,R=250,ZM=4.2;
 const df=S.querySelector('defs');const cp=mk('clipPath',{id:'sgClip'});cp.append(mk('rect',{x:971,y:1881,width:909,height:946,rx:32}));df.append(cp);
 const box=mk('g',{'clip-path':'url(#sgClip)'});cells[0].parentNode.insertBefore(box,cells[0]);
-const Z=mk('g',{});box.append(Z);
-const gap=mk('rect',{x:1140,y:2068,width:571,height:571,fill:GRAY});gap.style.opacity=0;Z.append(gap);
-const G=mk('g',{});Z.append(G);cells.forEach(c=>{G.append(c);c.setAttribute('pathLength','1');c.setAttribute('fill',BG);c.style.fillOpacity=0;c.style.strokeDasharray='1'});
-const sym=mk('g',{});src.forEach(p=>{const q=p.cloneNode();q.setAttribute('fill',GRAY);sym.append(q)});Z.append(sym);
-const bb=sym.getBBox(),scx=bb.x+bb.width/2,scy=bb.y+bb.height/2;
-const place=(size,op)=>{const k=size/Math.max(bb.width,bb.height);sym.setAttribute('transform',`translate(${CX} ${CY}) scale(${k}) translate(${-scx} ${-scy})`);sym.style.opacity=op};
-const cam=z=>Z.setAttribute('transform',`translate(${CX} ${CY}) scale(${z}) translate(${-CX} ${-CY})`);
+/* 바탕 격자 */
+const G=mk('g',{});box.append(G);cells.forEach(c=>{G.append(c);c.setAttribute('pathLength','1');c.style.strokeDasharray='1'});
+const dot=mk('circle',{cx:CX,cy:CY,r:4.5,fill:TINT});G.insertBefore(dot,G.firstChild);
+/* 돋보기 렌즈 */
+const lc=mk('clipPath',{id:'sgLens'});const lr=mk('circle',{cx:CX,cy:CY,r:0});lc.append(lr);df.append(lc);
+const lens=mk('g',{});box.append(lens);
+const lensIn=mk('g',{'clip-path':'url(#sgLens)'});lens.append(lensIn);
+lensIn.append(mk('rect',{x:971,y:1881,width:909,height:946,fill:BG}));
+const zg=mk('g',{transform:`translate(${CX} ${CY}) scale(${ZM}) translate(${-CX} ${-CY})`});lensIn.append(zg);
+const star=mk('rect',{x:CX-40,y:CY-40,width:80,height:80,fill:TINT});zg.append(star);
+const zc=mk('g',{});cells.forEach(c=>{const q=mk('rect',{x:c.getAttribute('x'),y:c.getAttribute('y'),width:c.getAttribute('width'),height:c.getAttribute('height'),rx:c.getAttribute('rx')||27.5,fill:BG,stroke:'#6D6C6D','stroke-width':1,'vector-effect':'non-scaling-stroke'});zc.append(q)});zg.append(zc);
+const ring=mk('circle',{cx:CX,cy:CY,r:0,fill:'none',stroke:LINE,'stroke-width':1.2});lens.append(ring);
+/* 심볼: 실제 모양 그대로 (외곽선 → 채움) */
+const symG=mk('g',{});box.append(symG);
+const tmp=mk('g',{});sd.forEach(d=>tmp.append(mk('path',{d})));S.append(tmp);const bb=tmp.getBBox();tmp.remove();
+const SZ=300,k0=SZ/Math.max(bb.width,bb.height);symG.setAttribute('transform',`translate(${CX} ${CY}) scale(${k0}) translate(${-(bb.x+bb.width/2)} ${-(bb.y+bb.height/2)})`);
+const sOut=sd.map(d=>{const p=mk('path',{d,fill:'none',stroke:'#6D6C6D','stroke-width':1.3/k0,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});symG.append(p);return p});
+const sFill=sd.map(d=>{const p=mk('path',{d,fill:GRAY});p.style.opacity=0;symG.insertBefore(p,symG.firstChild);return p});
+/* helpers */
 const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,T=ms=>new Promise(r=>setTimeout(r,ms));
 const tw=(ms,f,e=E)=>new Promise(r=>{const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);f(e(k));k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
-let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920,t=r.top+2047*k,bt=r.top+2660*k;vis=t<innerHeight*.85&&bt>innerHeight*.1};addEventListener('scroll',chk,{passive:true});chk();
-const reset=()=>{cam(1);place(62,0);gap.style.opacity=0;G.style.opacity=1;cells.forEach(c=>{c.style.transition='none';c.style.strokeDashoffset='1';c.style.fillOpacity=0})};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){cells.forEach(c=>{c.style.strokeDashoffset='0'});place(300,1);G.style.opacity=.2;return}
-(async()=>{reset();for(;;){while(!vis)await T(300);
- await T(60);cells.forEach((c,i)=>{c.style.transition=`stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) ${((i%4)+(i>>2))*60}ms`;c.style.strokeDashoffset='0'});await T(1500);
- /* 셀이 채워지며 틈마다 별 모양 그레이가 드러남 */
- cells.forEach(c=>{c.style.transition='fill-opacity .01s';c.style.fillOpacity=1});await tw(700,k=>{gap.style.opacity=k});await T(700);
- /* 가운데 틈으로 확대 → 틈이 심볼이 됨 */
- await tw(1500,k=>{cam(1+3.8*k);place(62,Math.max(0,(k-.55)/.45))});
- await tw(500,k=>{G.style.opacity=1-k;gap.style.opacity=1-k});
- await tw(1100,k=>{cam(4.8-3.8*k);place(62+(300-62)*k,1)});
- await T(2400);await tw(600,k=>{sym.style.opacity=1-k});reset();await T(400);}})();})();
+let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vis=r.top+2047*k<innerHeight*.85&&r.top+2660*k>innerHeight*.1};addEventListener('scroll',chk,{passive:true});chk();
+const reset=()=>{G.style.opacity=1;cells.forEach(c=>{c.style.transition='none';c.style.strokeDashoffset='1'});dot.style.opacity=0;lr.setAttribute('r',0);ring.setAttribute('r',0);lens.style.opacity=1;zc.style.opacity=1;zc.querySelectorAll('rect').forEach(q=>q.setAttribute('stroke-opacity',1));star.style.opacity=1;
+ sOut.forEach(p=>{p.setAttribute('stroke-dashoffset',1);p.style.opacity=1});sFill.forEach(p=>p.style.opacity=0);symG.style.opacity=1};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){cells.forEach(c=>c.style.strokeDashoffset='0');G.style.opacity=.2;sFill.forEach(p=>p.style.opacity=1);return}
+(async()=>{reset();for(;;){while(!vis)await T(300);reset();await T(60);
+ /* 1) 격자 */
+ cells.forEach((c,i)=>{c.style.transition=`stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) ${((i%4)+(i>>2))*70}ms`;c.style.strokeDashoffset='0'});await T(1700);
+ /* 2) 가운데 교차점 틈 강조 */
+ await tw(600,k=>dot.style.opacity=k);await T(300);
+ /* 3) 돋보기: 원이 커지며 확대된 틈(별)이 보임 */
+ await tw(1100,k=>{lr.setAttribute('r',R*k);ring.setAttribute('r',R*k);G.style.opacity=1-.75*k;dot.style.opacity=1-k});
+ await T(900);
+ /* 4) 셀 모서리는 사라지고 별 → 심볼 외곽선 */
+ tw(700,k=>{zc.querySelectorAll('rect').forEach(q=>q.setAttribute('stroke-opacity',1-k))});
+ await tw(1100,k=>sOut.forEach(p=>p.setAttribute('stroke-dashoffset',1-k)));
+ await tw(700,k=>{star.style.opacity=1-k;zc.style.opacity=1-k});
+ /* 5) 렌즈 정리 + 심볼 채움 */
+ await tw(900,k=>{ring.style.opacity=1-k;lens.style.opacity=1-k;sFill.forEach(p=>p.style.opacity=k);sOut.forEach(p=>p.style.opacity=1-k);G.style.opacity=.25*(1-k)+.0});
+ await T(2600);
+ await tw(600,k=>{symG.style.opacity=1-k});await T(400);ring.style.opacity=1;}})();})();
 </script>
 <script>
 /* WORDMARK: 확대된 외곽선·설계선 위를 카메라가 훑고 → 축소되며 연회색 채움 → 'e'만 진하게 (반복) — 심볼 제외 */
