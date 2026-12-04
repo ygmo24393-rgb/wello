@@ -3283,16 +3283,17 @@ for(let x=496;x<708;x+=5)hat2.append(mk('line',{x1:x,y1:700,x2:x,y2:950,stroke:'
 /* 채움 하이라이트 */
 const rg=mk('radialGradient',{id:'lgRG',cx:SX,cy:SY+60,r:140,gradientUnits:'userSpaceOnUse'});rg.append(mk('stop',{offset:0,'stop-color':'#fff','stop-opacity':.85}),mk('stop',{offset:1,'stop-color':'#fff','stop-opacity':0}));df.append(rg);
 const shine=mk('g',{'clip-path':'url(#lgSC)'});shine.append(mk('rect',{x:480,y:700,width:240,height:260,fill:'url(#lgRG)'}));sMove.append(shine);
-/* 심볼 설계선 */
-const sc=mk('g',{});const ln=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});sc.append(p);return p};
-const sl=[ln(SX,SY,SX,300),ln(SX,SY,SX,1350),ln(SX,SY,-200,SY),ln(SX,SY,1400,SY),ln(SX,SY,SX-560,SY-560),ln(SX,SY,SX+560,SY+560),ln(SX,SY,SX+560,SY-560),ln(SX,SY,SX-560,SY+560),
- ln(501,716,701,716),ln(501,936,701,936),ln(501,716,501,936),ln(701,716,701,936)];
-const lab=(x,y,t)=>{const e=mk('text',{x,y,'font-size':9,fill:'#7E7D83','text-anchor':'middle','font-family':"Pretendard,'Asta Sans',sans-serif"});e.textContent=t;sc.append(e);return e};
-const labs=[lab(601,708,'200'),lab(489,829,'220'),lab(615,820,'x')];
-sMove.insertBefore(sc,out);
+/* 심볼 설계선: 박스 끝까지 (박스 좌표) */
+const sc=mk('g',{});const ln=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});sc.append(p);return p};
+const K=1.7,bx0=CX-100*K,bx1=CX+100*K,by0=SY-110*K,by1=SY+110*K;
+const sl=[ln(CX,SY,CX,376),ln(CX,SY,CX,1276),ln(CX,SY,42,SY),ln(CX,SY,1878,SY),ln(CX,SY,CX-900,SY-900),ln(CX,SY,CX+900,SY+900),ln(CX,SY,CX+900,SY-900),ln(CX,SY,CX-900,SY+900),
+ ln(42,by0,1878,by0),ln(42,by1,1878,by1),ln(bx0,376,bx0,1276),ln(bx1,376,bx1,1276)];
+const lab=(x,y,t)=>{const e=mk('text',{x,y,'font-size':13,fill:'#8E8D92','text-anchor':'middle','font-family':"Pretendard,'Asta Sans',sans-serif"});e.textContent=t;sc.append(e);return e};
+const labs=[lab(CX,by0-12,'200'),lab(bx0-22,SY+4,'220')];
+box.insertBefore(sc,sMove);
 /* 워드마크 설계선 */
 const wc=mk('g',{});const wl=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});wc.append(p);return p};
-const wls=[wl(120,717,1800,717),wl(120,930,1800,930),wl(120,782,1800,782),wl(757,560,900,1100),wl(900,560,757,1100),wl(843,560,986,1100),wl(986,560,843,1100),wl(1300,560,1300,1100)];
+const wls=[wl(42,717,1878,717),wl(42,930,1878,930),wl(42,782,1878,782),wl(501,376,501,1276),wl(701,376,701,1276),wl(757,376,757,1276),wl(1421,376,1421,1276),wl(723,376,936,1276),wl(936,376,723,1276)];
 box.insertBefore(wc,sMove);
 /* helpers */
 const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,EO=t=>1-Math.pow(1-t,4),T=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3305,6 +3306,7 @@ const dash=(els,v)=>[...els].forEach(e=>e.setAttribute('stroke-dashoffset',v));
 const op=(els,v)=>els.forEach(e=>e.style.opacity=v);
 const wFill=(c,o,bl)=>W.forEach(w=>{w.setAttribute('fill',c);w.style.opacity=o;w.style.filter=bl?`blur(${bl}px)`:'none'});
 let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vis=r.top+500*k<innerHeight*.85&&r.top+1200*k>0};addEventListener('scroll',chk,{passive:true});chk();
+L.concat(Dm,Tx).forEach(e=>e.style.display='none');
 const reset=()=>{place(CX,1.7);symFill(FIN,0);symStroke(0);dash(out.children,1);out.style.opacity=1;hr.setAttribute('y',936);hr.setAttribute('height',0);hat.style.opacity=1;shine.style.opacity=0;
  dash(sl,1);sc.style.opacity=1;op(labs,0);dash(wls,1);wc.style.opacity=1;wFill('#E4E4E7',0,0);op(L,0);op(Dm,0);op(Tx,0);};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -3329,8 +3331,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  await tw(900,k=>{wFill(mix('#E4E4E7','#55545A',k),1,0);symFill(mix('#D4D4D7','#55545A',k),1)});
  await tw(500,k=>wc.style.opacity=1-k);await T(600);
  /* B3 최종 색 + 가이드·치수 */
- await tw(800,k=>{wFill(mix('#55545A',FIN,k),1,0);symFill(mix('#55545A',FIN,k),1);op(L,k);op(Dm,k);op(Tx,k)});
+ await tw(800,k=>{wFill(mix('#55545A',FIN,k),1,0);symFill(mix('#55545A',FIN,k),1)});
  symStroke(1);await T(3200);
- await tw(500,k=>{W.forEach(w=>w.style.opacity=1-k);sym.style.opacity=1-k;op(L,1-k);op(Dm,1-k);op(Tx,1-k)});await T(400);}})();})();
+ await tw(500,k=>{W.forEach(w=>w.style.opacity=1-k);sym.style.opacity=1-k});await T(400);}})();})();
 </script>
 </body></html>
