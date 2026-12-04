@@ -3269,7 +3269,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cells.forEach(c=>{c.s
 const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const box=sym.parentNode,df=S.querySelector('defs');
 const L=[...S.querySelectorAll('.lgL')],Dm=[...S.querySelectorAll('.lgD')],Tx=[...S.querySelectorAll('.lgT')],W=[...S.querySelectorAll('.lgW')].sort((a,b)=>a.dataset.i-b.dataset.i);
-const FIN='#B5B3B6',LINE='#A9A8AD',SX=601,SY=826,CX=960;
+const FIN='#1C1C1E',LITE='#D6D6D8',LINE='#D2D2D5',SX=601,SY=826,CX=960;
 const sp=['stroke0_lg2','stroke2_lg2'].map(id=>document.getElementById(id).getAttribute('d'));
 /* 심볼 레이어: 이동/확대용 */
 const sMove=mk('g',{});box.insertBefore(sMove,sym);sMove.append(sym);
@@ -3293,7 +3293,7 @@ const labs=[];
 box.insertBefore(sc,sMove);
 /* 워드마크 설계선 */
 const wc=mk('g',{});const wl=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});wc.append(p);return p};
-const wls=[wl(42,717,1878,717),wl(42,726,1878,726),wl(42,781,1878,781),wl(42,931,1878,931),wl(501,376,501,1276),wl(701,376,701,1276),wl(757,376,757,1276),wl(1035,376,1035,1276),wl(1419,376,1419,1276)];
+const wls=[wl(42,726,1878,726),wl(42,781,1878,781),wl(42,826,1878,826),wl(42,926,1878,926),wl(501,376,501,1276),wl(601,376,601,1276),wl(701,376,701,1276),wl(757,376,757,1276),wl(1419,376,1419,1276)];
 box.insertBefore(wc,sMove);
 /* helpers */
 const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,EO=t=>1-Math.pow(1-t,4),T=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3318,20 +3318,21 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  tw(600,k=>dash(sl.slice(8),1-k));tw(500,k=>op(labs,k));
  await T(500);
  /* A3 채움: 연한 회색 → 진하게, 하이라이트 */
- await tw(1300,k=>{symFill(mix('#ECECEE',FIN,k),Math.min(1,k*2));shine.style.opacity=Math.sin(Math.PI*k)*.9;hat.style.opacity=1-k;});
+ await tw(1300,k=>{symFill(mix('#E6E6E8',FIN,k),Math.min(1,k*2));shine.style.opacity=Math.sin(Math.PI*k)*.9;hat.style.opacity=1-k;});
  /* A4 설계선 정리 */
  await tw(600,k=>{sc.style.opacity=1-k;out.style.opacity=1-k});await T(700);
  /* A5 락업 위치로 이동하며 연해짐 */
- await tw(1200,k=>{place(CX+(SX-CX)*k,1.7-.7*k)});
+ await tw(1200,k=>{place(CX+(SX-CX)*k,1.7-.7*k);symFill(mix(FIN,LITE,k),1)});
  /* B1 워드마크 설계선 + 흐린 글자 */
  tw(800,k=>dash(wls,1-k),EO);await T(200);
- await tw(1100,k=>wFill(FIN,k,6*(1-k)));await T(500);
+ await tw(1000,k=>wFill(LITE,k,6*(1-k)));await T(400);
+ await tw(1300,k=>{const c=mix(LITE,FIN,k);wFill(c,1,0);symFill(c,1)});await T(500);
  /* B2 진해짐 */
  
  await tw(500,k=>wc.style.opacity=1-k);await T(600);
  /* B3 최종 색 + 가이드·치수 */
  await T(200);
- symStroke(1);await T(3200);
+ await T(3200);
  await tw(500,k=>{W.forEach(w=>w.style.opacity=1-k);sym.style.opacity=1-k});await T(400);}})();})();
 </script>
 </body></html>
