@@ -3301,42 +3301,41 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cells.forEach(c=>{c.s
 /* WORDMARK: 확대된 외곽선·설계선 위를 카메라가 훑고 → 축소되며 연회색 채움 → 'e'만 진하게 (반복) — 심볼 제외 */
 (()=>{const S=document.getElementById('seclogo'),sym=document.getElementById('lgS');if(!S||!sym)return;
 const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const box=sym.parentNode;sym.style.display='none';
+const box=sym.parentNode;
 S.querySelectorAll('.lgL,.lgD,.lgT').forEach(e=>e.style.display='none');
 const W=[...S.querySelectorAll('.lgW')].sort((a,b)=>a.dataset.i-b.dataset.i);
-const CX=960,CY=826,FX=1089,FY=824,ZR=1.45,ZI=3.1,LITE='#E3E3E6',DARK='#1C1C1E',LN='#D0D0D4',OL='#A9A9AE';
+const CX=960,CY=826,FX=961,FY=826,ZR=1.0,ZI=2.4,FIN='#B5B3B6',LITE='#E3E3E6',DARK='#1C1C1E',LN='#D0D0D4',OL='#A9A9AE';
 const CAM=mk('g',{});box.append(CAM);
 const lines=mk('g',{}),outs=mk('g',{}),fills=mk('g',{});CAM.append(lines,outs,fills);
-W.forEach(w=>fills.append(w));
+W.forEach(w=>fills.append(w));fills.append(sym);sym.querySelectorAll('path').forEach(p=>p.style.display='none');const symU=[...sym.querySelectorAll('use')];
 const eL=W[1];
 const L=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LN,'stroke-width':1,'vector-effect':'non-scaling-stroke'});lines.append(p);return p};
 const hl=[717,726,781,931].map(y=>L(-400,y,2400,y));
-const xs=new Set();W.slice(0,5).forEach(w=>{const b=w.getBBox();xs.add(Math.round(b.x));xs.add(Math.round(b.x+b.width))});
+const xs=new Set([501,601,701]);W.slice(0,5).forEach(w=>{const b=w.getBBox();xs.add(Math.round(b.x));xs.add(Math.round(b.x+b.width))});
 const vl=[...xs].sort((a,b)=>a-b).map(x=>L(x,200,x,1450));
 const all=[...hl,...vl];all.forEach(p=>{p.setAttribute('pathLength',1);p.setAttribute('stroke-dasharray',1)});
-const ol=W.map(w=>{const o=mk('path',{d:w.getAttribute('d'),fill:'none',stroke:OL,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1});if(w.getAttribute('transform'))o.setAttribute('transform',w.getAttribute('transform'));outs.append(o);return o});
-const eb=eL.getBBox();const diag=mk('line',{x1:eb.x-30,y1:eb.y+eb.height+18,x2:eb.x+eb.width+60,y2:eb.y-40,stroke:'#8E8E93','stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1});CAM.append(diag);
+const sd=['stroke0_lg2','stroke2_lg2'].map(id=>document.getElementById(id).getAttribute('d'));
+const ol=sd.map(d=>{const o=mk('path',{d,fill:'none',stroke:OL,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1});outs.append(o);return o}).concat(W.map(w=>{const o=mk('path',{d:w.getAttribute('d'),fill:'none',stroke:OL,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1});if(w.getAttribute('transform'))o.setAttribute('transform',w.getAttribute('transform'));outs.append(o);return o}));
+const eb=eL.getBBox();const diag=mk('line',{x1:eb.x-30,y1:eb.y+eb.height+18,x2:eb.x+eb.width+60,y2:eb.y-40,stroke:'#8E8E93','stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1});diag.style.display='none';CAM.append(diag);
 const cam=(z,fx)=>CAM.setAttribute('transform',`translate(${CX} ${CY}) scale(${z}) translate(${-fx} ${-FY})`);
 const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,EL=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,T=ms=>new Promise(r=>setTimeout(r,ms));
 const tw=(ms,f,e=E)=>new Promise(r=>{const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);f(e(k));k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
 const mix=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const A=h(a),B=h(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'};
-const fillAll=(c,o)=>W.forEach(w=>{w.setAttribute('fill',c);w.style.opacity=o});
+const fillAll=(c,o)=>{W.forEach(w=>{w.setAttribute('fill',c);w.style.opacity=o});symU.forEach(u=>u.setAttribute('fill',c));sym.style.opacity=o};
 let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vis=r.top+500*k<innerHeight*.85&&r.top+1200*k>0};addEventListener('scroll',chk,{passive:true});chk();
-const reset=()=>{cam(ZI,800);all.forEach(p=>p.setAttribute('stroke-dashoffset',1));lines.style.opacity=1;ol.forEach(o=>o.setAttribute('stroke-dashoffset',1));outs.style.opacity=1;fillAll(LITE,0);diag.setAttribute('stroke-dashoffset',1);diag.style.opacity=1;CAM.style.opacity=1};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam(ZR,FX);fillAll(LITE,1);eL.setAttribute('fill',DARK);lines.style.opacity=0;outs.style.opacity=0;return}
+const reset=()=>{cam(ZI,640);all.forEach(p=>p.setAttribute('stroke-dashoffset',1));lines.style.opacity=1;ol.forEach(o=>o.setAttribute('stroke-dashoffset',1));outs.style.opacity=1;fillAll(LITE,0);diag.setAttribute('stroke-dashoffset',1);diag.style.opacity=1;CAM.style.opacity=1};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam(ZR,FX);fillAll(FIN,1);lines.style.opacity=0;outs.style.opacity=0;return}
 (async()=>{reset();for(;;){while(!vis)await T(300);reset();
  /* 1) 확대 상태: 설계선·외곽선이 그려지며 카메라가 왼→오 */
- const pan=tw(2600,k=>cam(ZI,800+(1390-800)*k),EL);
- tw(1400,k=>all.forEach((p,i)=>p.setAttribute('stroke-dashoffset',Math.max(0,1-Math.min(1,k*1.6-i*.04)))),t=>t);
- await T(250);tw(1700,k=>ol.forEach((o,i)=>o.setAttribute('stroke-dashoffset',Math.max(0,1-Math.min(1,k*1.5-i*.08)))),t=>t);
+ const pan=tw(3200,k=>cam(ZI,640+(1290-640)*k),EL);
+ tw(1700,k=>all.forEach((p,i)=>p.setAttribute('stroke-dashoffset',Math.max(0,1-Math.min(1,k*1.6-i*.04)))),t=>t);
+ await T(300);tw(2100,k=>ol.forEach((o,i)=>o.setAttribute('stroke-dashoffset',Math.max(0,1-Math.min(1,k*1.5-i*.08)))),t=>t);
  await pan;
  /* 2) 축소 + 연회색 채움, 설계선·외곽선 정리 */
- await tw(900,k=>{const z=ZI+(ZR-ZI)*k;cam(z,1390+(FX-1390)*k);fillAll(LITE,k);outs.style.opacity=1-k;lines.style.opacity=1-k*.75});
+ await tw(1100,k=>{const z=ZI+(ZR-ZI)*k;cam(z,1290+(FX-1290)*k);fillAll(mix(LITE,FIN,k),k);outs.style.opacity=1-k;lines.style.opacity=1-k*.8});
  await T(300);
  /* 3) 'e'만 진하게 + 사선 */
- tw(700,k=>diag.setAttribute('stroke-dashoffset',1-k));
- await tw(900,k=>eL.setAttribute('fill',mix(LITE,DARK,k)));
- tw(700,k=>{lines.style.opacity=.25*(1-k);diag.style.opacity=1-k});
+ tw(800,k=>{lines.style.opacity=.2*(1-k)});
  await T(3600);
  await tw(600,k=>CAM.style.opacity=1-k);await T(300);}})();})();
 </script>
