@@ -749,6 +749,7 @@
     setInterval(() => { k = (k + 1) % bs.length; bs.forEach(x => x.classList.toggle('active', x === bs[k])); moveInd(bs[k]); }, 1600);
   }
   else if (!/static/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) startDemo();
+  if (/expanded/.test(location.search)){ stage.style.transition='none'; stage.querySelectorAll('*').forEach(e=>e.style.transition='none'); toggleExpand(true); }
 
   updateTotals(); useBase = 2.7; apply();
 })();
