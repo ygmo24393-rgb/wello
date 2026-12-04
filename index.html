@@ -3304,7 +3304,7 @@ const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementN
 const box=sym.parentNode;
 S.querySelectorAll('.lgL,.lgD,.lgT').forEach(e=>e.style.display='none');
 const W=[...S.querySelectorAll('.lgW')].sort((a,b)=>a.dataset.i-b.dataset.i);
-const CX=960,CY=826,FX=961,FY=826,ZR=1.0,ZI=2.4,FIN='#B5B3B6',LITE='#E3E3E6',DARK='#1C1C1E',LN='#D0D0D4',OL='#A9A9AE';
+const CX=960,CY=826,FX=961,FY=826,ZR=1.0,ZI=1.6,FIN='#B5B3B6',LITE='#E3E3E6',DARK='#1C1C1E',LN='#D0D0D4',OL='#A9A9AE';
 const CAM=mk('g',{});box.append(CAM);
 const lines=mk('g',{}),outs=mk('g',{}),fills=mk('g',{});CAM.append(lines,outs,fills);
 W.forEach(w=>fills.append(w));fills.append(sym);sym.querySelectorAll('path').forEach(p=>p.style.display='none');const symU=[...sym.querySelectorAll('use')];
@@ -3323,16 +3323,16 @@ const tw=(ms,f,e=E)=>new Promise(r=>{const t0=performance.now();const st=n=>{con
 const mix=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const A=h(a),B=h(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'};
 const fillAll=(c,o)=>{W.forEach(w=>{w.setAttribute('fill',c);w.style.opacity=o});symU.forEach(u=>u.setAttribute('fill',c));sym.style.opacity=o};
 let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vis=r.top+500*k<innerHeight*.85&&r.top+1200*k>0};addEventListener('scroll',chk,{passive:true});chk();
-const reset=()=>{cam(ZI,640);all.forEach(p=>p.setAttribute('stroke-dashoffset',1));lines.style.opacity=1;ol.forEach(o=>o.setAttribute('stroke-dashoffset',1));outs.style.opacity=1;fillAll(LITE,0);diag.setAttribute('stroke-dashoffset',1);diag.style.opacity=1;CAM.style.opacity=1};
+const reset=()=>{cam(ZI,780);all.forEach(p=>p.setAttribute('stroke-dashoffset',1));lines.style.opacity=1;ol.forEach(o=>o.setAttribute('stroke-dashoffset',1));outs.style.opacity=1;fillAll(LITE,0);diag.setAttribute('stroke-dashoffset',1);diag.style.opacity=1;CAM.style.opacity=1};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam(ZR,FX);fillAll(FIN,1);lines.style.opacity=0;outs.style.opacity=0;return}
 (async()=>{reset();for(;;){while(!vis)await T(300);reset();
  /* 1) 확대 상태: 설계선·외곽선이 그려지며 카메라가 왼→오 */
- const pan=tw(3200,k=>cam(ZI,640+(1290-640)*k),EL);
+ const pan=tw(3200,k=>cam(ZI,780+(1140-780)*k),EL);
  tw(1700,k=>all.forEach((p,i)=>p.setAttribute('stroke-dashoffset',Math.max(0,1-Math.min(1,k*1.6-i*.04)))),t=>t);
- await T(300);tw(2100,k=>ol.forEach((o,i)=>o.setAttribute('stroke-dashoffset',Math.max(0,1-Math.min(1,k*1.5-i*.08)))),t=>t);
+ ol.forEach(o=>o.setAttribute('stroke-dashoffset',0));outs.style.opacity=0;tw(900,k=>outs.style.opacity=k);
  await pan;
  /* 2) 축소 + 연회색 채움, 설계선·외곽선 정리 */
- await tw(1100,k=>{const z=ZI+(ZR-ZI)*k;cam(z,1290+(FX-1290)*k);fillAll(mix(LITE,FIN,k),k);outs.style.opacity=1-k;lines.style.opacity=1-k*.8});
+ await tw(1100,k=>{const z=ZI+(ZR-ZI)*k;cam(z,1140+(FX-1140)*k);fillAll(mix(LITE,FIN,k),k);outs.style.opacity=1-k;lines.style.opacity=1-k*.8});
  await T(300);
  /* 3) 'e'만 진하게 + 사선 */
  tw(800,k=>{lines.style.opacity=.2*(1-k)});
