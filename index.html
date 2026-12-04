@@ -2128,9 +2128,9 @@
 <path d="M2349 716L-429 716" stroke="#D6D6D6" class="lgL"/>
 <path d="M2349 936L-429 936" stroke="#D6D6D6" class="lgL"/>
 <path d="M1421 128L1421 1543" stroke="#D6D6D6" class="lgL"/>
-<path d="M701 689.6V683C701 681.343 699.657 680 698 680H504C502.343 680 501 681.343 501 683V690" stroke="#6A696E" class="lgD" pathLength="1"/>
+<path d="M701 689.6V683C701 681.343 699.657 680 698 680H504C502.343 680 501 681.343 501 683V690" stroke="#6A696E" class="lgD"/>
 <text class="lgT" x="601" y="670" text-anchor="middle" font-size="17" fill="#6A696E" font-family="Pretendard,'Asta Sans',sans-serif" letter-spacing="-.2">200px</text>
-<path d="M757 971.4V978C757 979.657 758.343 981 760 981H1418C1419.66 981 1421 979.657 1421 978V971" stroke="#6A696E" class="lgD" pathLength="1"/>
+<path d="M757 971.4V978C757 979.657 758.343 981 760 981H1418C1419.66 981 1421 979.657 1421 978V971" stroke="#6A696E" class="lgD"/>
 <text class="lgT" x="1089" y="1003" text-anchor="middle" font-size="17" fill="#6A696E" font-family="Pretendard,'Asta Sans',sans-serif" letter-spacing="-.2">664px</text>
 <path d="M1612.26 835H1609.82L1605.83 820.792L1601.85 835H1599.38L1594.31 817.912H1596.54L1600.67 832.456L1604.75 817.912H1606.91L1610.99 832.456L1615.12 817.912H1617.35L1612.26 835ZM1621.91 835.24C1618.1 835.24 1615.99 832.792 1615.99 828.808C1615.99 824.992 1617.95 822.376 1621.77 822.376C1625.61 822.376 1627.58 825.064 1627.58 828.52C1627.58 828.712 1627.58 828.928 1627.53 829.12H1617.98C1618.03 832.48 1619.61 833.848 1621.91 833.848C1623.91 833.848 1625.11 832.792 1625.54 831.232H1627.31C1626.74 833.704 1625.03 835.24 1621.91 835.24ZM1621.77 823.768C1619.63 823.768 1618.24 825.088 1617.98 827.776H1625.59C1625.32 825.088 1623.91 823.768 1621.77 823.768ZM1630.91 835H1628.92V817.912H1630.91V835ZM1634.74 835H1632.74V817.912H1634.74V835ZM1645.98 831.544V827.224H1641.73V825.688H1645.98V821.368H1647.66V825.688H1651.91V827.224H1647.66V831.544H1645.98ZM1669.75 835H1659.02V817.912H1661.09V833.296H1669.75V835ZM1675.75 835.24C1671.93 835.24 1669.82 832.792 1669.82 828.808C1669.82 824.848 1671.93 822.376 1675.75 822.376C1679.59 822.376 1681.7 824.848 1681.7 828.808C1681.7 832.792 1679.59 835.24 1675.75 835.24ZM1675.75 833.704C1678.27 833.704 1679.71 832.048 1679.71 828.808C1679.71 825.568 1678.27 823.912 1675.75 823.912C1673.25 823.912 1671.81 825.568 1671.81 828.808C1671.81 832.048 1673.25 833.704 1675.75 833.704ZM1695.87 835H1693.76L1690.83 825.184L1687.9 835H1685.79L1681.35 822.616H1683.41L1686.94 832.768L1689.92 822.616H1691.74L1694.72 832.768L1698.24 822.616H1700.31L1695.87 835Z" fill="#B5B3B6" class="lgT"/>
 <g id="lgS"><use xlink:href="#stroke0_lg2" fill="#B5B3B6"/>
@@ -3264,30 +3264,73 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cells.forEach(c=>{c.s
  await T(2400);await tw(600,k=>{sym.style.opacity=1-k});reset();await T(400);}})();})();
 </script>
 <script>
-/* LOGO: 가이드선 → 치수선·수치 → 심볼 회전 등장 → 워드마크 블러 상승 (반복) */
+/* LOGO: 레퍼런스(Verish) 구조 — 심볼 설계선 드로잉 → 해칭 → 채움(연→진) → 락업 위치로 이동 → 워드마크 설계선·채움 */
 (()=>{const S=document.getElementById('seclogo'),sym=document.getElementById('lgS');if(!S||!sym)return;
-const L=[...S.querySelectorAll('.lgL')],D=[...S.querySelectorAll('.lgD')],Tx=[...S.querySelectorAll('.lgT')],W=[...S.querySelectorAll('.lgW')].sort((a,b)=>a.dataset.i-b.dataset.i);
-const T=ms=>new Promise(r=>setTimeout(r,ms));
-const st=document.createElement('style');st.textContent=`#seclogo .lgL{transform-box:fill-box;transition:transform 1s cubic-bezier(.65,0,.35,1)}
-#seclogo .lgD{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1)}
-#seclogo .lgT{opacity:0;transition:opacity .6s ease}
-#seclogo #lgS{transform-box:fill-box;transform-origin:50% 50%;transition:transform 1.3s cubic-bezier(.16,1,.3,1),opacity .6s ease,filter .9s ease}
-#seclogo .lgW{transform-box:fill-box;transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity .7s ease,filter .9s ease}
-#seclogo.lg0 .lgL[d^="M2349"]{transform:scaleX(0)}#seclogo.lg0 .lgL:not([d^="M2349"]){transform:scaleY(0)}
-#seclogo.lgM0 #lgS{transform:rotate(-90deg) scale(.6);opacity:0;filter:blur(8px)}
-#seclogo.lgM0 .lgW{transform:translateY(40px);opacity:0;filter:blur(10px)}
-#seclogo.lgD1 .lgD{stroke-dashoffset:0}#seclogo.lgD1 .lgT{opacity:1}
-#seclogo.lgOut .lgL,#seclogo.lgOut .lgD,#seclogo.lgOut .lgT,#seclogo.lgOut #lgS,#seclogo.lgOut .lgW{transition:opacity .6s ease!important;opacity:0}
-@media (prefers-reduced-motion:reduce){#seclogo *{transition:none!important}}`;document.head.append(st);
-const cls=c=>S.setAttribute('class','pgb '+c);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){cls('lgD1');return}
+const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const box=sym.parentNode,df=S.querySelector('defs');
+const L=[...S.querySelectorAll('.lgL')],Dm=[...S.querySelectorAll('.lgD')],Tx=[...S.querySelectorAll('.lgT')],W=[...S.querySelectorAll('.lgW')].sort((a,b)=>a.dataset.i-b.dataset.i);
+const FIN='#B5B3B6',LINE='#A9A8AD',SX=601,SY=826,CX=960;
+const sp=['stroke0_lg2','stroke2_lg2'].map(id=>document.getElementById(id).getAttribute('d'));
+/* 심볼 레이어: 이동/확대용 */
+const sMove=mk('g',{});box.insertBefore(sMove,sym);sMove.append(sym);
+/* 외곽선 */
+const out=mk('g',{});sp.forEach(d=>out.append(mk('path',{d,fill:'none',stroke:'#7E7D83','stroke-width':1.2,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1})));sMove.append(out);
+/* 해칭: 세로 줄무늬를 심볼 모양으로 잘라 아래→위로 */
+const cp=mk('clipPath',{id:'lgSC'});sp.forEach(d=>cp.append(mk('path',{d})));df.append(cp);
+const hcR=mk('clipPath',{id:'lgHR'});const hr=mk('rect',{x:480,y:936,width:240,height:0});hcR.append(hr);df.append(hcR);
+const hat=mk('g',{'clip-path':'url(#lgSC)'});const hat2=mk('g',{'clip-path':'url(#lgHR)'});hat.append(hat2);
+for(let x=496;x<708;x+=5)hat2.append(mk('line',{x1:x,y1:700,x2:x,y2:950,stroke:'#8E8D92','stroke-width':.9}));sMove.append(hat);
+/* 채움 하이라이트 */
+const rg=mk('radialGradient',{id:'lgRG',cx:SX,cy:SY+60,r:140,gradientUnits:'userSpaceOnUse'});rg.append(mk('stop',{offset:0,'stop-color':'#fff','stop-opacity':.85}),mk('stop',{offset:1,'stop-color':'#fff','stop-opacity':0}));df.append(rg);
+const shine=mk('g',{'clip-path':'url(#lgSC)'});shine.append(mk('rect',{x:480,y:700,width:240,height:260,fill:'url(#lgRG)'}));sMove.append(shine);
+/* 심볼 설계선 */
+const sc=mk('g',{});const ln=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});sc.append(p);return p};
+const sl=[ln(SX,SY,SX,300),ln(SX,SY,SX,1350),ln(SX,SY,-200,SY),ln(SX,SY,1400,SY),ln(SX,SY,SX-560,SY-560),ln(SX,SY,SX+560,SY+560),ln(SX,SY,SX+560,SY-560),ln(SX,SY,SX-560,SY+560),
+ ln(501,716,701,716),ln(501,936,701,936),ln(501,716,501,936),ln(701,716,701,936)];
+const lab=(x,y,t)=>{const e=mk('text',{x,y,'font-size':9,fill:'#7E7D83','text-anchor':'middle','font-family':"Pretendard,'Asta Sans',sans-serif"});e.textContent=t;sc.append(e);return e};
+const labs=[lab(601,708,'200'),lab(489,829,'220'),lab(615,820,'x')];
+sMove.insertBefore(sc,out);
+/* 워드마크 설계선 */
+const wc=mk('g',{});const wl=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});wc.append(p);return p};
+const wls=[wl(120,717,1800,717),wl(120,930,1800,930),wl(120,782,1800,782),wl(757,560,900,1100),wl(900,560,757,1100),wl(843,560,986,1100),wl(986,560,843,1100),wl(1300,560,1300,1100)];
+box.insertBefore(wc,sMove);
+/* helpers */
+const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,EO=t=>1-Math.pow(1-t,4),T=ms=>new Promise(r=>setTimeout(r,ms));
+const tw=(ms,f,e=E)=>new Promise(r=>{const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);f(e(k));k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
+const mix=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const A=h(a),B=h(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'};
+const symFill=(c,o)=>{sym.querySelectorAll('use').forEach(u=>{u.setAttribute('fill',c)});sym.style.opacity=o};
+const symStroke=v=>sym.querySelectorAll('path').forEach(p=>p.style.opacity=v);
+const place=(x,k)=>sMove.setAttribute('transform',`translate(${x} ${SY}) scale(${k}) translate(${-SX} ${-SY})`);
+const dash=(els,v)=>[...els].forEach(e=>e.setAttribute('stroke-dashoffset',v));
+const op=(els,v)=>els.forEach(e=>e.style.opacity=v);
+const wFill=(c,o,bl)=>W.forEach(w=>{w.setAttribute('fill',c);w.style.opacity=o;w.style.filter=bl?`blur(${bl}px)`:'none'});
 let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vis=r.top+500*k<innerHeight*.85&&r.top+1200*k>0};addEventListener('scroll',chk,{passive:true});chk();
-const noT=()=>{S.querySelectorAll('.lgL,.lgD,.lgT,.lgW,#lgS').forEach(e=>e.style.transition='none');S.getBoundingClientRect();S.querySelectorAll('.lgL,.lgD,.lgT,.lgW,#lgS').forEach(e=>e.style.transition='')};
-(async()=>{cls('lg0 lgM0');for(;;){while(!vis)await T(300);
- L.forEach((e,i)=>e.style.transitionDelay=i*60+'ms');cls('lgM0');await T(1100);
- cls('lgD1 lgM0');await T(700);cls('lgD1');
- W.forEach((e,i)=>e.style.transitionDelay=(250+i*90)+'ms');
- await T(1800);await T(2600);
- cls('lgD1 lgOut');await T(700);L.forEach(e=>e.style.transitionDelay='0ms');W.forEach(e=>e.style.transitionDelay='0ms');noT();cls('lg0 lgM0');await T(80);}})();})();
+const reset=()=>{place(CX,1.7);symFill(FIN,0);symStroke(0);dash(out.children,1);out.style.opacity=1;hr.setAttribute('y',936);hr.setAttribute('height',0);hat.style.opacity=1;shine.style.opacity=0;
+ dash(sl,1);sc.style.opacity=1;op(labs,0);dash(wls,1);wc.style.opacity=1;wFill('#E4E4E7',0,0);op(L,0);op(Dm,0);op(Tx,0);};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(async()=>{reset();for(;;){while(!vis)await T(300);reset();
+ /* A1 세로 중심선 → 외곽선 → 설계선 방사 */
+ await tw(350,k=>dash([sl[0],sl[1]],1-k));
+ tw(700,k=>dash(out.children,1-k));await T(250);
+ tw(900,k=>dash(sl.slice(2,8),1-k),EO);await T(300);
+ tw(600,k=>dash(sl.slice(8),1-k));tw(500,k=>op(labs,k));
+ /* A2 해칭이 아래에서 위로 */
+ await tw(900,k=>{const h=230*k;hr.setAttribute('y',936-h);hr.setAttribute('height',h)});
+ /* A3 채움: 연한 회색 → 진하게, 하이라이트 */
+ await tw(1100,k=>{symFill(mix('#E9E9EB','#55545A',k),Math.min(1,k*2));shine.style.opacity=Math.sin(Math.PI*k)*.9;hat.style.opacity=1-k;});
+ /* A4 설계선 정리 */
+ await tw(600,k=>{sc.style.opacity=1-k;out.style.opacity=1-k});await T(700);
+ /* A5 락업 위치로 이동하며 연해짐 */
+ await tw(1000,k=>{place(CX+(SX-CX)*k,1.7-.7*k);symFill(mix('#55545A','#D4D4D7',k),1)});
+ /* B1 워드마크 설계선 + 흐린 글자 */
+ tw(800,k=>dash(wls,1-k),EO);await T(200);
+ await tw(700,k=>wFill('#E4E4E7',k,6*(1-k)));await T(500);
+ /* B2 진해짐 */
+ await tw(900,k=>{wFill(mix('#E4E4E7','#55545A',k),1,0);symFill(mix('#D4D4D7','#55545A',k),1)});
+ await tw(500,k=>wc.style.opacity=1-k);await T(600);
+ /* B3 최종 색 + 가이드·치수 */
+ await tw(800,k=>{wFill(mix('#55545A',FIN,k),1,0);symFill(mix('#55545A',FIN,k),1);op(L,k);op(Dm,k);op(Tx,k)});
+ symStroke(1);await T(3200);
+ await tw(500,k=>{W.forEach(w=>w.style.opacity=1-k);sym.style.opacity=1-k;op(L,1-k);op(Dm,1-k);op(Tx,1-k)});await T(400);}})();})();
 </script>
 </body></html>
