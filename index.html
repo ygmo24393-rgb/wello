@@ -3279,7 +3279,7 @@ const out=mk('g',{});sp.forEach(d=>out.append(mk('path',{d,fill:'none',stroke:'#
 const cp=mk('clipPath',{id:'lgSC'});sp.forEach(d=>cp.append(mk('path',{d})));df.append(cp);
 const hcR=mk('clipPath',{id:'lgHR'});const hr=mk('rect',{x:480,y:936,width:240,height:0});hcR.append(hr);df.append(hcR);
 const hat=mk('g',{'clip-path':'url(#lgSC)'});const hat2=mk('g',{'clip-path':'url(#lgHR)'});hat.append(hat2);
-for(let x=496;x<708;x+=5)hat2.append(mk('line',{x1:x,y1:700,x2:x,y2:950,stroke:'#8E8D92','stroke-width':.9}));sMove.append(hat);
+if(0)for(let x=496;x<708;x+=5)hat2.append(mk('line',{x1:x,y1:700,x2:x,y2:950,stroke:'#8E8D92','stroke-width':.9}));sMove.append(hat);
 /* 채움 하이라이트 */
 const rg=mk('radialGradient',{id:'lgRG',cx:SX,cy:SY+60,r:140,gradientUnits:'userSpaceOnUse'});rg.append(mk('stop',{offset:0,'stop-color':'#fff','stop-opacity':.85}),mk('stop',{offset:1,'stop-color':'#fff','stop-opacity':0}));df.append(rg);
 const shine=mk('g',{'clip-path':'url(#lgSC)'});shine.append(mk('rect',{x:480,y:700,width:240,height:260,fill:'url(#lgRG)'}));sMove.append(shine);
@@ -3289,7 +3289,7 @@ const K=1.7,bx0=CX-100*K,bx1=CX+100*K,by0=SY-100*K,by1=SY+100*K;
 const sl=[ln(CX,SY,CX,376),ln(CX,SY,CX,1276),ln(CX,SY,42,SY),ln(CX,SY,1878,SY),ln(CX,SY,CX-900,SY-900),ln(CX,SY,CX+900,SY+900),ln(CX,SY,CX+900,SY-900),ln(CX,SY,CX-900,SY+900),
  ln(42,by0,1878,by0),ln(42,by1,1878,by1),ln(bx0,376,bx0,1276),ln(bx1,376,bx1,1276)];
 const lab=(x,y,t)=>{const e=mk('text',{x,y,'font-size':13,fill:'#8E8D92','text-anchor':'middle','font-family':"Pretendard,'Asta Sans',sans-serif"});e.textContent=t;sc.append(e);return e};
-const labs=[lab(CX,by0-12,'200'),lab(bx0-22,SY+4,'200')];
+const labs=[];
 box.insertBefore(sc,sMove);
 /* 워드마크 설계선 */
 const wc=mk('g',{});const wl=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});wc.append(p);return p};
@@ -3316,8 +3316,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  tw(700,k=>dash(out.children,1-k));await T(250);
  tw(900,k=>dash(sl.slice(2,8),1-k),EO);await T(300);
  tw(600,k=>dash(sl.slice(8),1-k));tw(500,k=>op(labs,k));
- /* A2 해칭이 아래에서 위로 */
- await tw(900,k=>{const h=230*k;hr.setAttribute('y',936-h);hr.setAttribute('height',h)});
+ await T(500);
  /* A3 채움: 연한 회색 → 진하게, 하이라이트 */
  await tw(1300,k=>{symFill(mix('#ECECEE',FIN,k),Math.min(1,k*2));shine.style.opacity=Math.sin(Math.PI*k)*.9;hat.style.opacity=1-k;});
  /* A4 설계선 정리 */
