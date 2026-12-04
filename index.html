@@ -3274,7 +3274,7 @@ const sp=['stroke0_lg2','stroke2_lg2'].map(id=>document.getElementById(id).getAt
 /* 심볼 레이어: 이동/확대용 */
 const sMove=mk('g',{});box.insertBefore(sMove,sym);sMove.append(sym);
 /* 외곽선 */
-const out=mk('g',{});sp.forEach(d=>out.append(mk('path',{d,fill:'none',stroke:'#7E7D83','stroke-width':1.2,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1})));sMove.append(out);
+const out=mk('g',{});sp.forEach(d=>out.append(mk('path',{d,fill:'none',stroke:'#7E7D83','stroke-width':.8,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1})));sMove.append(out);
 /* 해칭: 세로 줄무늬를 심볼 모양으로 잘라 아래→위로 */
 const cp=mk('clipPath',{id:'lgSC'});sp.forEach(d=>cp.append(mk('path',{d})));df.append(cp);
 const hcR=mk('clipPath',{id:'lgHR'});const hr=mk('rect',{x:480,y:936,width:240,height:0});hcR.append(hr);df.append(hcR);
@@ -3285,15 +3285,15 @@ const rg=mk('radialGradient',{id:'lgRG',cx:SX,cy:SY+60,r:140,gradientUnits:'user
 const shine=mk('g',{'clip-path':'url(#lgSC)'});shine.append(mk('rect',{x:480,y:700,width:240,height:260,fill:'url(#lgRG)'}));sMove.append(shine);
 /* 심볼 설계선: 박스 끝까지 (박스 좌표) */
 const sc=mk('g',{});const ln=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});sc.append(p);return p};
-const K=1.7,bx0=CX-100*K,bx1=CX+100*K,by0=SY-110*K,by1=SY+110*K;
+const K=1.7,bx0=CX-100*K,bx1=CX+100*K,by0=SY-100*K,by1=SY+100*K;
 const sl=[ln(CX,SY,CX,376),ln(CX,SY,CX,1276),ln(CX,SY,42,SY),ln(CX,SY,1878,SY),ln(CX,SY,CX-900,SY-900),ln(CX,SY,CX+900,SY+900),ln(CX,SY,CX+900,SY-900),ln(CX,SY,CX-900,SY+900),
  ln(42,by0,1878,by0),ln(42,by1,1878,by1),ln(bx0,376,bx0,1276),ln(bx1,376,bx1,1276)];
 const lab=(x,y,t)=>{const e=mk('text',{x,y,'font-size':13,fill:'#8E8D92','text-anchor':'middle','font-family':"Pretendard,'Asta Sans',sans-serif"});e.textContent=t;sc.append(e);return e};
-const labs=[lab(CX,by0-12,'200'),lab(bx0-22,SY+4,'220')];
+const labs=[lab(CX,by0-12,'200'),lab(bx0-22,SY+4,'200')];
 box.insertBefore(sc,sMove);
 /* 워드마크 설계선 */
 const wc=mk('g',{});const wl=(x1,y1,x2,y2)=>{const p=mk('line',{x1,y1,x2,y2,stroke:LINE,'stroke-width':1,'vector-effect':'non-scaling-stroke',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1});wc.append(p);return p};
-const wls=[wl(42,717,1878,717),wl(42,930,1878,930),wl(42,782,1878,782),wl(501,376,501,1276),wl(701,376,701,1276),wl(757,376,757,1276),wl(1421,376,1421,1276),wl(723,376,936,1276),wl(936,376,723,1276)];
+const wls=[wl(42,717,1878,717),wl(42,726,1878,726),wl(42,781,1878,781),wl(42,931,1878,931),wl(501,376,501,1276),wl(701,376,701,1276),wl(757,376,757,1276),wl(1035,376,1035,1276),wl(1419,376,1419,1276)];
 box.insertBefore(wc,sMove);
 /* helpers */
 const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,EO=t=>1-Math.pow(1-t,4),T=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3319,19 +3319,19 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  /* A2 해칭이 아래에서 위로 */
  await tw(900,k=>{const h=230*k;hr.setAttribute('y',936-h);hr.setAttribute('height',h)});
  /* A3 채움: 연한 회색 → 진하게, 하이라이트 */
- await tw(1100,k=>{symFill(mix('#E9E9EB','#55545A',k),Math.min(1,k*2));shine.style.opacity=Math.sin(Math.PI*k)*.9;hat.style.opacity=1-k;});
+ await tw(1300,k=>{symFill(mix('#ECECEE',FIN,k),Math.min(1,k*2));shine.style.opacity=Math.sin(Math.PI*k)*.9;hat.style.opacity=1-k;});
  /* A4 설계선 정리 */
  await tw(600,k=>{sc.style.opacity=1-k;out.style.opacity=1-k});await T(700);
  /* A5 락업 위치로 이동하며 연해짐 */
- await tw(1000,k=>{place(CX+(SX-CX)*k,1.7-.7*k);symFill(mix('#55545A','#D4D4D7',k),1)});
+ await tw(1200,k=>{place(CX+(SX-CX)*k,1.7-.7*k)});
  /* B1 워드마크 설계선 + 흐린 글자 */
  tw(800,k=>dash(wls,1-k),EO);await T(200);
- await tw(700,k=>wFill('#E4E4E7',k,6*(1-k)));await T(500);
+ await tw(700,k=>wFill('#ECECEE',k,6*(1-k)));await T(500);
  /* B2 진해짐 */
- await tw(900,k=>{wFill(mix('#E4E4E7','#55545A',k),1,0);symFill(mix('#D4D4D7','#55545A',k),1)});
+ await tw(1200,k=>wFill(mix('#ECECEE',FIN,k),1,0));
  await tw(500,k=>wc.style.opacity=1-k);await T(600);
  /* B3 최종 색 + 가이드·치수 */
- await tw(800,k=>{wFill(mix('#55545A',FIN,k),1,0);symFill(mix('#55545A',FIN,k),1)});
+ await T(200);
  symStroke(1);await T(3200);
  await tw(500,k=>{W.forEach(w=>w.style.opacity=1-k);sym.style.opacity=1-k});await T(400);}})();})();
 </script>
