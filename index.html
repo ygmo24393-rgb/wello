@@ -3325,9 +3325,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  await tw(1200,k=>{place(CX+(SX-CX)*k,1.7-.7*k)});
  /* B1 워드마크 설계선 + 흐린 글자 */
  tw(800,k=>dash(wls,1-k),EO);await T(200);
- await tw(700,k=>wFill('#ECECEE',k,6*(1-k)));await T(500);
+ await tw(1100,k=>wFill(FIN,k,6*(1-k)));await T(500);
  /* B2 진해짐 */
- await tw(1200,k=>wFill(mix('#ECECEE',FIN,k),1,0));
+ 
  await tw(500,k=>wc.style.opacity=1-k);await T(600);
  /* B3 최종 색 + 가이드·치수 */
  await T(200);
