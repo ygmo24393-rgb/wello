@@ -1308,9 +1308,9 @@ for(const [el,b] of ps){
  const cp=document.createElementNS(NS,'clipPath');cp.id='rsc'+(n++);const r=document.createElementNS(NS,'rect');
  r.setAttribute('x',b.x-20);r.setAttribute('y',b.y-14);r.setAttribute('width',b.width+40);r.setAttribute('height',b.height+28);cp.appendChild(r);
  const g=document.createElementNS(NS,'g');g.setAttribute('clip-path','url(#'+cp.id+')');el.parentNode.insertBefore(g,el);g.appendChild(cp);g.appendChild(el);
- el.classList.remove('rv','in');el.classList.add('rise');el.style.transitionDelay=(b.x<120?0:b.x>900?.28:b.height<25?.2:.08).toFixed(2)+'s';}
+ el.classList.remove('rv','in');el.classList.add('rise');el.style.transformBox='view-box';el.style.transform=`translate(0px,${(b.height+28).toFixed(1)}px)`;el.style.transitionDelay=(b.x<120?0:b.x>900?.28:b.height<25?.2:.08).toFixed(2)+'s';}
 const go=()=>{for(let i=0;i<rows.length;i++){const rw=rows[i];if(!rw||rw.done)continue;const t=rw[0][0].parentNode.getBoundingClientRect().top;
- if(t<innerHeight*.85){rw.forEach(([el])=>el.classList.add('go'));rw.done=true}}};
+ if(t<innerHeight*.85){rw.forEach(([el])=>{el.classList.add('go');el.style.transform='translate(0px,0px)'});rw.done=true}}};
 let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(go)},{passive:true});addEventListener('resize',go);requestAnimationFrame(()=>requestAnimationFrame(go));})();
 </script>
 <script>
