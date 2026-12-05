@@ -1690,10 +1690,4 @@ const go=()=>{
 (document.fonts&&document.fonts.load?document.fonts.load(`500 ${FS}px "Creato Display"`).then(()=>document.fonts.ready):Promise.resolve()).then(go);
 })();
 </script>
-<script>
-/* 성능: 화면 밖 iframe은 렌더링 정지(display:none), 가까워지면 다시 표시 */
-(()=>{const fs=[...document.querySelectorAll('iframe')];if(!('IntersectionObserver'in window))return;
-const io=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target._f;f.style.display=e.isIntersecting?'':'none'}),{rootMargin:'600px 0px'});
-fs.forEach(f=>{const w=f.parentElement;if(!w)return;w._f=f;io.observe(w)});})();
-</script>
 </body></html>
