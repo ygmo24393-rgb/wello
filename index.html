@@ -1660,18 +1660,18 @@ const cam=mk('g',{});const zoomL=mk('g',{});cam.append(zoomL);root.append(cam);
 const gLines=mk('g',{stroke:LN,fill:'none'}),gFill=mk('g',{fill:FIN,'fill-opacity':.6}),gOut=mk('g',{fill:'none',stroke:ST}),gPts=mk('g',{fill:'#fff',stroke:PT});
 const gHnd=mk('g',{stroke:PT,fill:'#fff'});zoomL.append(gLines,gFill,gOut,gHnd,gPts);
 /* 경로 파싱 → 꼭짓점(세그먼트 끝점) */
-const pts=[],HND=[];
+const pts=[],HND=[];let GI=0;
 const parse=d=>{const t=d.match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g);let i=0,c='',x=0,y=0,sx=0,sy=0;const n=()=>parseFloat(t[i++]);
  while(i<t.length){if(/[A-Za-z]/.test(t[i]))c=t[i++];
-  if(c==='M'){x=n();y=n();sx=x;sy=y;pts.push([x,y]);c='L'}
-  else if(c==='L'){x=n();y=n();pts.push([x,y])}
-  else if(c==='H'){x=n();pts.push([x,y])}
-  else if(c==='V'){y=n();pts.push([x,y])}
-  else if(c==='C'){const x0=x,y0=y,c1x=n(),c1y=n(),c2x=n(),c2y=n();x=n();y=n();pts.push([x,y]);HND.push([x0,y0,c1x,c1y],[x,y,c2x,c2y])}
+  if(c==='M'){x=n();y=n();sx=x;sy=y;pts.push([x,y,GI]);c='L'}
+  else if(c==='L'){x=n();y=n();pts.push([x,y,GI])}
+  else if(c==='H'){x=n();pts.push([x,y,GI])}
+  else if(c==='V'){y=n();pts.push([x,y,GI])}
+  else if(c==='C'){const x0=x,y0=y,c1x=n(),c1y=n(),c2x=n(),c2y=n();x=n();y=n();pts.push([x,y,GI]);if(GI)HND.push([x0,y0,c1x,c1y],[x,y,c2x,c2y])}
   else if(c==='Z'||c==='z'){x=sx;y=sy}else i++;}};
-GL.forEach(([n,ds])=>ds.forEach(d=>{parse(d);gFill.append(mk('path',{d}));gOut.append(mk('path',{d}))}));
+GL.forEach(([n,ds],gi)=>ds.forEach(d=>{GI=gi;parse(d);gFill.append(mk('path',{d}));gOut.append(mk('path',{d}))}));
 /* 중복 점 제거 */
-const P=[];pts.forEach(p=>{if(!P.some(q=>Math.abs(q[0]-p[0])<2.5&&Math.abs(q[1]-p[1])<2.5))P.push(p)});
+const P=[];pts.forEach(p=>{const th=p[2]===0?16:2.5;if(!P.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<th))P.push(p)});
 const rects=P.map(([x,y])=>{const r=mk('rect',{});gPts.append(r);return [r,x,y,1]});
 /* 베지어 핸들: 앵커 → 컨트롤 포인트 선 + 끝 동그라미 */
 const hnds=HND.filter(([ax,ay,cx,cy])=>Math.hypot(cx-ax,cy-ay)>3).map(([ax,ay,cx,cy])=>{const l=mk('line',{}),c=mk('circle',{});gHnd.append(l,c);return {l,c,ax,ay,cx,cy,p:1}});
@@ -1694,9 +1694,9 @@ const FG=GL.map(([n,ds],i)=>{const par=i?wmG:fin;
  const g=mk('g',{opacity:0});ds.forEach(d=>g.append(mk('path',{d})));par.append(g);return {g,gh,cx:0}});fin.append(wmG);
 requestAnimationFrame(()=>FG.forEach(f=>{try{const bb=f.g.getBBox();f.cx=bb.x+bb.width/2;f.cy=bb.y+bb.height/2}catch(e){}}));
 const SP=t=>t>=1?1:1-Math.exp(-7*t)*Math.cos(t*Math.PI*2.2*0.9);
-const OB=t=>{const c=2.3;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const OB=t=>{const c=1.2;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 /* 글자 하나: 오른쪽에서 가로로 늘어난 채 미끄러져 들어와 살짝 넘쳤다 제자리 + 뒤따르는 잔상 */
-const glyph=(f,k)=>{const kk=Math.min(1,Math.max(0,k)),sc=1+.09*(1-OB(kk)),cy=f.cy||448;
+const glyph=(f,k)=>{const kk=Math.min(1,Math.max(0,k)),sc=1+.05*(1-OB(kk)),cy=f.cy||448;
  f.g.setAttribute('transform',`translate(${f.cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-f.cx} ${-cy})`);f.g.setAttribute('opacity',Math.min(1,kk*2.2).toFixed(3))};
 const setSk=f=>wmG.setAttribute('transform',`translate(${(-KS*f*BLY).toFixed(2)} 0) skewX(${(Math.atan(KS*f)*180/Math.PI).toFixed(3)})`);
 /* ---------- 애니메이션 ---------- */
@@ -1708,10 +1708,10 @@ const setCam=(fx,z,cy=CY)=>{cam.setAttribute('transform',`translate(${BW/2} ${BH
  gLines.setAttribute('stroke-width',(1/z).toFixed(3));gOut.setAttribute('stroke-width',(1.5/z).toFixed(3));gPts.setAttribute('stroke-width',(1/z).toFixed(3));
  gHnd.setAttribute('stroke-width',(.8/z).toFixed(3));curZ=z;drawPts()};
 /* 샷마다 포인트가 x 순서로 톡톡 튀어나오고 핸들이 앵커에서 쭉 뻗어 나왔다가 살짝 흔들리며 자리 잡음 */
-const OBK=t=>{const c=2.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const OBK=t=>{const c=1.1;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 const ptsAnim=(t,x0,x1)=>{const span=Math.max(1,x1-x0);
- rects.forEach(r=>{const d=Math.min(1,Math.max(0,(r[1]-x0)/span))*.55,k=Math.min(1,Math.max(0,(t-d)/.28));r[3]=k<=0?0:OBK(k)});
- hnds.forEach(h=>{const d=Math.min(1,Math.max(0,(h.ax-x0)/span))*.55+.08,k=Math.min(1,Math.max(0,(t-d)/.4));h.p=k<=0?0:1-Math.exp(-6*k)*Math.cos(k*Math.PI*2.4)});drawPts()};
+ rects.forEach(r=>{const d=Math.min(1,Math.max(0,(r[1]-x0)/span))*.55,k=Math.min(1,Math.max(0,(t-d)/.45));r[3]=k<=0?0:OBK(k)});
+ hnds.forEach(h=>{const d=Math.min(1,Math.max(0,(h.ax-x0)/span))*.55+.08,k=Math.min(1,Math.max(0,(t-d)/.6));h.p=k<=0?0:1-Math.pow(1-k,3)});drawPts()};
 const show=(el,o)=>el.setAttribute('opacity',o);
 let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vis=r.top+(OY+150)*k<innerHeight&&r.top+(OY+BH-150)*k>0};addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
 const setFin=(i,k)=>glyph(FG[i],k);
@@ -1727,13 +1727,13 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);
  await tw(380,k=>show(cam,k),E4);
  {const t0=performance.now();await tw(1150,k=>{setCam(700-70*k,Z);ptsAnim((performance.now()-t0)/1000,380,1000)},E4)}
  /* 휩팬: 앞부분 → 뒷부분 */
- {const t0=performance.now();await tw(420,k=>{setCam(L(630,1250,EIO4(k)),Z-.15*Math.sin(Math.PI*k));ptsAnim(5,380,1460)})}
+ {const t0=performance.now();await tw(560,k=>{setCam(L(630,1250,EIO4(k)),Z-.1*Math.sin(Math.PI*k));ptsAnim(5,380,1460)})}
  {const t0=performance.now();await tw(1050,k=>{setCam(1250-60*k,Z);ptsAnim((performance.now()-t0)/1000,950,1460)},E4)}
  /* 줌아웃 착지 */
- await tw(900,k=>{const e=EIO4(k);setCam(L(1190,918,e),L(Z,.8,e),L(CY,448,e));layer({l:1-E4(Math.min(1,k*1.6)),p:1-Math.min(1,k*1.8),o:1,f:.6})});
+ await tw(1150,k=>{const e=EIO4(k);setCam(L(1190,918,e),L(Z,.8,e),L(CY,448,e));layer({l:1-E4(Math.min(1,k*1.6)),p:1-Math.min(1,k*1.8),o:1,f:.6})});
  /* 채움: 오른쪽부터 글자별 탄성 팝, 외곽선은 녹아 사라짐 */
- {const N=FG.length,GAP=60,DUR=520,TOT=(N-1)*GAP+DUR;
-  await tw(TOT,t=>{const ms=t*TOT;for(let i=0;i<N;i++){const d=(N-1-i)*GAP;setFin(i,Math.max(0,(ms-d)/DUR))}layer({l:0,p:0,o:Math.max(0,1-ms/300),f:.6*Math.max(0,1-ms/300)})});}
+ {const N=FG.length,GAP=70,DUR=650,TOT=(N-1)*GAP+DUR;
+  await tw(TOT,t=>{const ms=t*TOT;for(let i=0;i<N;i++){const d=(N-1-i)*GAP;setFin(i,Math.max(0,(ms-d)/DUR))}layer({l:0,p:0,o:Math.max(0,1-ms/450),f:.6*Math.max(0,1-ms/450)})});}
  show(cam,0);
  await T(3000);
  await tw(500,k=>FG.forEach(f=>f.g.setAttribute('opacity',(1-k).toFixed(3))),t=>t*t);await T(150);
