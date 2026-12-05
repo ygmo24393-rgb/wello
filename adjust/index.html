@@ -257,6 +257,7 @@ const startLA=(name,verb,src)=>{laName=name;laVerb=verb;total=98;left=98;laOn=tr
  laTick=setInterval(()=>{left=Math.max(0,left-1);paint();if(left===0){clearInterval(laTick);$('laS').textContent=laName+' 작동이 끝났어요';expand(0);setTimeout(()=>{idle();laOn=false;if(/bare/.test(location.search))setTimeout(()=>startLA('세탁기','세탁','태양광 전력으로 작동 중'),3000);},4200);}},700);};
 $('la').addEventListener('click',e=>{e.stopPropagation();if(laOn)expand();});
 if(location.hash==='#sheet')open(1);
+if(/nosheet/.test(location.search)){const st=document.createElement('style');st.textContent='#sheet:not(.x),#sheet2{visibility:hidden}.open #sheet,.open.s2 #sheet2{visibility:visible}';document.head.append(st);}
 if(/bare/.test(location.search)){$('device').style.display='none';$('sv').setAttribute('viewBox','158 29510 402 874');$('sv').setAttribute('preserveAspectRatio','xMidYMid slice');document.getElementById('ring').style.display='none';}
 
 if(/auto/.test(location.search)){
