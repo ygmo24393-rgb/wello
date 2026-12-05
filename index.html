@@ -1696,8 +1696,7 @@ requestAnimationFrame(()=>FG.forEach(f=>{try{const bb=f.g.getBBox();f.cx=bb.x+bb
 const SP=t=>t>=1?1:1-Math.exp(-7*t)*Math.cos(t*Math.PI*2.2*0.9);
 const OB=t=>{const c=1.2;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 /* 글자 하나: 오른쪽에서 가로로 늘어난 채 미끄러져 들어와 살짝 넘쳤다 제자리 + 뒤따르는 잔상 */
-const glyph=(f,k)=>{const kk=Math.min(1,Math.max(0,k)),sc=1+.05*(1-OB(kk)),cy=f.cy||448;
- f.g.setAttribute('transform',`translate(${f.cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-f.cx} ${-cy})`);f.g.setAttribute('opacity',Math.min(1,kk*2.2).toFixed(3))};
+const glyph=(f,k)=>{const kk=Math.min(1,Math.max(0,k));f.g.setAttribute('transform',`translate(${((1-kk)*10).toFixed(2)} 0)`);f.g.setAttribute('opacity',kk.toFixed(3))};
 const setSk=f=>wmG.setAttribute('transform',`translate(${(-KS*f*BLY).toFixed(2)} 0) skewX(${(Math.atan(KS*f)*180/Math.PI).toFixed(3)})`);
 /* ---------- 애니메이션 ---------- */
 const T=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1717,26 +1716,30 @@ let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vi
 const setFin=(i,k)=>glyph(FG[i],k);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);FG.forEach((_,i)=>setFin(i,1));return}
 (async()=>{let first=true;
- const EIO4=t=>t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2,E4=t=>1-Math.pow(1-t,4),L=(a,b,t)=>a+(b-a)*t;
- const layer=(o)=>{gLines.setAttribute('opacity',o.l);gPts.setAttribute('opacity',o.p);gHnd.setAttribute('opacity',o.p);gOut.setAttribute('opacity',o.o);gFill.setAttribute('fill-opacity',o.f)};
+ /* 레퍼런스(GYMBOXX) 30fps 프레임 분석값 그대로:
+    샷A 1.20s(0.10s 정지 후 감속 패닝, 화면이 오른쪽으로 흐름) → 하드컷 → 샷B 1.13s(바로 감속 패닝) → 하드컷 빈화면 0.13s
+    → 0.27s 동안 오른쪽 글자부터 샤샤샥 등장(정자) → 0.20s 이탤릭으로 기울며 정착 → 3.07s 홀드 → 하드컷으로 샷A */
+ const E4=t=>1-Math.pow(1-t,4),L=(a,b,t)=>a+(b-a)*t;
+ gHnd.setAttribute('opacity',0);
+ rects.forEach(r=>r[3]=1);
+ const ZZ=2.0;
  for(;;){
- /* 하나의 연속된 카메라 무브: 샷A 패닝 → 빠른 휩팬 → 샷B 패닝 → 줌아웃하며 실제 로고 크기로 착지 → 외곽선이 채워진 로고로 녹아들며 글자별 탄성 팝 → 홀드 */
  if(first){FG.forEach((_,i)=>setFin(i,0));show(cam,0);while(!vis)await T(250);first=false}
- FG.forEach((_,i)=>setFin(i,0));setSk(0);fin.setAttribute('transform','translate(918 448) scale(0.8) translate(-918 -448)');
- layer({l:1,p:1,o:1,f:.6});setCam(700,Z);ptsAnim(0,380,1000);
- await tw(380,k=>show(cam,k),E4);
- {const t0=performance.now();await tw(1150,k=>{setCam(700-70*k,Z);ptsAnim((performance.now()-t0)/1000,380,1000)},E4)}
- /* 휩팬: 앞부분 → 뒷부분 */
- {const t0=performance.now();await tw(560,k=>{setCam(L(630,1250,EIO4(k)),Z-.1*Math.sin(Math.PI*k));ptsAnim(5,380,1460)})}
- {const t0=performance.now();await tw(1050,k=>{setCam(1250-60*k,Z);ptsAnim((performance.now()-t0)/1000,950,1460)},E4)}
- /* 줌아웃 착지 */
- await tw(1150,k=>{const e=EIO4(k);setCam(L(1190,918,e),L(Z,.8,e),L(CY,448,e));layer({l:1-E4(Math.min(1,k*1.6)),p:1-Math.min(1,k*1.8),o:1,f:.6})});
- /* 채움: 오른쪽부터 글자별 탄성 팝, 외곽선은 녹아 사라짐 */
- {const N=FG.length,GAP=70,DUR=650,TOT=(N-1)*GAP+DUR;
-  await tw(TOT,t=>{const ms=t*TOT;for(let i=0;i<N;i++){const d=(N-1-i)*GAP;setFin(i,Math.max(0,(ms-d)/DUR))}layer({l:0,p:0,o:Math.max(0,1-ms/450),f:.6*Math.max(0,1-ms/450)})});}
- show(cam,0);
- await T(3000);
- await tw(500,k=>FG.forEach(f=>f.g.setAttribute('opacity',(1-k).toFixed(3))),t=>t*t);await T(150);
+ /* 샷A */
+ FG.forEach((_,i)=>setFin(i,0));setSk(1);
+ setCam(633,ZZ);show(cam,1);
+ await T(100);
+ await tw(1100,k=>setCam(L(633,560,k),ZZ),E4);
+ /* 샷B */
+ await tw(1130,k=>setCam(L(1270,1141,k),ZZ),t=>{const r=Math.min(1,t/.08);return E4(t)*(r*r*(3-2*r))+0*(1-r)});
+ /* 빈화면 */
+ show(cam,0);await T(130);
+ /* 오른쪽부터 샤샤샥 */
+ {const N=FG.length,GAP=36,DUR=90,TOT=(N-1)*GAP+DUR;
+  await tw(TOT,t=>{const ms=t*TOT;for(let i=0;i<N;i++){const d=(N-1-i)*GAP;setFin(i,Math.max(0,Math.min(1,(ms-d)/DUR)))}});}
+ /* 이탤릭 정착 */
+ await tw(200,k=>setSk(1-k),E4);
+ await T(3070);
  while(!vis)await T(250);
 }})();
 })();
