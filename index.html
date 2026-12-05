@@ -1664,7 +1664,7 @@ const FC='#F1F1F3',BGc='#fff';
 const gGly=mk('g',{});const zdefs=mk('defs',{});zoomL.append(zdefs);
 const gc=mk('clipPath',{id:'bnGlyC'});zdefs.append(gc);
 const ringO=mk('g',{fill:'none',stroke:ST,'stroke-linejoin':'round'}),bodyF=mk('g',{fill:FC,stroke:FC,'stroke-linejoin':'round'}),thin=mk('g',{'clip-path':'url(#bnGlyC)'}),ringI=mk('g',{fill:'none',stroke:ST,'stroke-linejoin':'round'}),eat=mk('g',{fill:'none',stroke:BGc,'stroke-linejoin':'round'});
-thin.append(ringI,eat);gGly.append(ringO,bodyF,thin);zoomL.append(gLines,gGly,gHnd,gPts);gFill.style.display='none';gOut.style.display='none';
+thin.append(ringI,eat);gGly.append(ringO,bodyF,thin);const gSk=mk('g',{});gSk.append(gGly,gHnd,gPts);zoomL.append(gLines,gSk);gFill.style.display='none';gOut.style.display='none';
 /* 경로 파싱 → 꼭짓점(세그먼트 끝점) */
 const pts=[],HND=[];let GI=0;
 const parse=d=>{const t=d.match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g);let i=0,c='',x=0,y=0,sx=0,sy=0;const n=()=>parseFloat(t[i++]);
@@ -1745,16 +1745,17 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);
  gHnd.setAttribute('opacity',0);
  rects.forEach(r=>r[3]=1);
  const ZZ=2.0;
- const W8=k=>-7*(1-k)+6*Math.sin(Math.PI*Math.min(1,k*1.15))*(1-k*.3);/* 얇게 → 두껍게 → 원래 굵기 */
+ /* 레퍼런스처럼: 패닝과 같은 감속 곡선으로 글자가 서서히 기울어지고(정자→이탤릭) 얇은 굵기에서 원래 굵기로 차오름 — 끊김 없이 */
+ const shape=k=>{setWt(-3.2*(1-k));const f=.55*(1-k);gSk.setAttribute('transform',`translate(${(-KS*f*BLY).toFixed(2)} 0) skewX(${(Math.atan(KS*f)*180/Math.PI).toFixed(3)})`)};/* 얇게 → 두껍게 → 원래 굵기 */
  for(;;){
  if(first){FG.forEach((_,i)=>setFin(i,0));show(cam,0);while(!vis)await T(250);first=false}
  /* 샷A */
  FG.forEach((_,i)=>setFin(i,0));setSk(1);
- setCam(633,ZZ);setWt(-7);show(cam,1);
+ setCam(633,ZZ);shape(0);show(cam,1);
  await T(100);
- await tw(1100,k=>{setWt(W8(k));setCam(L(633,560,k),ZZ)},E4);
+ await tw(1100,k=>{shape(k);setCam(L(633,560,k),ZZ)},E4);
  /* 샷B */
- await tw(1130,k=>{setWt(W8(k));setCam(L(1270,1141,k),ZZ)},t=>{const r=Math.min(1,t/.08);return E4(t)*(r*r*(3-2*r))+0*(1-r)});
+ await tw(1130,k=>{shape(k);setCam(L(1270,1141,k),ZZ)},t=>{const r=Math.min(1,t/.08);return E4(t)*(r*r*(3-2*r))+0*(1-r)});
  /* 빈화면 */
  show(cam,0);await T(130);
  /* 오른쪽부터 샤샤샥 */
