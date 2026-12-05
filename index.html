@@ -1685,6 +1685,10 @@ const V=(x)=>gLines.append(mk('line',{x1:x,y1:-2000,x2:x,y2:3000}));
 const D=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,k=3000/Math.hypot(dx,dy);gLines.append(mk('line',{x1:x1-dx*k,y1:y1-dy*k,x2:x1+dx*k,y2:y1+dy*k}))};
 [341.5,555.1].forEach(H); /* 꼭대기 · x-높이 · 베이스라인 */
 D(1136.27,555.10,1173.77,341.50);D(1168.07,555.10,1205.57,341.50);D(1186.08,555.10,1223.58,341.50);D(1217.88,555.10,1255.38,341.50); /* l 기둥 기울기 */
+/* W · e · o: 이탤릭 기울기와 같은 각도의 접선(양끝)을 실제 외곽에서 계산 */
+{const SL=37.5/213.6;[1,2,5].forEach(gi=>{const p=mk('path',{d:GL[gi][1][0]});gLines.append(p);const n=p.getTotalLength();let lo=1e9,hi=-1e9;
+ for(let i=0;i<=400;i++){const q=p.getPointAtLength(n*i/400),u=q.x+SL*q.y;if(u<lo)lo=u;if(u>hi)hi=u}p.remove();
+ [lo,hi].forEach(u=>D(u-SL*555.1,555.1,u-SL*341.5,341.5))})}
 /* ---------- 최종(채워진) 레이어 ---------- */
 const fin=mk('g',{fill:FIN,transform:'translate(918 448) scale(0.8) translate(-918 -448)'});root.append(fin);const wmG=mk('g',{});
 const KS=37.5/213.6,BLY=555.10;
