@@ -1683,7 +1683,7 @@ const drawPts=()=>{const s=9/curZ;rects.forEach(([r,x,y,p])=>{const q=s*p;r.setA
 const H=(y)=>gLines.append(mk('line',{x1:-2000,y1:y,x2:4000,y2:y}));
 const V=(x)=>gLines.append(mk('line',{x1:x,y1:-2000,x2:x,y2:3000}));
 const D=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,k=3000/Math.hypot(dx,dy);gLines.append(mk('line',{x1:x1-dx*k,y1:y1-dy*k,x2:x1+dx*k,y2:y1+dy*k}))};
-[341.5,397.3,555.1].forEach(H); /* 꼭대기 · x-높이 · 베이스라인 */
+[341.5,555.1].forEach(H); /* 꼭대기 · x-높이 · 베이스라인 */
 D(1136.27,555.10,1173.77,341.50);D(1168.07,555.10,1205.57,341.50);D(1186.08,555.10,1223.58,341.50);D(1217.88,555.10,1255.38,341.50); /* l 기둥 기울기 */
 /* ---------- 최종(채워진) 레이어 ---------- */
 const fin=mk('g',{fill:FIN,transform:'translate(918 448) scale(0.8) translate(-918 -448)'});root.append(fin);const wmG=mk('g',{});
