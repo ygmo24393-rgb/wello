@@ -1677,37 +1677,51 @@ const rects=P.map(([x,y])=>{const r=mk('rect',{});gPts.append(r);return [r,x,y]}
 const H=(y)=>gLines.append(mk('line',{x1:-2000,y1:y,x2:4000,y2:y}));
 const V=(x)=>gLines.append(mk('line',{x1:x,y1:-2000,x2:x,y2:3000}));
 const D=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,k=3000/Math.hypot(dx,dy);gLines.append(mk('line',{x1:x1-dx*k,y1:y1-dy*k,x2:x1+dx*k,y2:y1+dy*k}))};
-[341.5,397.3,477.7,555.1,449.0].forEach(H);
-[540.5,440.0,640.0].forEach(V);
-D(1136.27,555.10,1173.77,341.50);D(1168.07,555.10,1205.57,341.50);D(1186.08,555.10,1223.58,341.50);D(1217.88,555.10,1255.38,341.50);D(740.16,341.50,764.76,555.10);D(775.56,341.50,791.76,514.60);D(805.26,555.10,879.36,388.00);D(879.36,388.00,894.66,555.10);D(903.36,341.50,919.26,514.60);D(919.26,514.60,996.96,341.50);D(933.96,555.10,1033.56,341.50);D(987.28,494.50,1019.08,483.70);D(1242.20,494.50,1276.40,436.30);
+[341.5,397.3,555.1].forEach(H); /* 꼭대기 · x-높이 · 베이스라인 */
+D(1136.27,555.10,1173.77,341.50);D(1168.07,555.10,1205.57,341.50);D(1186.08,555.10,1223.58,341.50);D(1217.88,555.10,1255.38,341.50); /* l 기둥 기울기 */
 /* ---------- 최종(채워진) 레이어 ---------- */
-const fin=mk('g',{fill:FIN});root.append(fin);const wmG=mk('g',{});
+const fin=mk('g',{fill:FIN,transform:'translate(918 448) scale(0.8) translate(-918 -448)'});root.append(fin);const wmG=mk('g',{});
 const KS=37.5/213.6,BLY=555.10;
-const FG=GL.map(([n,ds],i)=>{const g=mk('g',{opacity:0});ds.forEach(d=>g.append(mk('path',{d})));(i?wmG:fin).append(g);return {g}});fin.append(wmG);
+const FG=GL.map(([n,ds],i)=>{const par=i?wmG:fin;
+ /* 잔상(가로 스미어) 2겹 + 본체 */
+ const gh=[0,1].map(j=>{const q=mk('g',{opacity:0});ds.forEach(d=>q.append(mk('path',{d})));par.append(q);return q});
+ const g=mk('g',{opacity:0});ds.forEach(d=>g.append(mk('path',{d})));par.append(g);return {g,gh,cx:0}});fin.append(wmG);
+requestAnimationFrame(()=>FG.forEach(f=>{try{const bb=f.g.getBBox();f.cx=bb.x+bb.width/2}catch(e){}}));
+const SP=t=>t>=1?1:1-Math.exp(-7*t)*Math.cos(t*Math.PI*2.2*0.9);
+const OB=t=>{const c=2.3;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+/* 글자 하나: 오른쪽에서 가로로 늘어난 채 미끄러져 들어와 살짝 넘쳤다 제자리 + 뒤따르는 잔상 */
+const glyph=(f,k)=>{const e=OB(Math.min(1,k)),dx=(1-e)*70,sx=1+(1-Math.min(1,k*1.3))*.35;
+ const tr=(x,s)=>`translate(${(x+f.cx).toFixed(2)} 0) scale(${s.toFixed(3)} 1) translate(${(-f.cx).toFixed(2)} 0)`;
+ f.g.setAttribute('transform',tr(dx,sx));f.g.setAttribute('opacity',Math.min(1,k*3).toFixed(3));
+ f.gh.forEach((q,j)=>{const lag=(j+1)*.22,kk=Math.max(0,k-lag),ee=OB(Math.min(1,kk));q.setAttribute('transform',tr((1-ee)*70+(j+1)*14*(1-k),1+(1-Math.min(1,kk*1.3))*.5));
+  q.setAttribute('opacity',(k<1?(.32-.12*j)*Math.sin(Math.PI*Math.min(1,k)):0).toFixed(3))})};
 const setSk=f=>wmG.setAttribute('transform',`translate(${(-KS*f*BLY).toFixed(2)} 0) skewX(${(Math.atan(KS*f)*180/Math.PI).toFixed(3)})`);
 /* ---------- 애니메이션 ---------- */
 const T=ms=>new Promise(r=>setTimeout(r,ms));
 const tw=(ms,f,e=t=>t)=>new Promise(r=>{const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);f(e(k));k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
 const EO=t=>1-Math.pow(1-t,3);
-const Z=2.7,CY=452;
+const Z=2.2,CY=452;
 const setCam=(fx,z)=>{cam.setAttribute('transform',`translate(${BW/2} ${BH/2}) scale(${z}) translate(${-fx} ${-CY})`);
  gLines.setAttribute('stroke-width',(1/z).toFixed(3));gOut.setAttribute('stroke-width',(1.5/z).toFixed(3));gPts.setAttribute('stroke-width',(1/z).toFixed(3));
  const s=9/z;rects.forEach(([r,x,y])=>{r.setAttribute('x',(x-s/2).toFixed(2));r.setAttribute('y',(y-s/2).toFixed(2));r.setAttribute('width',s.toFixed(2));r.setAttribute('height',s.toFixed(2))})};
 const show=(el,o)=>el.setAttribute('opacity',o);
 let vis=false;const chk=()=>{const r=S.getBoundingClientRect(),k=r.width/1920;vis=r.top+(OY+150)*k<innerHeight&&r.top+(OY+BH-150)*k>0};addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
-const setFin=(i,k)=>FG[i].g.setAttribute('opacity',k.toFixed(3));
+const setFin=(i,k)=>glyph(FG[i],k);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);FG.forEach((_,i)=>setFin(i,1));return}
 (async()=>{let first=true;for(;;){
  /* 레퍼런스 타이밍: 확대샷A(심볼·W) 1.2s → 하드컷 → 확대샷B(ello) 1.15s → 빈화면 0.1s
     → 글자가 오른쪽부터 '샤샤샥' 바로바로 찍히듯 등장(정자) → 곧바로 이탤릭으로 기울며 정착 → 3.2s 홀드 → 하드컷 반복 */
  if(first){FG.forEach((_,i)=>setFin(i,0));show(cam,0);while(!vis)await T(250);first=false}
  FG.forEach((_,i)=>setFin(i,0));setSk(1);
- show(cam,1);await tw(1200,k=>setCam(720-70*k,Z),EO);
- await tw(1150,k=>setCam(1240-60*k,Z),EO);
+ show(cam,1);await tw(1200,k=>setCam(720-80*k,Z+.08*(1-k)),t=>1-Math.pow(1-t,4));
+ await tw(1150,k=>setCam(1240-70*k,Z+.08*(1-k)),t=>1-Math.pow(1-t,4));
  show(cam,0);await T(100);
- for(let i=FG.length-1;i>=0;i--){setFin(i,.45);await T(35);setFin(i,1);await T(25)}
- await T(140);
- await tw(220,k=>setSk(1-k),EO);
+ /* 오른쪽(o)부터 70ms 간격으로 겹쳐 들어오며 샤샤샥 */
+ {const N=FG.length,GAP=75,DUR=420,TOT=(N-1)*GAP+DUR;
+  await tw(TOT,t=>{const ms=t*TOT;for(let i=0;i<N;i++){const d=(N-1-i)*GAP;setFin(i,Math.max(0,(ms-d)/DUR))}});}
+ await T(90);
+ /* 정자 → 이탤릭으로 탁 기울며 살짝 튕김 + 전체가 왼쪽으로 미세하게 흘러 정착 */
+ await tw(560,k=>{setSk(1-SP(k));fin.setAttribute('transform',`translate(${(918+(1-EO(k))*18).toFixed(2)} 448) scale(0.8) translate(-918 -448)`)});
  await T(3200);
  while(!vis)await T(250);
 }})();
