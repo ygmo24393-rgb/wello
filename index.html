@@ -1748,19 +1748,23 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);
  /* 각 외곽선이 어느 글자인지 */
  let gi=0,cnt=0;const opG=[];GL.forEach(([nm,ds],g)=>ds.forEach(()=>opG.push(g)));
  const LN=[...gLines.querySelectorAll('line')].map((l,i)=>{const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1'),x2=+l.getAttribute('x2'),y2=+l.getAttribute('y2'),n=Math.hypot(x2-x1,y2-y1);l.style.strokeDasharray=n/2+' '+n;return {l,n,i}});
- const NG=GL.length,T_LINE=900,T_OUT0=350,GST=170,GDUR=900,T_FILL=2300,T_END=3300;
+ /* 1) 디테일: 크게 확대된 채 심볼→o로 천천히 훑으며 카메라가 닿는 글자부터 외곽선이 그려짐
+    2) 전체: 부드럽게 물러나며 로고 전체를 보여줌  3) 외곽선이 채움으로 녹아듦 */
+ const T_PAN=2800,T_PULL=1300,T_FILL0=T_PAN+T_PULL-250,T_END=T_PAN+T_PULL+700,T_LINE=1000,GDUR=820,ZD=2.7;
+ const FX0=470,FX1=1340,fxAt=t=>L(FX0,FX1,EIO(cl(t/T_PAN)));
+ /* 각 글자 중심 x → 카메라가 그 글자 조금 앞에 왔을 때 그리기 시작 */
+ const gcx=GL.map(([n,ds])=>{let x0=1e9,x1=-1e9;ds.forEach(d=>{const p=mk('path',{d});gLines.append(p);const bb=p.getBBox();x0=Math.min(x0,bb.x);x1=Math.max(x1,bb.x+bb.width);p.remove()});return (x0+x1)/2});
+ const gStart=gcx.map(cx=>{for(let t=0;t<=T_PAN;t+=10){if(fxAt(t)>=cx-170)return t}return T_PAN});
  const frame=ms=>{
-  /* 카메라: 1.55배에서 0.8배(최종 크기)로 천천히 물러남 */
-  const ck=EIO(cl(ms/T_END));setCam(L(1010,918,ck),L(1.55,.8,ck),L(452,448,ck));
-  /* 가이드선: 가운데에서 양쪽으로 뻗어 나옴 */
-  LN.forEach(o=>{const k=E3(cl((ms-o.i*45)/T_LINE));o.l.style.strokeDasharray=`${(o.n*k).toFixed(1)} ${o.n.toFixed(1)}`;o.l.style.strokeDashoffset=(-(o.n/2)*(1-k)).toFixed(1)});
-  /* 외곽선: 글자별로 그려짐 */
-  OP.forEach((o,i)=>{const g=opG[i],k=EIO(cl((ms-T_OUT0-g*GST)/GDUR));o.p.style.strokeDashoffset=(o.n*(1-k)).toFixed(1)});
-  /* 꼭짓점 네모: 해당 글자 외곽선이 절반쯤 그려질 때 톡 */
-  rects.forEach(r=>{const g=r[5]||0,k=cl((ms-T_OUT0-g*GST-GDUR*.35)/320);r[3]=k<=0?0:OBK(k)});
-  /* 채움 & 정리 */
-  const f=EIO(cl((ms-T_FILL)/(T_END-T_FILL)));
-  gFill.setAttribute('fill-opacity',(f).toFixed(3));gFill.setAttribute('fill',FIN);
+  let fx,z,cy;
+  if(ms<=T_PAN){fx=fxAt(ms);z=ZD;cy=452}
+  else{const q=EIO(cl((ms-T_PAN)/T_PULL));fx=L(FX1,918,q);z=L(ZD,.8,q);cy=L(452,448,q)}
+  setCam(fx,z,cy);
+  LN.forEach(o=>{const k=E3(cl((ms-o.i*40)/T_LINE));o.l.style.strokeDasharray=`${(o.n*k).toFixed(1)} ${o.n.toFixed(1)}`;o.l.style.strokeDashoffset=(-(o.n/2)*(1-k)).toFixed(1)});
+  OP.forEach((o,i)=>{const g=opG[i],k=EIO(cl((ms-gStart[g])/GDUR));o.p.style.strokeDashoffset=(o.n*(1-k)).toFixed(1)});
+  rects.forEach(r=>{const g=r[5]||0,k=cl((ms-gStart[g]-GDUR*.3)/300);r[3]=k<=0?0:OBK(k)});
+  const f=EIO(cl((ms-T_FILL0)/(T_END-T_FILL0)));
+  gFill.setAttribute('fill-opacity',f.toFixed(3));
   gOut.setAttribute('opacity',(1-f).toFixed(3));gLines.setAttribute('opacity',(1-f).toFixed(3));gPts.setAttribute('opacity',(1-f).toFixed(3));
   drawPts()};
  rects.forEach((r,i)=>{r[5]=P[i][2]});
