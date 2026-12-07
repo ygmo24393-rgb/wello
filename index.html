@@ -1745,54 +1745,46 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);
  const LN=[...gLines.querySelectorAll('line')].map((l,i)=>{const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1'),x2=+l.getAttribute('x2'),y2=+l.getAttribute('y2'),n=Math.hypot(x2-x1,y2-y1);l.style.strokeDasharray=n/2+' '+n;return {l,n,i}});
  /* 1) 디테일: 크게 확대된 채 심볼→o로 천천히 훑으며 카메라가 닿는 글자부터 외곽선이 그려짐
     2) 전체: 부드럽게 물러나며 로고 전체를 보여줌  3) 외곽선이 채움으로 녹아듦 */
- /* 리디자인: 확대 팬(외곽선·블루 앵커·핸들) → 돌리 아웃(포인트 정리) → 블루 스캔 라인이 지나가며 채움 → 심볼 90° 스냅 회전 → 홀드 */
- const T_PAN=3000,T_PULL=1400,T_LINE=1000,GDUR=820,ZD=2.7;
- const T_SW0=T_PAN+T_PULL+80,T_SWD=1150,T_ROT0=T_SW0+T_SWD+200,T_ROTD=950,T_END=T_ROT0+T_ROTD;
+ /* 확대 팬으로 싹 훑기(외곽선·블루 앵커·핸들) → 오른쪽으로 휙 빠지며 컷 → 스플래시: 심볼이 중앙에서 회전하며 맺히고 → 왼쪽으로 이동 → 워드마크가 한 글자씩 아래에서 올라옴 → 홀드 */
+ const T_PAN=2700,T_WHIP=520,T_LINE=900,GDUR=760,ZD=2.7;
  const FX0=470,FX1=1340,fxAt=t=>L(FX0,FX1,EIO(cl(t/T_PAN)));
  const gcx=GL.map(([n,ds])=>{let x0=1e9,x1=-1e9;ds.forEach(d=>{const p=mk('path',{d});gLines.append(p);const bb=p.getBBox();x0=Math.min(x0,bb.x);x1=Math.max(x1,bb.x+bb.width);p.remove()});return (x0+x1)/2});
  const gStart=gcx.map(cx=>{for(let t=0;t<=T_PAN;t+=10){if(fxAt(t)>=cx-170)return t}return T_PAN});
- /* 채움: 스캔 라인 왼쪽만 보이도록 클립 / 외곽선: 오른쪽만 */
- const SX0=430,SX1=1410,SY0=318,SY1=582;
- const fcp=mk('clipPath',{id:'bnFillC'}),frc=mk('rect',{x:SX0,y:SY0-40,width:0,height:SY1-SY0+80});fcp.append(frc);
- const ocp=mk('clipPath',{id:'bnOutC'}),orc=mk('rect',{x:SX0,y:SY0-40,width:3000,height:SY1-SY0+80});ocp.append(orc);
- const sgr=mk('linearGradient',{id:'bnScanG',x1:0,x2:1,y1:0,y2:0});
- [[0,0],[.75,.10],[1,.28]].forEach(([o,a])=>sgr.append(mk('stop',{offset:o,'stop-color':'#2B9CFF','stop-opacity':a})));
- zdefs.append(fcp,ocp,sgr);
- gFill.setAttribute('fill-opacity',1);gFill.setAttribute('clip-path','url(#bnFillC)');gOut.setAttribute('clip-path','url(#bnOutC)');
- /* 심볼 채움만 묶어서 회전 */
- const symF=mk('g',{});const nSym=GL[0][1].length;[...gFill.children].slice(0,nSym).forEach(p=>symF.append(p));gFill.prepend(symF);
- const sbb=symF.getBBox(),SCX=sbb.x+sbb.width/2,SCY=sbb.y+sbb.height/2;
- const scan=mk('g',{opacity:0}),band=mk('rect',{y:SY0,height:SY1-SY0,width:90,fill:'url(#bnScanG)'}),sl=mk('line',{y1:SY0,y2:SY1,stroke:'#2B9CFF'});scan.append(band,sl);zoomL.append(scan);
+ gFill.setAttribute('fill-opacity',0);
  const frame=ms=>{
-  let fx,z,cy;
-  if(ms<=T_PAN){fx=fxAt(ms);z=ZD;cy=452}
-  else{const q=EIO(cl((ms-T_PAN)/T_PULL));fx=L(FX1,918,q);z=L(ZD,.8,q);cy=L(452,448,q)}
-  setCam(fx,z,cy);
-  LN.forEach(o=>{const k=E3(cl((ms-o.i*40)/T_LINE));o.l.style.strokeDasharray=`${(o.n*k).toFixed(1)} ${o.n.toFixed(1)}`;o.l.style.strokeDashoffset=(-(o.n/2)*(1-k)).toFixed(1)});
+  let fx=fxAt(ms),z=ZD;
+  if(ms>T_PAN){const q=cl((ms-T_PAN)/T_WHIP),e=q*q*q;fx=L(FX1,FX1+900,e);z=L(ZD,ZD*1.25,e)}
+  setCam(fx,z,452);
+  LN.forEach(o=>{const k=E3(cl((ms-o.i*35)/T_LINE));o.l.style.strokeDasharray=`${(o.n*k).toFixed(1)} ${o.n.toFixed(1)}`;o.l.style.strokeDashoffset=(-(o.n/2)*(1-k)).toFixed(1)});
   OP.forEach((o,i)=>{const g=opG[i],k=EIO(cl((ms-gStart[g])/GDUR));o.p.style.strokeDashoffset=(o.n*(1-k)).toFixed(1)});
   rects.forEach(r=>{const g=r[5]||0,k=cl((ms-gStart[g]-GDUR*.3)/300);r[3]=k<=0?0:OBK(k)});
-  hnds.forEach(h=>{const k=cl((ms-gStart[h.g]-GDUR*.45)/520);h.p=k<=0?0:OBK(k)});
-  /* 돌리 아웃 앞부분에서 포인트·핸들이 정리됨 */
-  const pf=1-EIO(cl((ms-T_PAN)/(T_PULL*.55)));
-  gPts.setAttribute('opacity',pf.toFixed(3));gHnd.setAttribute('opacity',pf.toFixed(3));
-  /* 스캔 */
-  const sk=cl((ms-T_SW0)/T_SWD),sx=L(SX0,SX1,EIO(sk));
-  frc.setAttribute('width',(sx-SX0).toFixed(2));orc.setAttribute('x',sx.toFixed(2));
-  band.setAttribute('x',(sx-90).toFixed(2));sl.setAttribute('x1',sx.toFixed(2));sl.setAttribute('x2',sx.toFixed(2));sl.setAttribute('stroke-width',(1.6/z).toFixed(3));
-  scan.setAttribute('opacity',(sk<=0||sk>=1?0:Math.min(1,sk*7,(1-sk)*7)).toFixed(3));
-  gLines.setAttribute('opacity',(1-EIO(cl((ms-T_SW0-T_SWD*.4)/(T_SWD*.8)))).toFixed(3));
-  /* 심볼 90° 스냅 회전(살짝 넘쳤다 제자리) */
-  const rk=cl((ms-T_ROT0)/T_ROTD),ang=rk<=0?0:90*OB(rk);
-  symF.setAttribute('transform',`rotate(${ang.toFixed(2)} ${SCX.toFixed(2)} ${SCY.toFixed(2)})`);
+  hnds.forEach(h=>{const k=cl((ms-gStart[h.g]-GDUR*.45)/480);h.p=k<=0?0:OBK(k)});
+  gPts.setAttribute('opacity',1);gHnd.setAttribute('opacity',1);
+  show(cam,(1-Math.pow(cl((ms-T_PAN-T_WHIP*.35)/(T_WHIP*.65)),1.5)).toFixed(3));
   drawPts()};
  rects.forEach((r,i)=>{r[5]=P[i][2]});
+ /* ---------- 스플래시(최종 레이어 FG 사용) ---------- */
+ const fdef=S.querySelector('defs')||S.insertBefore(mk('defs',{}),S.firstChild);
+ const wcp=mk('clipPath',{id:'bnWmC'});wcp.append(mk('rect',{x:600,y:300,width:900,height:262}));fdef.append(wcp);wmG.setAttribute('clip-path','url(#bnWmC)');
+ const q5=t=>1-Math.pow(1-t,5),c3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,s3=t=>t*t*(3-2*t);
+ FG.forEach(f=>{try{const bb=f.g.getBBox();f.cx=bb.x+bb.width/2;f.cy=bb.y+bb.height/2}catch(e){f.cy=f.cy||448}});
+ const SYM=FG[0],LTS=FG.slice(1).map(f=>f).sort((a,b)=>a.cx-b.cx),LH=262;
+ const placeSym=(mv,sc,rot,o)=>{const dx=(918-SYM.cx)*(1-mv);SYM.g.setAttribute('transform',`translate(${(SYM.cx+dx).toFixed(2)} ${SYM.cy.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${(-SYM.cx).toFixed(2)} ${(-SYM.cy).toFixed(2)})`);SYM.g.setAttribute('opacity',o.toFixed(3))};
+ const placeL=(f,k)=>{const q=q5(k);f.g.setAttribute('transform',`translate(0 ${(LH*(1-q)).toFixed(2)})`);f.g.setAttribute('opacity',Math.min(1,k*2.5).toFixed(3))};
+ const resetSplash=()=>{placeSym(0,.6,-360,0);LTS.forEach(f=>placeL(f,0))};
+ const splash=async()=>{
+  await tw(1000,t=>placeSym(0,L(.6,1.45,q5(t)),L(-360,0,q5(t)),s3(Math.min(1,t*3.5))));await T(140);
+  let lt=null;const D=640,GP=70,N=LTS.length,MV=900;
+  await new Promise(res=>{const t0=performance.now();const f=n=>{const e=n-t0,m=cl(e/MV),cm=c3(m);placeSym(cm,L(1.45,1,cm),0,1);
+   const le=e-MV*.45;LTS.forEach((l,i)=>placeL(l,cl((le-i*GP)/D)));e<MV*.45+D+GP*N?requestAnimationFrame(f):res()};requestAnimationFrame(f)})};
  for(;;){
-  if(first){show(cam,0);while(!vis)await T(250);first=false}
-  FG.forEach((_,i)=>setFin(i,0));
-  frame(0);show(cam,1);
-  await tw(T_END+100,k=>frame(k*(T_END+100)));
-  await T(2600);
-  await tw(700,k=>show(cam,1-k),t=>t*t);await T(300);
+  if(first){show(cam,0);resetSplash();while(!vis)await T(250);first=false}
+  resetSplash();frame(0);show(cam,1);
+  await tw(T_PAN+T_WHIP,k=>frame(k*(T_PAN+T_WHIP)));
+  show(cam,0);await T(120);
+  await splash();
+  await T(2400);
+  await tw(800,t=>{const o=1-s3(t);SYM.g.setAttribute('opacity',o.toFixed(3));LTS.forEach(f=>f.g.setAttribute('opacity',o.toFixed(3)))});await T(400);
   while(!vis)await T(250);
  }})();
 })();
