@@ -1773,16 +1773,17 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);
     → 심볼이 왼쪽으로 이동 + 워드마크가 한 글자씩 아래에서 올라옴 → 홀드 */
  const q5=t=>1-Math.pow(1-t,5),c3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,s3=t=>t*t*(3-2*t);
  const T_PAN=2700,T_LINE=900,GDUR=760,ZD=2.7,PN=T_PAN,T_RET=950,T_FILL0=PN+560,T_FILLD=520,T_Z0=PN+820,T_ZD=1150,T_END=T_Z0+T_ZD;
- /* 팬을 두 컷으로: 컷1(심볼·W, 확대 2.7) → 중간에 한 번 끊고 → 컷2(e·l·l·o, 조금 더 확대해 베지에 핸들이 크게 보이게) */
- const FX0=440,FX1=1340,CUT=1300,ZB=3.15,EIn=t=>t*t*(3-2*t)*.5+t*.5,EOut=t=>1-Math.pow(1-t,2.2);
- const fxAt=t=>t<CUT?L(FX0,800,EIn(cl(t/CUT))):L(1085,FX1,EOut(cl((t-CUT)/(T_PAN-CUT))));
+ /* 팬을 두 구간으로: 심볼·W까지 미끄러져 와서 부드럽게 멈춤 → 잠깐 머묾(한 박자) → 살짝 더 확대되며 e·l·l·o로 다시 출발 (점프 컷 없음) */
+ const FX0=440,FX1=1340,FXM=880,CUT=1150,HOLD=380,ZB=3.0,E2=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+ const leg2=t=>cl((t-CUT-HOLD)/(T_PAN-CUT-HOLD));
+ const fxAt=t=>t<CUT?L(FX0,FXM,E2(cl(t/CUT))):t<CUT+HOLD?FXM:L(FXM,FX1,E2(leg2(t)));
  const gcx=GL.map(([n,ds])=>{let x0=1e9,x1=-1e9;ds.forEach(d=>{const p=mk('path',{d});gLines.append(p);const bb=p.getBBox();x0=Math.min(x0,bb.x);x1=Math.max(x1,bb.x+bb.width);p.remove()});return (x0+x1)/2});
  const gStart=gcx.map(cx=>{for(let t=0;t<=T_PAN;t+=10){if(fxAt(t)>=cx-170)return t}return T_PAN});
  /* 카메라 레이어의 심볼 채움만 사용 */
  gFill.setAttribute('fill-opacity',1);const nSym=GL[0][1].length;const symCF=mk('g',{opacity:0});[...gFill.children].forEach((p,i)=>{if(i<nSym)symCF.append(p);else p.style.display='none'});gFill.prepend(symCF);
  const sbb=symCF.getBBox(),SCX=sbb.x+sbb.width/2,SCY=sbb.y+sbb.height/2,ZS=.8*1.45,CYS=SCY-.8*(SCY-448)/ZS;
  const frame=ms=>{
-  let fx=fxAt(ms),z=ms<CUT?ZD:ZB,cy=ms<CUT?452:462;
+  let fx=fxAt(ms),z=L(ZD,ZB,E2(leg2(ms))),cy=L(452,462,E2(leg2(ms)));
   if(ms>PN){const r=EIO(cl((ms-PN)/T_RET));fx=L(FX1,SCX,r);z=L(ZB,ZD*.92,r);cy=L(462,452,r)}
   if(ms>T_Z0){const q=q5(cl((ms-T_Z0)/T_ZD));fx=SCX;z=L(ZD*.92,ZS,q);cy=L(452,CYS,q)}
   setCam(fx,z,cy);
