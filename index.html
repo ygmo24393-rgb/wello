@@ -1003,7 +1003,7 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting)v.preload='auto';else{want
 #svcol .sv-p span{padding:0;color:rgba(255,255,255,.62);font-size:calc(var(--cw)*21/1836);line-height:1.2}
 #svcol .sv-p i{background:transparent;box-shadow:inset 0 0 0 calc(var(--cw)*1.6/1836) #fff;width:calc(var(--cw)*17/1836);height:calc(var(--cw)*17/1836);margin-top:calc(var(--cw)*4/1836)}
 #svcol .sv-p .cur{display:inline-block;width:1px;height:1em;background:#141517;vertical-align:-.15em;margin-left:1px;animation:svb 1s steps(1) infinite}
-@keyframes svb{50%{opacity:0}}</style><div id="svcol" aria-label="Wello 서비스 컬러"><canvas></canvas><div class="sv-p"><i></i><div><b>SOLAR BLUE</b><span>HEX: #3199FF</span></div></div><div class="sv-p"><i></i><div><b>SKY BLUE</b><span>HEX: #61B8FF</span></div></div><div class="sv-p"><i></i><div><b>CLOUD BLUE</b><span>HEX: #B8DBFF</span></div></div></div>
+@keyframes svb{50%{opacity:0}}</style><div id="svcol" aria-label="Wello 서비스 컬러"><canvas></canvas><div class="sv-p"><i></i><div><b>ZENITH BLUE</b><span>HEX: #3199FF</span></div></div><div class="sv-p"><i></i><div><b>SKY BLUE</b><span>HEX: #61B8FF</span></div></div><div class="sv-p"><i></i><div><b>CLOUD BLUE</b><span>HEX: #B8DBFF</span></div></div></div>
 <script>/* SERVICE COLOR: CORE VALUE 카드와 같은 WebGL 흐름 그라데이션(시드만 다르게) + 동그라미 스포이드 3개가 천천히 떠다니며
    발 밑 실제 픽셀 색을 원에 채우고 오른쪽에 헥사코드로 보여줌 */
 (()=>{const B=document.getElementById('svcol');if(!B)return;const cv=B.querySelector('canvas');
@@ -1037,20 +1037,20 @@ const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
 const size=()=>{const w=B.clientWidth,h=B.clientHeight,d=Math.min(devicePixelRatio,1)*.6;cv.width=Math.max(2,w*d|0);cv.height=Math.max(2,h*d|0);gl.viewport(0,0,cv.width,cv.height)};size();addEventListener('resize',size);new ResizeObserver(size).observe(B);
 let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'200px'}).observe(B);
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches,SEED=23.7,px=new Uint8Array(4);let t0=performance.now(),tick=0;
-const frame=()=>{const t=red?SEED:(performance.now()-t0)/1000*4.2+SEED;if(cv.width<8)size();gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+const frame=()=>{const t=red?SEED:(performance.now()-t0)/1000*3.0+SEED;if(cv.width<8)size();gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  const W=B.clientWidth,H=B.clientHeight,now=performance.now();
  /* 라벨이 자기 색이 실제로 있는 자리를 따라감: 0.15초마다 화면을 샘플링해 가장 비슷한 색 위치를 찾고 그쪽으로 부드럽게 이동 */
- if(!P[0].hasOwnProperty('x')){const tt=0;P.forEach(p=>{const [x,y]=p.f(tt);p.x=p.tx=x;p.y=p.ty=y})}
- if(now-(B.__ls||0)>150){B.__ls=now;const cw=cv.width,ch=cv.height;if(!B.__buf||B.__buf.length!==cw*ch*4)B.__buf=new Uint8Array(cw*ch*4);const buf=B.__buf;
+ if(!P[0].hasOwnProperty('x')){const tt=0;P.forEach(p=>{let [x,y]=p.f(tt);x=Math.min(.78,Math.max(.08,x));y=Math.min(.8,Math.max(.2,y));p.x=p.tx=x;p.y=p.ty=y})}
+ if(now-(B.__ls||0)>220){B.__ls=now;const cw=cv.width,ch=cv.height;if(!B.__buf||B.__buf.length!==cw*ch*4)B.__buf=new Uint8Array(cw*ch*4);const buf=B.__buf;
   gl.readPixels(0,0,cw,ch,gl.RGBA,gl.UNSIGNED_BYTE,buf);const st=Math.max(4,cw/70|0);
   P.forEach((p,pi)=>{const [r0,g0,b0]=p.col;let best=1e9,bx=p.tx,by=p.ty;
-   for(let yy=0;yy<ch;yy+=st){const v=1-yy/ch;if(v<.12||v>.86)continue;for(let xx=0;xx<cw;xx+=st){const u=xx/cw;if(u<.06||u>.80)continue;
+   for(let yy=0;yy<ch;yy+=st){const v=1-yy/ch;if(v<.2||v>.8)continue;for(let xx=0;xx<cw;xx+=st){const u=xx/cw;if(u<.08||u>.78)continue;
     const o=(yy*cw+xx)*4,dr=buf[o]-r0,dg=buf[o+1]-g0,db=buf[o+2]-b0;let sc=dr*dr*.6+dg*dg+db*db*.4;
-    const dx=u-p.x,dy=v-p.y;sc+=(dx*dx+dy*dy)*9000;           /* 너무 멀리 튀지 않게 */
+    const dx=u-p.x,dy=v-p.y;sc+=(dx*dx+dy*dy)*16000;           /* 너무 멀리 튀지 않게 */
     P.forEach((q,qi)=>{if(qi!==pi){const ex=u-q.tx,ey=v-q.ty;const d2=ex*ex*1.6+ey*ey;if(d2<.06)sc+=(.06-d2)*60000}});  /* 다른 라벨과 겹치지 않게 */
     if(sc<best){best=sc;bx=u;by=v}}}
-   p.tx=bx;p.ty=by})}
- const dt=Math.min(.05,(now-(B.__lt||now))/1000);B.__lt=now;const k=1-Math.exp(-dt*1.4);
+   p.tx+=(bx-p.tx)*.35;p.ty+=(by-p.ty)*.35})}
+ const dt=Math.min(.05,(now-(B.__lt||now))/1000);B.__lt=now;const k=1-Math.exp(-dt*.75);
  P.forEach(p=>{p.x+=(p.tx-p.x)*k;p.y+=(p.ty-p.y)*k;p.el.style.transform=`translate3d(${(p.x*W).toFixed(2)}px,${(p.y*H).toFixed(2)}px,0)`;})};
 const loop=()=>{if(vis){frame();tick++}requestAnimationFrame(loop)};
 if(red){vis=true;frame();}else loop();})();</script>
