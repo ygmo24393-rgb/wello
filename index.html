@@ -1008,7 +1008,7 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting)v.preload='auto';else{want
    발 밑 실제 픽셀 색을 원에 채우고 오른쪽에 헥사코드로 보여줌 */
 (()=>{const B=document.getElementById('svcol');if(!B)return;const cv=B.querySelector('canvas');
 const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false,preserveDrawingBuffer:true});
-const P=[...B.querySelectorAll('.sv-p')].map((el,i)=>({el,c:el.querySelector('i'),b:el.querySelector('b'),last:'',
+const P=[...B.querySelectorAll('.sv-p')].map((el,i)=>({el,c:el.querySelector('i'),b:el.querySelector('b'),last:'',col:[[49,153,255],[97,184,255],[184,219,255]][i],
  f:[t=>[.43+.022*Math.sin(t*.07+.3),.64+.026*Math.cos(t*.06)],t=>[.22+.022*Math.cos(t*.065+1.1),.44+.026*Math.sin(t*.075+.5)],t=>[.75+.022*Math.sin(t*.08+2.2),.15+.02*Math.cos(t*.065+1.7)]][i]}));
 const hex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
 if(!gl){P.forEach(p=>p.el.style.display='none');return}
@@ -1038,8 +1038,20 @@ const size=()=>{const w=B.clientWidth,h=B.clientHeight,d=Math.min(devicePixelRat
 let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'200px'}).observe(B);
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches,SEED=23.7,px=new Uint8Array(4);let t0=performance.now(),tick=0;
 const frame=()=>{const t=red?SEED:(performance.now()-t0)/1000*4.2+SEED;if(cv.width<8)size();gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- const W=B.clientWidth,H=B.clientHeight,tt=red?0:(performance.now()-t0)/1000;
- P.forEach(p=>{const [x,y]=p.f(tt);p.el.style.transform=`translate3d(${(x*W).toFixed(2)}px,${(y*H).toFixed(2)}px,0)`;})};
+ const W=B.clientWidth,H=B.clientHeight,now=performance.now();
+ /* 라벨이 자기 색이 실제로 있는 자리를 따라감: 0.15초마다 화면을 샘플링해 가장 비슷한 색 위치를 찾고 그쪽으로 부드럽게 이동 */
+ if(!P[0].hasOwnProperty('x')){const tt=0;P.forEach(p=>{const [x,y]=p.f(tt);p.x=p.tx=x;p.y=p.ty=y})}
+ if(now-(B.__ls||0)>150){B.__ls=now;const cw=cv.width,ch=cv.height;if(!B.__buf||B.__buf.length!==cw*ch*4)B.__buf=new Uint8Array(cw*ch*4);const buf=B.__buf;
+  gl.readPixels(0,0,cw,ch,gl.RGBA,gl.UNSIGNED_BYTE,buf);const st=Math.max(4,cw/70|0);
+  P.forEach((p,pi)=>{const [r0,g0,b0]=p.col;let best=1e9,bx=p.tx,by=p.ty;
+   for(let yy=0;yy<ch;yy+=st){const v=1-yy/ch;if(v<.12||v>.86)continue;for(let xx=0;xx<cw;xx+=st){const u=xx/cw;if(u<.06||u>.80)continue;
+    const o=(yy*cw+xx)*4,dr=buf[o]-r0,dg=buf[o+1]-g0,db=buf[o+2]-b0;let sc=dr*dr*.6+dg*dg+db*db*.4;
+    const dx=u-p.x,dy=v-p.y;sc+=(dx*dx+dy*dy)*9000;           /* 너무 멀리 튀지 않게 */
+    P.forEach((q,qi)=>{if(qi!==pi){const ex=u-q.tx,ey=v-q.ty;const d2=ex*ex*1.6+ey*ey;if(d2<.06)sc+=(.06-d2)*60000}});  /* 다른 라벨과 겹치지 않게 */
+    if(sc<best){best=sc;bx=u;by=v}}}
+   p.tx=bx;p.ty=by})}
+ const dt=Math.min(.05,(now-(B.__lt||now))/1000);B.__lt=now;const k=1-Math.exp(-dt*1.4);
+ P.forEach(p=>{p.x+=(p.tx-p.x)*k;p.y+=(p.ty-p.y)*k;p.el.style.transform=`translate3d(${(p.x*W).toFixed(2)}px,${(p.y*H).toFixed(2)}px,0)`;})};
 const loop=()=>{if(vis){frame();tick++}requestAnimationFrame(loop)};
 if(red){vis=true;frame();}else loop();})();</script>
 <style>
