@@ -1056,31 +1056,35 @@ const loop=()=>{if(vis){frame();tick++}requestAnimationFrame(loop)};
 if(red){vis=true;frame();}else loop();})();</script>
 <style>
 .tyc{position:absolute;width:47.34375%;aspect-ratio:909/970;border-radius:3.52%/3.3%;background:#fff;overflow:hidden;container-type:inline-size;pointer-events:none;color:#454545;font-family:'Creato Display','Asta Sans',sans-serif}
-.tyc .ty-t,.tyc .ty-fn{display:inline-block;will-change:opacity,filter,transform}
-.tyc.ko .ty-fn{font-family:'Asta Sans','Creato Display',sans-serif}
-#tyL .ty-h{position:absolute;left:calc(var(--cw)*89/909);top:calc(var(--cw)*80/909);font-size:calc(var(--cw)*41/909);font-weight:400;letter-spacing:-.025em;line-height:1.2}
-#tyL .ty-lang{position:absolute;right:calc(var(--cw)*90/909);top:calc(var(--cw)*82/909);font-size:calc(var(--cw)*28/909);font-weight:500;letter-spacing:-.01em;line-height:1.2}
-#tyL .ty-w{position:absolute;left:calc(var(--cw)*89/909);top:calc(var(--cw)*196/909);display:flex;flex-direction:column;font-size:calc(var(--cw)*20/909);line-height:calc(var(--cw)*29/909);letter-spacing:-.01em}
-#tyL .ty-big{position:absolute;left:calc(var(--cw)*89/909);top:calc(var(--cw)*607/909);font-size:calc(var(--cw)*78/909);line-height:calc(var(--cw)*100/909);font-weight:400;letter-spacing:-.03em;white-space:nowrap}
-#tyL.ko .ty-big{letter-spacing:-.045em}
-#tyR .ty-q{position:absolute;left:0;right:0;top:calc(var(--cw)*116/909);text-align:center;font-size:calc(var(--cw)*40/909);line-height:calc(var(--cw)*98/909);font-weight:400;letter-spacing:-.025em;white-space:nowrap}
-#tyR.ko .ty-q{letter-spacing:-.04em}
-</style><div id="tyL" class="tyc" style="left:2.1875%;top:48.2582%"><div class="ty-h"><span class="ty-t ty-fn" data-en="Creato Display" data-ko="Asta Sans">Creato Display</span></div><div class="ty-lang"><span class="ty-t ty-fn" data-en="EN" data-ko="KR">EN</span></div><div class="ty-w"><span class="ty-fn" style="font-weight:400" data-en="Regular" data-ko="Regular">Regular</span><span class="ty-fn" style="font-weight:500" data-en="Medium" data-ko="Medium">Medium</span><span class="ty-fn" style="font-weight:700" data-en="Bold" data-ko="Bold">Bold</span></div><div class="ty-big"><div><span class="ty-t ty-fn" data-en="Smart Scheduling." data-ko="똑똑한 가전 스케줄링.">Smart Scheduling.</span></div><div><span class="ty-t ty-fn" data-en="For Home Appliances." data-ko="우리 집 가전을 위해.">For Home Appliances.</span></div><div><span class="ty-t ty-fn" data-en="Powered By Solar." data-ko="태양광으로 움직입니다.">Powered By Solar.</span></div></div></div><div id="tyR" class="tyc" style="left:50.5729%;top:48.2582%"><div class="ty-q"><div><span class="ty-t ty-fn" data-en="How Much Solar Power Today?" data-ko="오늘 태양광은 얼마나 만들어질까?">How Much Solar Power Today?</span></div><div><span class="ty-t ty-fn" data-en="When Will It Peak?" data-ko="발전량은 언제 가장 높을까?">When Will It Peak?</span></div><div><span class="ty-t ty-fn" data-en="Is Now A Good Time To Start?" data-ko="지금 돌려도 괜찮을까?">Is Now A Good Time To Start?</span></div><div><span class="ty-t ty-fn" data-en="Will It Be Sunny Later?" data-ko="이따가 맑아질까?">Will It Be Sunny Later?</span></div><div><span class="ty-t ty-fn" data-en="What If It Gets Cloudy?" data-ko="흐려지면 어떡하지?">What If It Gets Cloudy?</span></div><div><span class="ty-t ty-fn" data-en="Should I Move My Booking?" data-ko="예약을 옮겨야 할까?">Should I Move My Booking?</span></div><div><span class="ty-t ty-fn" data-en="Would Tomorrow Be Better?" data-ko="내일이 더 나을까?">Would Tomorrow Be Better?</span></div><div><span class="ty-t ty-fn" data-en="How Much Power Did We Use?" data-ko="우리 집은 전기를 얼마나 썼을까?">How Much Power Did We Use?</span></div></div></div>
-<script>/* TYPOGRAPHY: 왼쪽(서체 소개)과 오른쪽(질문)이 영어↔한글로 번갈아 바뀜. 한쪽이 영어면 다른 쪽은 한글. 글자는 위로 흐려지며 사라졌다가 아래에서 선명해지며 올라옴(줄마다 시차) */
-(()=>{const L=document.getElementById('tyL'),R=document.getElementById('tyR');if(!L||!R)return;
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const els=c=>[...c.querySelectorAll('[data-en]')];
-const setLang=(c,ko)=>{c.classList.toggle('ko',ko);els(c).forEach(e=>e.textContent=ko?e.dataset.ko:e.dataset.en)};
-setLang(L,false);setLang(R,true);
+#tyR{font-family:'Asta Sans','Creato Display',sans-serif}
+.tyc .ty-h{position:absolute;left:calc(var(--cw)*89/909);top:calc(var(--cw)*80/909);font-size:calc(var(--cw)*41/909);font-weight:400;letter-spacing:-.025em;line-height:1.2}
+#tyR .ty-h{font-size:calc(var(--cw)*37/909);letter-spacing:-.02em;top:calc(var(--cw)*80/909)}
+.tyc .ty-lang{position:absolute;right:calc(var(--cw)*90/909);top:calc(var(--cw)*82/909);font-size:calc(var(--cw)*28/909);font-weight:500;letter-spacing:-.01em;line-height:1.2}
+.tyc .ty-w{position:absolute;left:calc(var(--cw)*89/909);top:calc(var(--cw)*196/909);display:flex;flex-direction:column;font-size:calc(var(--cw)*20/909);line-height:calc(var(--cw)*29/909);letter-spacing:-.01em}
+#tyR .ty-w{font-size:calc(var(--cw)*18/909);line-height:calc(var(--cw)*26.5/909)}
+.tyc .ty-a,.tyc .ty-b{position:absolute;left:calc(var(--cw)*89/909);white-space:nowrap}
+.tyc .ty-a{top:calc(var(--cw)*607/909);font-size:calc(var(--cw)*78/909);line-height:calc(var(--cw)*100/909);letter-spacing:-.03em}
+#tyR .ty-a{top:calc(var(--cw)*600/909);font-size:calc(var(--cw)*71/909);letter-spacing:-.035em}
+.tyc .ty-b{top:calc(var(--cw)*762/909);font-size:calc(var(--cw)*47/909);line-height:calc(var(--cw)*60/909);letter-spacing:-.035em}
+#tyR .ty-b{left:calc(var(--cw)*88/909);font-size:calc(var(--cw)*45/909);letter-spacing:-.03em}
+.tyc .ty-a>div,.tyc .ty-b>div{will-change:opacity,filter,transform}
+</style><div id="tyL" class="tyc" style="left:2.1875%;top:48.2582%"><div class="ty-h">Creato Display</div><div class="ty-lang">EN</div><div class="ty-w"><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:700">Bold</span></div><div class="ty-a"><div>Smart Scheduling.</div><div>For Home Appliances.</div><div>Powered By Solar.</div></div><div class="ty-b"><div>AaBbCcDdEeFfGgHhIiJjKkLlMm</div><div>0123456789~!@#$%^&amp;*()</div></div></div><div id="tyR" class="tyc" style="left:50.5729%;top:48.2582%"><div class="ty-h">아스타 산스</div><div class="ty-lang">KR</div><div class="ty-w"><span style="font-weight:400">레귤러</span><span style="font-weight:500">미디엄</span><span style="font-weight:700">볼드</span></div><div class="ty-a"><div>태양광 주택을 위한</div><div>스마트 가전</div><div>스케줄링 서비스</div></div><div class="ty-b"><div>가나다라마바사아자차카타파하</div><div>0123456789~!@#$%^&amp;*()</div></div></div>
+<script>/* TYPOGRAPHY: 영문(Creato Display)·국문(Asta Sans) 카드가 [문장] ↔ [글자 샘플]로 계속 번갈아 바뀜.
+   줄마다 시차를 두고 위로 흐려지며 사라지고, 다음 내용이 아래에서 선명해지며 올라옴. 오른쪽 카드는 살짝 늦게 따라감 */
+(()=>{const C=[document.getElementById('tyL'),document.getElementById('tyR')];if(!C[0]||!C[1])return;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const E='cubic-bezier(.22,1,.36,1)';
+const lines=(c,k)=>[...c.querySelector(k?'.ty-b':'.ty-a').children];
+const hide=(el,now)=>{el.style.transition=now?'none':'';el.style.opacity=0;el.style.filter='blur(8px)';el.style.transform='translateY(.35em)'};
+C.forEach(c=>{lines(c,1).forEach(l=>hide(l,1))});
 if(red)return;
-const T=ms=>new Promise(r=>setTimeout(r,ms)),E='cubic-bezier(.22,1,.36,1)';
-const swap=async(c,ko,delay)=>{await T(delay);const es=els(c);
- es.forEach((e,i)=>{e.style.transition=`opacity .45s ease ${i*45}ms,filter .45s ease ${i*45}ms,transform .45s ${E} ${i*45}ms`;e.style.opacity=0;e.style.filter='blur(6px)';e.style.transform='translateY(-.25em)'});
- await T(450+es.length*45);setLang(c,ko);
- es.forEach(e=>{e.style.transition='none';e.style.transform='translateY(.35em)'});c.getBoundingClientRect();
- es.forEach((e,i)=>{e.style.transition=`opacity .7s ease ${i*60}ms,filter .7s ease ${i*60}ms,transform .9s ${E} ${i*60}ms`;e.style.opacity=1;e.style.filter='blur(0)';e.style.transform='none'})};
-let vis=false;new IntersectionObserver(es=>{vis=es.some(x=>x.isIntersecting)},{threshold:.15}).observe(L);
-(async()=>{let leftKo=false;for(;;){await T(3600);while(!vis)await T(300);leftKo=!leftKo;swap(L,leftKo,0);await swap(R,!leftKo,180);await T(900)}})();})();</script>
+const T=ms=>new Promise(r=>setTimeout(r,ms));
+const swap=async(c,to,delay)=>{await T(delay);const out=lines(c,1-to),inn=lines(c,to);
+ out.forEach((l,i)=>{l.style.transition=`opacity .6s ease ${i*90}ms,filter .6s ease ${i*90}ms,transform .7s ${E} ${i*90}ms`;l.style.opacity=0;l.style.filter='blur(8px)';l.style.transform='translateY(-.3em)'});
+ await T(380+out.length*90);
+ inn.forEach(l=>{l.style.transition='none';l.style.opacity=0;l.style.filter='blur(8px)';l.style.transform='translateY(.35em)'});inn[0]&&inn[0].getBoundingClientRect();
+ inn.forEach((l,i)=>{l.style.transition=`opacity .9s ease ${i*110}ms,filter .9s ease ${i*110}ms,transform 1.1s ${E} ${i*110}ms`;l.style.opacity=1;l.style.filter='blur(0)';l.style.transform='none'})};
+let vis=false;new IntersectionObserver(es=>{vis=es.some(x=>x.isIntersecting)},{threshold:.2}).observe(C[0]);
+(async()=>{let st=0;for(;;){await T(3800);while(!vis)await T(300);st=1-st;swap(C[0],st,0);await swap(C[1],st,220);await T(1300)}})();})();</script>
 <div id="twov" style="position:absolute;left:2.1875%;width:95.6771%;top:24.0603%;aspect-ratio:1837/920;border-radius:1.905%/3.804%;overflow:hidden;container-type:inline-size;background:linear-gradient(120deg,#EEF6FB,#7CC4FF 35%,#4DB3FF 55%,#BFE2FF 80%,#DDEEFC);pointer-events:auto;cursor:default"><canvas id="twcv" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><svg viewBox="42 407 1837 920" style="position:absolute;inset:0;width:100%;height:100%;display:block" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_core" fill="white">
 <path d="M1259 867C1259 1032.1 1125.4 1166 960.5 1166C795.6 1166 662 1032.1 662 867C662 701.9 795.6 568 960.5 568C1125.4 568 1259 701.9 1259 867Z"/>
 </mask>
