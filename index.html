@@ -1940,11 +1940,15 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);
  }})();
 })();
 </script>
-<script>
-/* Safari 호환: 컨테이너 단위(cqw) 대신 각 컨테이너의 실제 너비를 --cw(px)로 넣어 줌 */
-(()=>{const els=[...document.querySelectorAll('*')].filter(e=>{const c=getComputedStyle(e).containerType;return c&&c!=='normal'});
-const set=e=>e.style.setProperty('--cw',e.getBoundingClientRect().width+'px');els.forEach(set);
-if('ResizeObserver'in window){const ro=new ResizeObserver(es=>es.forEach(x=>set(x.target)));els.forEach(e=>ro.observe(e))}else addEventListener('resize',()=>els.forEach(set));})();
+<style>[style*="container-type"],#ovft,#svcol,.rsx{--cw:100cqw}</style><script>
+/* --cw 설정(모든 브라우저): 컨테이너의 실제 너비(px). 구형 Safari·인앱 브라우저처럼 containerType을 모르는 경우도 스타일 원문으로 찾아서 적용 */
+(()=>{const S=new Set();document.querySelectorAll('style').forEach(st=>{const t=st.textContent.replace(/\/\*[\s\S]*?\*\//g,'');const re=/([^{}]+)\{[^{}]*container-type\s*:\s*inline-size/g;let m;while((m=re.exec(t)))S.add(m[1].trim())});
+const find=()=>{const o=new Set(document.querySelectorAll('[style*="container-type"]'));S.forEach(q=>{try{document.querySelectorAll(q).forEach(e=>o.add(e))}catch(e){}});
+ try{document.querySelectorAll('div,section,span').forEach(e=>{const c=getComputedStyle(e).containerType;if(c&&c!=='normal')o.add(e)})}catch(e){}return [...o]};
+const set=e=>{const w=e.getBoundingClientRect().width;if(w>0)e.style.setProperty('--cw',w+'px')};
+let els=find();els.forEach(set);let ro=null;
+const watch=()=>{if('ResizeObserver'in window){if(ro)ro.disconnect();ro=new ResizeObserver(es=>es.forEach(x=>set(x.target)));els.forEach(e=>ro.observe(e))}};watch();
+const again=()=>{els=find();els.forEach(set);watch()};addEventListener('resize',()=>els.forEach(set));addEventListener('load',again);document.fonts&&document.fonts.ready.then(again);})();
 </script>
 
 
