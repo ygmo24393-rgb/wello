@@ -1083,8 +1083,34 @@ const size=()=>{const d=Math.min(devicePixelRatio,1)*.6;cv.width=Math.max(2,box.
 let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'200px'}).observe(box);
 const t0=performance.now(),S=11.3;const draw=()=>{if(cv.width<8)size();gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,red?S:(performance.now()-t0)/1000+S);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 if(red){draw();addEventListener('resize',()=>setTimeout(draw,50))}else{const lo=()=>{if(vis)draw();requestAnimationFrame(lo)};lo()}})();</script>
+<div id="ovwh" aria-label="Wello의 역할" style="position:absolute;left:2.1354%;width:95.6771%;top:5.4411%;aspect-ratio:1837/812;container-type:inline-size;pointer-events:none;font-family:'Creato Display','Asta Sans',sans-serif">
+<div class="wl">Wello</div><div class="wd"></div><div class="wr"></div><div class="wk"></div></div>
 <style>
-#ovft{position:absolute;left:43.4635%;width:13.0208%;top:7.2953%;aspect-ratio:250/72;container-type:inline-size;display:flex;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+#ovwh .wl{position:absolute;left:calc(var(--cw)*180/1837);top:50%;transform:translateY(-50%);font-size:calc(var(--cw)*40/1837);font-weight:500;letter-spacing:-.02em;color:#1F2125}
+#ovwh .wd{position:absolute;left:calc(var(--cw)*676/1837);top:50%;width:calc(var(--cw)*18/1837);height:calc(var(--cw)*18/1837);margin:calc(var(--cw)*-9/1837) 0 0 calc(var(--cw)*-9/1837);border-radius:50%;background:#2B9CFF;box-shadow:0 0 0 calc(var(--cw)*8/1837) rgba(43,156,255,.14)}
+#ovwh .wr{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 24%,#000 76%,transparent 98%);mask-image:linear-gradient(180deg,transparent 2%,#000 24%,#000 76%,transparent 98%)}
+#ovwh .it{position:absolute;left:0;top:0;white-space:nowrap;font-size:calc(var(--cw)*34/1837);font-weight:500;letter-spacing:-.015em;line-height:1;transform-origin:0 50%;will-change:transform,opacity;color:#8C9099}
+#ovwh .wk{position:absolute;left:calc(var(--cw)*1440/1837);top:50%;transform:translateY(-50%);font-family:'Asta Sans','Creato Display',sans-serif;font-size:calc(var(--cw)*28/1837);font-weight:500;color:#2B9CFF;transition:opacity .35s ease,filter .35s ease;white-space:nowrap}
+#ovwh .wk.o{opacity:0;filter:blur(4px)}
+</style>
+<script>/* OVERVIEW: Wello의 역할들이 원호(휠)를 따라 돌며, 가운데 온 역할이 바깥으로 나오고 오른쪽에 설명 */
+(()=>{const B=document.getElementById('ovwh');if(!B)return;const R=B.querySelector('.wr'),K=B.querySelector('.wk');
+const D=[['Solar Forecast','태양광 발전량 예측'],['Smart Scheduling','가전 사용 시간 추천'],['Auto Reservation','발전 시간에 맞춘 예약'],['Energy Report','사용·절감 리포트'],['Timely Alerts','상황별 알림'],['Schedule Adjust','날씨 변화에 맞춘 일정 조정'],['Live Activity','다이나믹 아일랜드 진행 표시'],['Peak Avoidance','피크 시간대 회피'],['Cost Saving','전기 요금 절감'],['Self-Consumption','자가 소비율 향상'],['Routine Learning','생활 패턴 학습'],['Carbon Reduction','탄소 배출 감소']];
+const N=D.length,M=21,H=(M-1)/2,CX=-260,R0=936,ST=.0545;const els=[];for(let i=0;i<M;i++){const e=document.createElement('div');e.className='it';R.appendChild(e);els.push(e)}
+let pos=0,last=-1;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{const w=B.clientWidth,k=w/1837,cy=406;const base=Math.floor(pos),fr=pos-base;let act=Math.round(pos);
+ for(let j=0;j<M;j++){const kk=j-H,th=(kk-fr)*ST,i=((base+kk)%N+N)%N,e=els[j];if(e.dataset.i!=i){e.textContent=D[i][0];e.dataset.i=i}
+  const near=Math.max(0,1-Math.abs(th)/ST),x=CX+R0*Math.cos(th)+near*44,y=cy+R0*Math.sin(th);
+  e.style.transform=`translate(${x*k}px,${y*k}px) translateY(-50%) rotate(${th}rad)`;
+  e.style.color=near>.5?'#1F2125':'#8C9099';e.style.opacity=(1-Math.min(1,Math.abs(th)/.5)*.55).toFixed(3)}
+ const ai=((act%N)+N)%N;if(ai!==last){last=ai;K.classList.add('o');setTimeout(()=>{K.textContent=D[ai][1];K.classList.remove('o')},180)}};
+let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(B);
+new ResizeObserver(draw).observe(B);draw();if(red)return;
+const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let from=0,t0=performance.now(),phase=0;
+const loop=n=>{requestAnimationFrame(loop);if(!vis){t0=n;return}const el=n-t0;
+ if(phase===0){if(el>1700){phase=1;t0=n;from=pos}}else{const k=Math.min(1,el/850);pos=from+E(k);draw();if(k>=1){pos=Math.round(pos);phase=0;t0=n}}};requestAnimationFrame(loop);})();</script>
+<style>
+#ovft{position:absolute;left:81.4583%;width:13.0208%;top:7.2953%;aspect-ratio:250/72;container-type:inline-size;display:flex;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform 1s cubic-bezier(.22,1,.36,1)}
 #ovft.in{opacity:1;transform:none}
 #ovft .pl{position:relative;height:100%;width:28.8%;border-radius:999px;overflow:hidden;background:rgba(246,246,247,.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 6px 24px -10px rgba(30,90,170,.25);cursor:pointer;transition:width .9s cubic-bezier(.65,0,.25,1)}
 #ovft svg{position:absolute;top:0;left:-4cqw;width:100cqw;height:100%;transition:left .9s cubic-bezier(.65,0,.25,1)}
