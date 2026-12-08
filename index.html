@@ -1110,13 +1110,15 @@ const CX=960.5,CY=867;
 const C=circ.map(p=>{const g=document.createElementNS(NS,'g');p.parentNode.insertBefore(g,p);g.appendChild(p);const b=p.getBBox();return {g,r:b.width/2}}).sort((a,b)=>a.r-b.r);
 // 키워드(단어+번호) 3묶음: x 위치로 묶음
 const wb=words.map(p=>({p,b:p.getBBox()}));wb.sort((a,b)=>a.b.x-b.b.x);
-const K=[];wb.forEach(o=>{const last=K[K.length-1];if(last&&o.b.x-last.x1<80){last.ps.push(o.p);last.x1=Math.max(last.x1,o.b.x+o.b.width)}else K.push({ps:[o.p],x0:o.b.x,x1:o.b.x+o.b.width})});
+const K=[];wb.forEach(o=>{const last=K[K.length-1];if(last&&o.b.x-last.x1<80){last.ps.push(o.p);last.x1=Math.max(last.x1,o.b.x+o.b.width);last.y0=Math.min(last.y0,o.b.y);last.y1=Math.max(last.y1,o.b.y+o.b.height)}else K.push({ps:[o.p],x0:o.b.x,x1:o.b.x+o.b.width,y0:o.b.y,y1:o.b.y+o.b.height})});
 K.forEach(k=>{const g=document.createElementNS(NS,'g');k.ps[0].parentNode.insertBefore(g,k.ps[0]);k.ps.forEach(p=>g.appendChild(p));k.g=g;k.cx=(k.x0+k.x1)/2;g.style.transition='opacity .6s cubic-bezier(.22,1,.36,1)'});
 // 키워드 ↔ 원: 가운데는 가장 작은 원, 양옆은 가장 큰 원
 const ringOf=k=>Math.abs(k.cx-CX)<200?0:C.length-1;
 let mx=.5,my=.5,tx=.5,ty=.5,inn=0,inT=0,act=-1,intro=0,introT=0;const ks=K.map(()=>0);
-box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;inT=1;
- const X=42+tx*1837;let best=-1,bd=1e9;K.forEach((k,i)=>{const d=Math.abs(X-k.cx);if(d<bd){bd=d;best=i}});act=best});
+/* 키워드(단어+번호) 영역에 마우스가 닿았을 때만 반응. 여유 범위 PAD */
+box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();const ux=(e.clientX-r.left)/r.width,uy=(e.clientY-r.top)/r.height;
+ const X=42+ux*1837,Y=407+uy*920,PAD=28;let hit=-1;K.forEach((k,i)=>{if(X>=k.x0-PAD&&X<=k.x1+PAD&&Y>=k.y0-PAD&&Y<=k.y1+PAD)hit=i});
+ act=hit;inT=hit<0?0:1;if(hit>=0){tx=ux;ty=uy}box.style.cursor=hit<0?'default':'pointer'});
 box.addEventListener('pointerleave',()=>{inT=0;act=-1});
 new IntersectionObserver(es=>{if(es[0].isIntersecting)introT=1},{threshold:.25}).observe(box);
 let last=performance.now();const t0=last;
@@ -1767,7 +1769,7 @@ const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementN
 const box=sym.parentNode;
 S.querySelectorAll('.lgL,.lgD,.lgT,.lgW').forEach(e=>e.style.display='none');sym.style.display='none';
 const GL=[["sym", ["M423.34 456.41C422.23 452.21 422.24 447.89 423.24 443.78C424.61 438.20 430.28 436.96 435.67 437.73L446.94 439.33L462.27 441.78C476.49 444.06 500.19 446.50 514.03 445.34C520.05 444.83 525.77 442.70 528.97 437.47C530.90 434.32 531.78 430.70 531.84 426.96C532.01 415.76 528.86 393.37 526.68 381.66L521.86 355.83C521.27 352.69 520.79 349.72 520.76 346.57C520.71 340.85 524.71 337.41 530.19 336.55C534.22 335.92 538.23 335.93 542.25 336.57C547.78 337.44 551.18 340.84 551.12 346.57C551.08 349.84 550.58 352.88 549.91 356.12C544.83 380.87 541.09 402.59 542.30 428.15L542.21 434.40C542.13 439.88 539.80 445.00 535.92 448.92C532.18 452.69 527.24 454.85 521.92 455.33C518.20 455.66 514.64 455.40 510.93 455.27C492.21 454.57 473.21 456.64 454.73 459.48L438.04 462.03C435.54 462.42 433.10 462.54 430.63 462.38C427.10 462.15 424.29 459.99 423.34 456.41Z", "M550.84 553.38C551.56 558.08 548.74 561.71 543.87 562.77C539.59 563.70 535.27 563.68 530.92 563.15C526.44 562.59 522.42 560.23 521.98 555.56C521.75 553.17 521.94 550.77 522.37 548.36L525.58 530.30C527.37 520.24 528.68 510.40 529.61 500.19C530.53 490.11 530.81 480.34 529.95 470.29C528.84 457.34 537.06 447.13 549.87 445.63L557.96 445.48C564.96 445.74 571.66 445.69 578.70 445.24C590.02 444.53 601.00 443.34 612.18 441.52L630.00 438.62L640.35 437.61C642.24 437.42 644.27 438.03 645.84 439.03C650.63 442.10 650.53 451.82 648.95 457.05C647.95 460.37 645.19 462.25 641.85 462.40C638.61 462.55 635.51 462.26 632.27 461.76L612.40 458.68C596.87 456.27 572.35 454.02 557.21 455.61C548.98 456.48 543.11 460.48 541.00 468.63C540.06 472.26 540.11 475.84 540.39 479.70C541.99 501.18 545.01 522.33 549.32 543.41L550.84 553.38Z"]], ["W", ["M955.98 555.10H916.03L871.27 388.00L826.51 555.10H786.56L724.38 341.50H760.43L807.29 514.60L853.85 341.50H888.39L934.95 514.60L982.11 341.50H1018.16L955.98 555.10Z"]], ["e", ["M1076.65 558.10C1027.39 558.10 1000.06 526.90 1000.06 477.70C1000.06 430.00 1025.89 397.30 1074.85 397.30C1123.81 397.30 1149.64 430.60 1149.64 475.00C1149.64 478.00 1149.34 480.70 1149.04 483.70H1031.90C1032.79 520.30 1050.22 536.20 1076.65 536.20C1098.58 536.20 1112.40 524.80 1117.20 507.10H1146.34C1139.43 538.60 1116.90 558.10 1076.65 558.10ZM1074.85 419.20C1050.82 419.20 1035.20 433.60 1031.90 462.70H1117.80C1114.50 433.60 1098.88 419.20 1074.85 419.20Z"]], ["l1", ["M1196.39 555.10H1164.55V341.50H1196.39V555.10Z"]], ["l2", ["M1249.27 555.10H1217.43V341.50H1249.27V555.10Z"]], ["o", ["M1340.91 558.10C1291.64 558.10 1264.31 526.90 1264.31 477.70C1264.31 428.50 1291.64 397.30 1340.91 397.30C1390.17 397.30 1417.50 428.50 1417.50 477.70C1417.50 526.90 1390.17 558.10 1340.91 558.10ZM1340.91 533.80C1369.44 533.80 1385.66 515.20 1385.66 477.70C1385.66 440.50 1369.44 421.60 1340.91 421.60C1312.37 421.60 1296.15 440.50 1296.15 477.70C1296.15 515.20 1312.37 533.80 1340.91 533.80Z"]]];
-const OX=42,OY=376,BW=1836,BH=900,FIN='#B5B3B6',LN='#E2E2E7',ST='#8E8D92',PT='#A3A3AA';
+const OX=42,OY=376,BW=1836,BH=900,FIN='#AEB3BB',LN='#E0E4EA',ST='#8B9099',PT='#A1A7B1';
 const root=mk('g',{transform:`translate(${OX} ${OY})`});box.append(root);
 root.append(mk('rect',{width:BW,height:BH,rx:28,fill:'#fff'}));
 /* ---------- 확대 레이어(카메라) ---------- */
@@ -1913,11 +1915,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(cam,0);setSk(0);
   await tw(T_END,k=>{frame(k*T_END);if(k*T_END<380)show(cam,s3(k*T_END/380).toFixed(3));else show(cam,1)});
   await splash();
   await T(2400);
-  /* 마무리: 글자가 오른쪽부터 다시 아래로 가라앉고, 심볼은 살짝 돌며 작아지면서 사라짐 */
-  await new Promise(res=>{const t0=performance.now(),D=560,GP=55,N=LTS.length,SD=900,SS=GP*2;const f=n=>{const e=n-t0;
-   LTS.forEach((l,i)=>{const k=cl((e-(N-1-i)*GP)/D),q=k*k*k;l.g.setAttribute('transform',`translate(0 ${(LH*q).toFixed(2)})`);l.g.setAttribute('opacity',(1-cl(k*1.4-.4)).toFixed(3))});
-   const sk=cl((e-SS)/SD),sq=c3(sk);placeSym(1,L(1,.82,sq),L(90,135,sq),1-sq);
-   e<Math.max(D+GP*N,SS+SD)?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+  /* 마무리: 심볼과 워드마크가 한 번에 함께 사라짐 */
+  await tw(650,t=>{const o=1-s3(t);SYM.g.setAttribute('opacity',o.toFixed(3));LTS.forEach(f=>f.g.setAttribute('opacity',o.toFixed(3)))});
   await T(550);
   while(!vis)await T(250);
  }})();
