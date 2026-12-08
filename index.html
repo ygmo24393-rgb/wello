@@ -1800,7 +1800,7 @@ const parse=d=>{const t=d.match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g);let i=0,c=''
   else if(c==='L'){x=n();y=n();pts.push([x,y,GI])}
   else if(c==='H'){x=n();pts.push([x,y,GI])}
   else if(c==='V'){y=n();pts.push([x,y,GI])}
-  else if(c==='C'){const x0=x,y0=y,c1x=n(),c1y=n(),c2x=n(),c2y=n();x=n();y=n();pts.push([x,y,GI]);if(GI)HND.push([x0,y0,c1x,c1y,GI],[x,y,c2x,c2y,GI])}
+  else if(c==='C'){const x0=x,y0=y,c1x=n(),c1y=n(),c2x=n(),c2y=n();x=n();y=n();pts.push([x,y,GI]);HND.push([x0,y0,c1x,c1y,GI],[x,y,c2x,c2y,GI])}
   else if(c==='Z'||c==='z'){x=sx;y=sy}else i++;}};
 GL.forEach(([n,ds],gi)=>ds.forEach(d=>{GI=gi;parse(d);[gFill,gOut,gc].forEach(g=>g.append(mk('path',{d})))}));
 /* 중복 점 제거 */
