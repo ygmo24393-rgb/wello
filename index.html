@@ -201,7 +201,7 @@
 
 <g clip-path="url(#clip0_3324_17384)">
 <rect x="41" y="663" width="1837" height="812" rx="24" fill="#FFFFFF"/>
-<defs><clipPath id="xpC"><rect x="41" y="663" width="1837" height="812" rx="24"/></clipPath><radialGradient id="xpBig" cx=".35" cy=".5" r=".75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".6" stop-color="#EEF7FF" stop-opacity=".55"/><stop offset="1" stop-color="#DDEFFF" stop-opacity=".95"/></radialGradient><linearGradient id="xpTX" x1="0" x2="1"><stop offset="0" stop-color="#7EC3FF"/><stop offset="1" stop-color="#2B9CFF"/></linearGradient></defs><g id="xpScene" clip-path="url(#xpC)"><rect x="41" y="663" width="1837" height="812" fill="#FFFFFF"/><circle class="xpC" cx="651" cy="1069.0" r="600" fill="url(#xpBig)" stroke="#D3E8FB" stroke-width="1.4" style="transform-origin:51px 1069.0px"/><circle class="xpC" cx="481" cy="1069.0" r="430" fill="#EAF5FF" fill-opacity="0.0" stroke="#BFDDF8" stroke-width="1.2" stroke-dasharray="3 5" style="transform-origin:51px 1069.0px"/><circle class="xpC" cx="351" cy="1069.0" r="300" fill="#EAF5FF" fill-opacity="0.35" stroke="#BFDDF8" stroke-width="1.2" stroke-dasharray="3 5" style="transform-origin:51px 1069.0px"/><circle class="xpC" cx="221" cy="1069.0" r="170" fill="#EAF5FF" fill-opacity="0.75" stroke="#BFDDF8" stroke-width="1.2" stroke-dasharray="3 5" style="transform-origin:51px 1069.0px"/><circle class="xpC" cx="1077" cy="1069.0" r="172" fill="#FFFFFF" fill-opacity=".7" stroke="#BFDDF8" stroke-width="1.2" stroke-dasharray="3 5" style="transform-origin:1077px 1069.0px"/><line class="xpLn" x1="1251" y1="1069.0" x2="1381" y2="1069.0" stroke="#BFDDF8" stroke-width="1.4"/><circle class="xpDot" cx="1251" cy="1069.0" r="9" fill="#DDEFFF"/><circle class="xpDot" cx="1251" cy="1069.0" r="4.5" fill="#2B9CFF"/><g class="xpT"><rect x="191" y="991.0" width="60" height="28" rx="5" fill="#E4F2FF"/><text x="221" y="1010.5" text-anchor="middle" font-size="15" font-weight="600" font-style="italic" fill="#7DBDFF" letter-spacing=".5" style="font-family:'Creato Display',sans-serif">UX</text></g><g class="xpT"><rect x="491" y="991.0" width="60" height="28" rx="5" fill="#E4F2FF"/><text x="521" y="1010.5" text-anchor="middle" font-size="15" font-weight="600" font-style="italic" fill="#7DBDFF" letter-spacing=".5" style="font-family:'Creato Display',sans-serif">CX</text></g><g class="xpT"><rect x="740" y="991.0" width="60" height="28" rx="5" fill="#E4F2FF"/><text x="770" y="1010.5" text-anchor="middle" font-size="15" font-weight="600" font-style="italic" fill="#7DBDFF" letter-spacing=".5" style="font-family:'Creato Display',sans-serif">BX</text></g><g class="xpT"><rect x="1047" y="991.0" width="60" height="28" rx="5" fill="#E4F2FF"/><text x="1077" y="1010.5" text-anchor="middle" font-size="15" font-weight="600" font-style="italic" fill="#7DBDFF" letter-spacing=".5" style="font-family:'Creato Display',sans-serif">AX</text></g><g class="xpT xpTX"><rect x="1600" y="957" width="60" height="28" rx="5" fill="#E4F2FF"/><text x="1630" y="976.5" text-anchor="middle" font-size="15" font-weight="600" font-style="italic" fill="#7DBDFF" letter-spacing=".5" style="font-family:'Creato Display',sans-serif">TX</text></g></g></g>
+<defs><clipPath id="xpC"><rect x="41" y="663" width="1837" height="812" rx="24"/></clipPath><radialGradient id="xpBig" cx=".35" cy=".5" r=".75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".6" stop-color="#EEF7FF" stop-opacity=".55"/><stop offset="1" stop-color="#DDEFFF" stop-opacity=".95"/></radialGradient><linearGradient id="xpTX" x1="0" x2="1"><stop offset="0" stop-color="#7EC3FF"/><stop offset="1" stop-color="#2B9CFF"/></linearGradient></defs><g id="xpScene" clip-path="url(#xpC)"><rect x="41" y="663" width="1837" height="812" fill="#FFFFFF"/></g></g>
 </g>
 <defs>
 <clipPath id="clip0_3324_17384">
@@ -1065,13 +1065,14 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
 void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 q=vec2(uv.x*ar,uv.y);
- float w=fb(vec2(q.x*.55+t*.035,t*.05));
- float edge=.17+.07*sin(uv.x*2.2+t*.18)+.05*sin(uv.x*4.7-t*.13+1.3)+.12*(w-.5);
- float m=smoothstep(edge+.34,edge-.14,uv.y);m*=m*(3.-2.*m);
+ vec2 wq=q*.45+vec2(n(q*.5+vec2(t*.04,0.)),n(q*.5-vec2(0.,t*.035)+5.2))*.9;
+ float f=n(wq+vec2(t*.025,0.))*.7+n(wq*1.9-vec2(t*.03,0.))*.3;
+ float d=.42-uv.y*1.05+(f-.5)*.75+.16*sin(uv.x*2.1-uv.y*1.2+t*.12)+.1*sin(uv.x*4.3+t*.09+2.);
+ float m=smoothstep(-.12,.55,d);m*=m*(3.-2.*m);
  vec3 cloud=vec3(.722,.859,1.),sky=vec3(.380,.722,1.),zen=vec3(.192,.6,1.),white=vec3(1.);
- float a=fb(q*.55+vec2(t*.03,-t*.02)),b=fb(q*.8-vec2(t*.035,t*.015)+3.1);
+ float a=n(q*.7+vec2(t*.03,-t*.02))*.7+n(q*1.4)*.3,b=n(q*.9-vec2(t*.035,t*.015)+3.1);
  vec3 c=mix(cloud,sky,smoothstep(.3,.7,a));
- c=mix(c,zen,smoothstep(.45,.8,b)*smoothstep(edge+.1,-.15,uv.y));
+ c=mix(c,zen,smoothstep(.45,.8,b)*smoothstep(.15,.6,d));
  gl_FragColor=vec4(mix(white,c,m),1.);}`;
 const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
@@ -1082,6 +1083,21 @@ const size=()=>{const d=Math.min(devicePixelRatio,1)*.6;cv.width=Math.max(2,box.
 let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'200px'}).observe(box);
 const t0=performance.now(),S=11.3;const draw=()=>{if(cv.width<8)size();gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,red?S:(performance.now()-t0)/1000+S);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 if(red){draw();addEventListener('resize',()=>setTimeout(draw,50))}else{const lo=()=>{if(vis)draw();requestAnimationFrame(lo)};lo()}})();</script>
+<style>
+#ovft{position:absolute;left:43.4635%;width:13.0208%;top:7.2953%;aspect-ratio:250/72;container-type:inline-size;display:flex;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+#ovft.in{opacity:1;transform:none}
+#ovft .pl{position:relative;height:100%;width:28.8%;border-radius:999px;overflow:hidden;background:rgba(246,246,247,.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 6px 24px -10px rgba(30,90,170,.25);cursor:pointer;transition:width .9s cubic-bezier(.65,0,.25,1)}
+#ovft svg{position:absolute;top:0;left:-4cqw;width:100cqw;height:100%;transition:left .9s cubic-bezier(.65,0,.25,1)}
+#ovft .tx{opacity:0;filter:blur(4px);transition:opacity .45s ease,filter .45s ease}
+#ovft .hd{transform-box:view-box;transform-origin:45.98px 36px;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+#ovft.on .pl{width:100%}#ovft.on svg{left:0}#ovft.on .tx{opacity:1;filter:none;transition:opacity .6s ease .35s,filter .6s ease .35s}#ovft.on .hd{transform:rotate(360deg)}
+@media (prefers-reduced-motion:reduce){#ovft,#ovft *{transition:none!important}}
+</style><div id="ovft" aria-label="Finish Time"><div class="pl"><svg viewBox="0 0 250 72" fill="none" xmlns="http://www.w3.org/2000/svg"><g class="tx"><path d="M74.4813 46H71.3733V26.064H85.4853V28.612H74.4813V34.632H84.5893V37.04H74.4813V46ZM89.8288 46H86.7208V26.064H89.8288V46ZM108.802 46H105.414L95.1379 30.432V46H92.1699V26.064H95.5579L105.834 41.632V26.064H108.802V46ZM114.262 46H111.154V26.064H114.262V46ZM123.827 46.28C118.423 46.28 115.847 43.928 115.847 39.672H118.843C119.151 42.556 120.411 43.928 123.883 43.928C127.299 43.928 128.699 42.5 128.699 40.288C128.699 38.832 127.887 37.796 124.723 37.348L121.951 36.928C117.835 36.34 116.351 34.856 116.351 31.832C116.351 28.276 118.787 25.784 123.827 25.784C128.867 25.784 131.303 28.22 131.303 32.112H128.391C128.083 29.48 126.767 28.136 123.743 28.136C120.775 28.136 119.459 29.536 119.459 31.664C119.459 33.176 120.159 33.988 122.959 34.38L125.731 34.8C129.679 35.36 131.807 36.872 131.807 40.092C131.807 43.872 129.231 46.28 123.827 46.28ZM150.032 46H146.924V37.18H136.508V46H133.4V26.064H136.508V34.52H146.924V26.064H150.032V46ZM166.72 46H163.612V28.612H157.424V26.064H172.936V28.612H166.72V46ZM177.273 46H174.165V26.064H177.273V46ZM201.23 46H198.262V28.92L191.738 46H189.078L182.582 28.92V46H179.614V26.064H184.486L190.422 41.38L196.358 26.064H201.23V46ZM217.687 46H203.575V26.064H217.687V28.612H206.683V34.632H216.791V37.04H206.683V43.452H217.687V46Z" fill="black"/></g><path d="M58.2798 35.9998C58.2798 42.7921 52.7735 48.2983 45.9812 48.2983C39.1889 48.2983 33.6826 42.7921 33.6826 35.9998C33.6826 29.2074 39.1889 23.7012 45.9812 23.7012C52.7735 23.7012 58.2798 29.2074 58.2798 35.9998Z" stroke-width="2.45972" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><g class="hd"><path d="M49.67 40.9197L46.7012 37.9508C46.2398 37.4896 45.9806 36.8641 45.9805 36.2118V28.6211" stroke-width="2.45972" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g></svg></div></div>
+<script>/* OVERVIEW: 시계 동그라미 → 길어지며 FINISH TIME 등장(반복), 마우스를 올리면 펼친 채 유지 */
+(()=>{const E=document.getElementById('ovft');if(!E)return;const T=ms=>new Promise(r=>setTimeout(r,ms));let vis=false,hov=false,run=false;
+E.addEventListener('pointerenter',()=>{hov=true;E.classList.add('on')});E.addEventListener('pointerleave',()=>{hov=false});
+const loop=async()=>{E.classList.add('in');await T(1200);for(;;){while(!vis)await T(300);E.classList.add('on');await T(3600);while(hov)await T(200);E.classList.remove('on');await T(1800)}};
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!run){run=true;loop()}},{threshold:.6}).observe(E);})();</script>
 <div id="twov" style="position:absolute;left:2.1875%;width:95.6771%;top:24.6301%;aspect-ratio:1837/920;border-radius:1.905%/3.804%;overflow:hidden;container-type:inline-size;background:linear-gradient(120deg,#EEF6FB,#7CC4FF 35%,#4DB3FF 55%,#BFE2FF 80%,#DDEEFC);pointer-events:auto;cursor:default"><canvas id="twcv" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><svg viewBox="42 407 1837 920" style="position:absolute;inset:0;width:100%;height:100%;display:block" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_core" fill="white">
 <path d="M1259 867C1259 1032.1 1125.4 1166 960.5 1166C795.6 1166 662 1032.1 662 867C662 701.9 795.6 568 960.5 568C1125.4 568 1259 701.9 1259 867Z"/>
 </mask>
@@ -1931,11 +1947,5 @@ const set=e=>e.style.setProperty('--cw',e.getBoundingClientRect().width+'px');el
 if('ResizeObserver'in window){const ro=new ResizeObserver(es=>es.forEach(x=>set(x.target)));els.forEach(e=>ro.observe(e))}else addEventListener('resize',()=>els.forEach(set));})();
 </script>
 
-<script>/* 오버뷰: 경험 구조(UX→CX→BX→AX→TX) 순차 등장 */(()=>{const S=document.getElementById('secov');const G=S&&S.querySelector('#xpScene');if(!G)return;
-const C=[...G.querySelectorAll('.xpC')],T=[...G.querySelectorAll('.xpT')],ln=G.querySelector('.xpLn'),dots=[...G.querySelectorAll('.xpDot')];
-// order: small→big circles (UX,CX,BX,big), then AX
-const ord=[C[3],C[2],C[1],C[0],C[4]];ord.forEach((c,i)=>c.style.transitionDelay=(i*.16)+'s');
-T.forEach((t,i)=>t.style.transitionDelay=(.35+i*.16)+'s');ln.style.transitionDelay='1.1s';dots.forEach(d=>d.style.transitionDelay='1.05s');
-T[T.length-1].style.transitionDelay='1.5s';
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){S.classList.add('xpOn');o.disconnect()}},{threshold:.35}).observe(G);})();</script>
+
 </body></html>
