@@ -1199,17 +1199,23 @@ fit();addEventListener('resize',fit);
 const T=ms=>new Promise(r=>setTimeout(r,ms));
 const tw=(ms,f,e)=>new Promise(r=>{const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);f(e(k));k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
 const EO=t=>1-Math.pow(1-t,4),EB=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},EI=t=>t*t;
-sy.style.transformOrigin='50% 50%';
-const setS=(k,r)=>{sy.style.opacity=Math.min(1,k*1.6);sy.style.transform=`scale(${.55+.45*r}) rotate(${(1-r)*-90}deg)`;sy.style.filter=''};
-const setW=k=>{wm.style.opacity=k;wm.style.transform=`translateY(${(1-k)*36}px)`;wm.style.filter=''};
+sy.style.transformOrigin='50% 50%';wm.style.overflow='hidden';
+/* 위 OUR SERVICE 폰 스플래시와 같은 시퀀스: 심볼이 가운데에서 한 바퀴 돌며 맺힘 → 위로 올라감 → 워드마크 글자가 하나씩 아래에서 올라옴 → 홀드 → 페이드 */
+const symC=parseFloat(sy.style.top)+parseFloat(sy.style.height)/2,wmC=parseFloat(wm.style.top)+parseFloat(wm.style.height)/2,MID=(wmC-symC)/2;
+const LT=[...wm.querySelectorAll('path')].map(p=>({p,x:p.getBBox().x})).sort((a,b)=>a.x-b.x),LH=80*1.15;
+const placeS=(dy,sc,o,r=0)=>{sy.style.transform=`translateY(${dy}px) rotate(${r}deg) scale(${sc})`;sy.style.opacity=o;sy.style.filter=''};
+const placeW=o=>{wm.style.opacity=o;wm.style.transform='none';wm.style.filter=''};
+const setL=(i,k)=>{const q=1-Math.pow(1-k,5);LT[i].p.setAttribute('transform',`translate(0 ${(LH*(1-q)).toFixed(2)})`);LT[i].p.setAttribute('opacity',Math.min(1,k*2.5).toFixed(3))};
+const reset=()=>{placeS(MID,.82,0,-360);placeW(1);LT.forEach((l,i)=>setL(i,0))};
+const q5=t=>1-Math.pow(1-t,5),c3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,s3=t=>t*t*(3-2*t),L=(a,b,t)=>a+(b-a)*t;
 let vis=false;const chk=()=>{const r=F.getBoundingClientRect();vis=r.top<innerHeight*.8&&r.bottom>innerHeight*.15};addEventListener('scroll',chk,{passive:true});chk();
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){setS(1,1);setW(1);return}
-(async()=>{for(;;){setS(0,0);setW(0);while(!vis)await T(250);await T(450);
- await tw(1100,k=>setS(EO(k),EB(k)),t=>t);
- await T(120);await tw(800,setW,EO);
- await T(2600);
- await tw(500,k=>{sy.style.opacity=wm.style.opacity=1-k},EI);await T(500);}})();
-})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){placeS(0,1,1);placeW(1);LT.forEach((l,i)=>setL(i,1));return}
+(async()=>{for(;;){reset();while(!vis)await T(250);await T(500);
+ await tw(950,t=>placeS(MID,L(.82,1,q5(t)),s3(Math.min(1,t*3.5)),L(-360,0,q5(t))),t=>t);await T(120);
+ await tw(900,t=>placeS(L(MID,0,c3(t)),1,1),t=>t);
+ await new Promise(res=>{const t0=performance.now(),D=620,G=70,N=LT.length;const f=n=>{const e=n-t0;LT.forEach((l,i)=>setL(i,Math.max(0,Math.min(1,(e-i*G)/D))));e<D+G*N?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+ await T(2400);
+ await tw(900,t=>{const o=1-s3(t);placeS(0,L(1,.98,t),o);placeW(o)},t=>t);await T(600);}})();})();
 </script>
 
 
